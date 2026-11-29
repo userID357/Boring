@@ -3,7 +3,7 @@ import pathlib
 import traceback
 import requests
 from datetime import datetime, timezone, timedelta
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, urlparse, urlencode, urlunparse
 from playwright.sync_api import sync_playwright
 
 BASE = "http://iptv.cqshushu.com"
@@ -12,9 +12,9 @@ OUT.parent.mkdir(exist_ok=True)
 
 SEARCH_KW = "CCTV4K"
 OK_WORDS = ("存活", "新上线")
-BLOCK_T = {"migu"}
 BLOCK_ROW = ("咪咕", "电信", "移动", "暂时失效")
 WANT_ROW = "联通"
+BLOCK_T = {"migu"}
 MAX_PAGES = 10
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -33,7 +33,14 @@ def is_blocked_url(u):
         return False
 
 
-def row_ok(flat):
+def build_page_url(cur, n):
+    p = urlparse(cur)
+    q = parse_qs(p.query)
+    q["page"] = [str(n)]
+    return urlunparse(p._replace(query=urlencode({k: v[0] for k, v in q.items()})))
+
+
+def row_hit(flat):
     if not any(w in flat for w in OK_WORDS):
         return False
     if any(b in flat for b in BLOCK_ROW):
@@ -46,45 +53,66 @@ def row_ok(flat):
 def scan_rows(page):
     rows = page.locator("tr")
     best = None
-    fallback = None
+    fb = None
     for i in range(rows.count()):
         flat = rows.nth(i).inner_text().replace(" ", "").replace("\n", "")
         if "IP" in flat and "状态" in flat:
             continue
-        if not row_ok(flat):
+        if not row_hit(flat):
             continue
         ip = re.search(r"(\d{1,3}\.){3}\d{1,3}", flat).group(0)
-        if fallback is None:
-            fallback = (i, ip)
+        if fb is None:
+            fb = (i, ip)
         low = flat.lower()
         if "咪咕" not in flat and "migu" not in low:
-            return (i, ip), fallback
-    return None, fallback
+            return (i, ip), fb
+    return None, fb
+
+
+def _cur_page(page):
+    a = page.locator("a.pagination-btn.active").first
+    if a.count():
+        t = a.inner_text().strip()
+        if t.isdigit():
+            return int(t)
+    q = parse_qs(urlparse(page.url).query)
+    return int((q.get("page") or ["1"])[0])
 
 
 def next_page(page):
-    for txt in ["下一页", "下页", "›", ">"]:
-        b = page.get_by_text(txt, exact=True).first
-        if b.count() and b.is_enabled():
+    for sel in ["a.pagination-btn:has-text('下一页')",
+                "a:has-text('下一页')", "button:has-text('下一页')",
+                "a.pagination-btn:has-text('›')", "a[rel='next']"]:
+        b = page.locator(sel).first
+        if b.count() and b.is_visible():
             before = page.locator("tr").count()
             b.click()
-            page.wait_for_timeout(1800)
+            page.wait_for_timeout(1500)
             if page.locator("tr").count() != before:
                 return True
-    more = page.get_by_text(re.compile("加载更多|更多"), exact=False).first
-    if more.count() and more.is_enabled():
-        more.click()
-        page.wait_for_timeout(1800)
-        return True
-    old = page.evaluate("() => document.querySelectorAll('tr').length")
-    for _ in range(3):
-        page.evaluate("() => window.scrollBy(0, document.body.scrollHeight)")
-        page.wait_for_timeout(700)
-    return page.evaluate("() => document.querySelectorAll('tr').length") > old
+    nxt = build_page_url(page.url, _cur_page(page) + 1)
+    page.goto(nxt, wait_until="domcontentloaded", timeout=30000)
+    page.wait_for_timeout(1200)
+    return page.locator("tr").count() > 1
 
 
 def grab_txt_url(page, ctx):
     cap = {"url": None}
+
+    # 路0：进详情页先劫持 copyToClipboard，把参数截下来（最稳，不碰系统剪贴板）
+    try:
+        page.evaluate("""
+        () => {
+            if (!window.__captured) window.__captured = null;
+            const orig = window.copyToClipboard;
+            window.copyToClipboard = function(u){
+                window.__captured = u;
+                if (typeof orig === 'function') { try { return orig.apply(this, arguments); } catch(e){} }
+            };
+        }
+        """)
+    except Exception:
+        pass
 
     def on_req(req):
         u = req.url
@@ -92,9 +120,11 @@ def grab_txt_url(page, ctx):
                 and "s=" in u and "t=" in u and not is_blocked_url(u)):
             cap["url"] = u
 
-    page.on("request", on_req)   # 路1 XHR
+    page.on("request", on_req)  # 路1 XHR
 
-    btn = page.get_by_text(re.compile(r"TXT接口"), exact=False).first
+    btn = page.locator("[onclick*='copyToClipboard']", has_text=re.compile(r"TXT")).first
+    if btn.count() == 0:
+        btn = page.get_by_text(re.compile(r"TXT接口"), exact=False).first
     if btn.count() == 0:
         btn = page.locator("a", has_text=re.compile(r"TXT")).first
     if btn.count() == 0:
@@ -105,18 +135,29 @@ def grab_txt_url(page, ctx):
     if cap["url"]:
         return cap["url"]
 
-    try:  # 路2 剪贴板
+    # 路0 回收
+    try:
+        hijacked = page.evaluate("() => window.__captured")
+        if hijacked and "format=txt" in hijacked and "s=" in hijacked and not is_blocked_url(hijacked.strip()):
+            return hijacked.strip()
+    except Exception:
+        pass
+
+    # 路2 剪贴板
+    try:
         clip = page.evaluate("() => navigator.clipboard.readText()")
         if clip and "format=txt" in clip and "s=" in clip and not is_blocked_url(clip.strip()):
             return clip.strip()
     except Exception:
         pass
 
-    for pg in ctx.pages:  # 路3 新 tab
+    # 路3 新 tab
+    for pg in ctx.pages:
         if "format=txt" in pg.url and "s=" in pg.url and not is_blocked_url(pg.url):
             return pg.url
 
-    a = page.locator("a[href*='format=txt']").first  # 路4 a[href]
+    # 路4 a[href]
+    a = page.locator("a[href*='format=txt']").first
     if a.count():
         h = a.get_attribute("href") or ""
         h = h if h.startswith("http") else BASE + "/" + h.lstrip("/")
@@ -136,8 +177,8 @@ def regroup(raw):
         if len(p) < 2:
             continue
         name, url = p[0].strip(), p[1].strip()
-        lowall = (name + " " + url).lower()
-        if any(w in lowall for w in ("migu", "咪咕", "电信", "移动")):
+        low = (name + " " + url).lower()
+        if any(w in low for w in ("migu", "咪咕", "电信", "移动")):
             continue
         up = name.upper()
         is_uhd = ("超高清" in name) or ("4K" in up) or ("UHD" in up)
@@ -213,14 +254,16 @@ def main():
         browser.close()
 
     if not txt_url:
-        raise SystemExit("四路兜底都没拿到 TXT接口 URL")
+        raise SystemExit("五路兜底都没拿到 TXT接口 URL")
     print("today api:", txt_url[:110])
 
     r = requests.get(txt_url, headers={"User-Agent": UA, "Referer": BASE + "/"}, timeout=30)
-    r.encoding = r.apparent_encoding or "utf-8"
-    if len(r.text.strip()) < 20:
+    if r.encoding is None or r.encoding.lower() == "iso-8859-1":
+        r.encoding = r.apparent_encoding or "utf-8"
+    text = r.text.strip()
+    if len(text) < 20:
         raise SystemExit("TXT 正文为空")
-    g = regroup(r.text)
+    g = regroup(text)
     if not g.strip():
         raise SystemExit("分组后为空")
     OUT.write_text(g, encoding="utf-8")
