@@ -22,7 +22,7 @@ jobs:
           pip install -r requirements.txt
           python -m playwright install chromium
 
-      - run: python scraper.py
+      - run: python scraper_requests.py.py
 
       - name: Commit if changed
         run: |
