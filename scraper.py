@@ -9,7 +9,7 @@ OK_STATUS = ("存活", "新上线")
 
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
-    page = browser.new_page(timeout=60000)
+    page = browser.new_page()
     page.goto(BASE, wait_until="networkidle")
 
     # 1. 搜索超高清
