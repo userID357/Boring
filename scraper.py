@@ -3,12 +3,15 @@ import pathlib
 import traceback
 import requests
 from datetime import datetime, timezone, timedelta
+from urllib.parse import parse_qs, urlparse
 from playwright.sync_api import sync_playwright
 
 BASE = "https://iptv.cqshushu.com"
 OUT = pathlib.Path("live/latest.txt")
 OUT.parent.mkdir(exist_ok=True)
 OK_STATUS = ("存活", "新上线")
+BLOCK_T = {"migu"}          # 不要咪咕源
+BLOCK_WORD = ("migu", "咪咕")  # 正文里也顺手滤掉
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
       "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36")
@@ -19,31 +22,34 @@ def now_stamp():
     return datetime.now(tz).strftime("%Y-%m-%d %H:%M")
 
 
+def is_blocked_url(u: str) -> bool:
+    q = parse_qs(urlparse(u).query)
+    t = (q.get("t") or [""])[0].lower()
+    return t in BLOCK_T
+
+
+def is_blocked_line(name: str, url: str) -> bool:
+    low_all = (name + " " + url).lower()
+    return any(w in low_all for w in BLOCK_WORD)
+
+
 def regroup_txt(raw: str) -> str:
     other_group = now_stamp()
     buckets = {
-        "超高清": [],
-        "央视": [],
-        "卫视": [],
-        "河南": [],
-        other_group: [],
+        "超高清": [], "央视": [], "卫视": [], "河南": [], other_group: [],
     }
-
     for line in raw.splitlines():
         line = line.strip()
-        if not line or "#genre#" in line:
-            continue
-        if "://" not in line:
+        if not line or "#genre#" in line or "://" not in line:
             continue
         parts = line.split(",", 1)
         if len(parts) < 2:
             continue
         name, url = parts[0].strip(), parts[1].strip()
+        if is_blocked_line(name, url):
+            continue
         low = name.upper()
-
-        # 真·超高清：只认 超高清 / 4K / UHD；「超清」=1080P 不算
         is_uhd = ("超高清" in name) or ("4K" in low) or ("UHD" in low)
-
         if is_uhd:
             g = "超高清"
         elif ("CCTV" in low) or ("央视" in name):
@@ -55,7 +61,6 @@ def regroup_txt(raw: str) -> str:
         else:
             g = other_group
         buckets[g].append((name, url))
-
     order = ["超高清", "央视", "卫视", "河南", other_group]
     out = []
     for g in order:
@@ -74,10 +79,10 @@ def grab_today_txt_url(page):
 
     def on_req(req):
         u = req.url
-        if ("index.php" in u
-                and "format=txt" in u
-                and "s=" in u
-                and "t=" in u):
+        if ("index.php" in u and "format=txt" in u
+                and "s=" in u and "t=" in u):
+            if is_blocked_url(u):      # t=migu 直接不收
+                return
             captured["url"] = u
 
     page.on("request", on_req)
@@ -93,9 +98,10 @@ def grab_today_txt_url(page):
     if captured["url"]:
         return captured["url"]
 
+    # 剪贴板兜底也过滤 migu
     try:
         clip = page.evaluate("() => navigator.clipboard.readText()")
-        if "format=txt" in clip and "s=" in clip:
+        if "format=txt" in clip and "s=" in clip and not is_blocked_url(clip):
             return clip.strip()
     except Exception:
         pass
@@ -103,9 +109,9 @@ def grab_today_txt_url(page):
     a = page.locator("a[href*='format=txt']").first
     if a.count():
         h = a.get_attribute("href") or ""
-        if h.startswith("http"):
+        h = h if h.startswith("http") else BASE + "/" + h.lstrip("/")
+        if not is_blocked_url(h):
             return h
-        return BASE + "/" + h.lstrip("/")
     return None
 
 
@@ -133,7 +139,7 @@ def main():
                 target = rows.nth(i)
                 break
         if target is None:
-            raise SystemExit("今日无存活/新上线超高清IP")
+            raise SystemExit("今日无存活/新上线超高清IP（非咪咕）")
 
         ip_m = re.search(r"(\d{1,3}\.){3}\d{1,3}", target.inner_text())
         print("picked ip:", ip_m.group(0) if ip_m else "unknown")
@@ -147,7 +153,7 @@ def main():
         browser.close()
 
     if not txt_url:
-        raise SystemExit("没拦到当天 TXT接口 URL（s= token）")
+        raise SystemExit("没拦到非咪咕的 TXT接口 URL（可能今天首条存活是 migu，被跳过）")
     print("today api:", txt_url[:110])
 
     r = requests.get(
@@ -157,11 +163,11 @@ def main():
     )
     r.encoding = r.apparent_encoding or "utf-8"
     if len(r.text.strip()) < 20:
-        raise SystemExit("TXT 正文为空，疑似 s 已失效")
+        raise SystemExit("TXT 正文为空")
 
     grouped = regroup_txt(r.text)
     OUT.write_text(grouped, encoding="utf-8")
-    print("saved", OUT, "groups=超高清/央视/卫视/河南/", now_stamp())
+    print("saved", OUT, "migu excluded, groups=", now_stamp())
 
 
 if __name__ == "__main__":
