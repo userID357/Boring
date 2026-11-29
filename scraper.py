@@ -56,7 +56,8 @@ def scan_rows(page):
         ip = re.search(r"(\d{1,3}\.){3}\d{1,3}", flat).group(0)
         if fallback is None:
             fallback = (i, ip)
-        if "咪咕" not in flat and "migu" not flat.lower():
+        low = flat.lower()
+        if "咪咕" not in flat and "migu" not in low:
             return (i, ip), fallback
     return None, fallback
 
@@ -83,7 +84,6 @@ def next_page(page):
 
 
 def grab_txt_url(page, ctx):
-    """点 TXT接口 后，四路兜底拿当天 s= 链接"""
     cap = {"url": None}
 
     def on_req(req):
@@ -92,7 +92,7 @@ def grab_txt_url(page, ctx):
                 and "s=" in u and "t=" in u and not is_blocked_url(u)):
             cap["url"] = u
 
-    page.on("request", on_req)   # 路1：XHR/fetch
+    page.on("request", on_req)   # 路1 XHR
 
     btn = page.get_by_text(re.compile(r"TXT接口"), exact=False).first
     if btn.count() == 0:
@@ -105,21 +105,18 @@ def grab_txt_url(page, ctx):
     if cap["url"]:
         return cap["url"]
 
-    # 路2：剪贴板（站点主要走这条）
-    try:
+    try:  # 路2 剪贴板
         clip = page.evaluate("() => navigator.clipboard.readText()")
         if clip and "format=txt" in clip and "s=" in clip and not is_blocked_url(clip.strip()):
             return clip.strip()
     except Exception:
         pass
 
-    # 路3：新开 tab
-    for pg in ctx.pages:
+    for pg in ctx.pages:  # 路3 新 tab
         if "format=txt" in pg.url and "s=" in pg.url and not is_blocked_url(pg.url):
             return pg.url
 
-    # 路4：a[href*=format=txt]
-    a = page.locator("a[href*='format=txt']").first
+    a = page.locator("a[href*='format=txt']").first  # 路4 a[href]
     if a.count():
         h = a.get_attribute("href") or ""
         h = h if h.startswith("http") else BASE + "/" + h.lstrip("/")
@@ -160,7 +157,8 @@ def regroup(raw):
         if not bk.get(g):
             continue
         out.append(f"{g},#genre#")
-        out += [f"{n},{u}" for n, u in bk[g]]
+        for n, u in bk[g]:
+            out.append(f"{n},{u}")
         out.append("")
     return "\n".join(out).rstrip() + "\n"
 
