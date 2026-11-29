@@ -2,7 +2,7 @@ name: daily-iptv-txt
 
 on:
   schedule:
-    - cron: '30 1 * * *'   # 北京时间 09:30
+    - cron: '30 1 * * *'
   workflow_dispatch:
 
 permissions:
@@ -25,17 +25,22 @@ jobs:
           pip install -r requirements.txt
 
       - name: Install chromium
-        run: python -m playwright install --with-deps chromium   # 装系统依赖+内核 <ai-citation-group indices="3,6"></ai-citation-group>
+        run: python -m playwright install --with-deps chromium
 
-      - name: Scrape (never fail hard)
-        run: python scraper.py || echo "scraper failed, keep previous live/latest.txt"
+      - name: Scrape
+        run: python scraper.py
+
+      - name: Guard empty
+        run: |
+          if [ ! -s live/latest.txt ] || grep -q "auto fallback\|placeholder" live/latest.txt; then
+            echo "::error::latest.txt 为空或占位，抓取失败"
+            exit 1
+          fi
 
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          mkdir -p live
-          [ -f live/latest.txt ] || printf '#EXTM3U\n# placeholder\n' > live/latest.txt
           git add -f live/latest.txt
-          git diff --cached --quiet || git commit -m "daily iptv $(date -u +\%F)"
+          git diff --cached --quiet || git commit -m "daily 8K iptv $(date -u +\%F)"
           git push
