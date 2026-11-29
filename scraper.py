@@ -127,7 +127,7 @@ def main():
 
         page.wait_for_selector("input", timeout=60000)
         inp = page.locator("input").first
-        inp.fill("超高清", timeout=60000)
+        inp.fill("8K", timeout=60000)
         inp.press("Enter")
         page.wait_for_timeout(3000)
 
