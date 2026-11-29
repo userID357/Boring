@@ -9,35 +9,37 @@ from playwright.sync_api import sync_playwright
 BASE = "https://iptv.cqshushu.com"
 OUT = pathlib.Path("live/latest.txt")
 OUT.parent.mkdir(exist_ok=True)
-OK_STATUS = ("存活", "新上线")
-BLOCK_T = {"migu"}          # 不要咪咕源
-BLOCK_WORD = ("migu", "咪咕")  # 正文里也顺手滤掉
+
+SEARCH_KW = "8K"
+OK_WORDS = ("存活", "新上线")
+BLOCK_T = {"migu"}
+BLOCK_WORD = ("migu", "咪咕")
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
       "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36")
 
 
 def now_stamp():
-    tz = timezone(timedelta(hours=8))
-    return datetime.now(tz).strftime("%Y-%m-%d %H:%M")
+    return datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
 
 
 def is_blocked_url(u: str) -> bool:
-    q = parse_qs(urlparse(u).query)
-    t = (q.get("t") or [""])[0].lower()
-    return t in BLOCK_T
+    try:
+        q = parse_qs(urlparse(u).query)
+        t = (q.get("t") or [""])[0].lower()
+        return t in BLOCK_T
+    except Exception:
+        return False
 
 
 def is_blocked_line(name: str, url: str) -> bool:
-    low_all = (name + " " + url).lower()
-    return any(w in low_all for w in BLOCK_WORD)
+    low = (name + " " + url).lower()
+    return any(w in low for w in BLOCK_WORD)
 
 
 def regroup_txt(raw: str) -> str:
-    other_group = now_stamp()
-    buckets = {
-        "超高清": [], "央视": [], "卫视": [], "河南": [], other_group: [],
-    }
+    other = now_stamp()
+    buckets = {"超高清": [], "央视": [], "卫视": [], "河南": [], other: []}
     for line in raw.splitlines():
         line = line.strip()
         if not line or "#genre#" in line or "://" not in line:
@@ -48,22 +50,21 @@ def regroup_txt(raw: str) -> str:
         name, url = parts[0].strip(), parts[1].strip()
         if is_blocked_line(name, url):
             continue
-        low = name.upper()
-        is_uhd = ("超高清" in name) or ("4K" in low) or ("UHD" in low)
+        up = name.upper()
+        is_uhd = ("超高清" in name) or ("4K" in up) or ("UHD" in up)
         if is_uhd:
             g = "超高清"
-        elif ("CCTV" in low) or ("央视" in name):
+        elif ("CCTV" in up) or ("央视" in name):
             g = "央视"
         elif "卫视" in name:
             g = "卫视"
         elif "河南" in name:
             g = "河南"
         else:
-            g = other_group
+            g = other
         buckets[g].append((name, url))
-    order = ["超高清", "央视", "卫视", "河南", other_group]
     out = []
-    for g in order:
+    for g in ["超高清", "央视", "卫视", "河南", other]:
         items = buckets.get(g, [])
         if not items:
             continue
@@ -74,16 +75,14 @@ def regroup_txt(raw: str) -> str:
     return "\n".join(out).rstrip() + "\n"
 
 
-def grab_today_txt_url(page):
-    captured = {"url": None}
+def grab_txt_url(page):
+    cap = {"url": None}
 
     def on_req(req):
         u = req.url
         if ("index.php" in u and "format=txt" in u
-                and "s=" in u and "t=" in u):
-            if is_blocked_url(u):      # t=migu 直接不收
-                return
-            captured["url"] = u
+                and "s=" in u and "t=" in u and not is_blocked_url(u)):
+            cap["url"] = u
 
     page.on("request", on_req)
 
@@ -95,10 +94,9 @@ def grab_today_txt_url(page):
     btn.click()
     page.wait_for_timeout(3500)
 
-    if captured["url"]:
-        return captured["url"]
+    if cap["url"]:
+        return cap["url"]
 
-    # 剪贴板兜底也过滤 migu
     try:
         clip = page.evaluate("() => navigator.clipboard.readText()")
         if "format=txt" in clip and "s=" in clip and not is_blocked_url(clip):
@@ -127,33 +125,54 @@ def main():
 
         page.wait_for_selector("input", timeout=60000)
         inp = page.locator("input").first
-        inp.fill("8K", timeout=60000)
+        inp.fill("", timeout=60000)
+        inp.fill(SEARCH_KW, timeout=60000)
         inp.press("Enter")
-        page.wait_for_timeout(3000)
+        page.wait_for_function(
+            "() => document.querySelectorAll('tr').length > 1 && "
+            "!document.body.innerText.includes('加载中')",
+            timeout=30000,
+        )
+        page.wait_for_timeout(1500)
 
         rows = page.locator("tr")
         target = None
+        fallback = None
+        picked_ip = None
         for i in range(rows.count()):
-            txt = rows.nth(i).inner_text()
-            if any(k in txt for k in OK_STATUS):
+            raw = rows.nth(i).inner_text()
+            flat = raw.replace(" ", "").replace("\n", "")
+            if not any(w in flat for w in OK_WORDS):
+                continue
+            if "IP" in flat and "状态" in flat and "。" not in flat:
+                continue
+            m = re.search(r"(\d{1,3}\.){3}\d{1,3}", flat)
+            if not m:
+                continue
+            if fallback is None:
+                fallback = (rows.nth(i), m.group(0))
+            low = flat.lower()
+            if "咪咕" not in flat and "migu" not in low:
                 target = rows.nth(i)
+                picked_ip = m.group(0)
                 break
+        if target is None and fallback is not None:
+            target, picked_ip = fallback
+            print("warn: 只找到咪咕行，先用它兜底")
         if target is None:
-            raise SystemExit("今日无存活/新上线超高清IP（非咪咕）")
+            raise SystemExit(f"今日无存活/新上线 {SEARCH_KW} IP")
 
-        ip_m = re.search(r"(\d{1,3}\.){3}\d{1,3}", target.inner_text())
-        print("picked ip:", ip_m.group(0) if ip_m else "unknown")
-
+        print("picked ip:", picked_ip)
         target.locator("td").first.click()
         page.wait_for_timeout(4000)
         page.get_by_text("查看频道列表", exact=False).first.click()
         page.wait_for_timeout(3500)
 
-        txt_url = grab_today_txt_url(page)
+        txt_url = grab_txt_url(page)
         browser.close()
 
     if not txt_url:
-        raise SystemExit("没拦到非咪咕的 TXT接口 URL（可能今天首条存活是 migu，被跳过）")
+        raise SystemExit("没拦到非咪咕 TXT接口 URL")
     print("today api:", txt_url[:110])
 
     r = requests.get(
@@ -166,8 +185,10 @@ def main():
         raise SystemExit("TXT 正文为空")
 
     grouped = regroup_txt(r.text)
+    if not grouped.strip():
+        raise SystemExit("分组后为空（全被咪咕过滤？）")
     OUT.write_text(grouped, encoding="utf-8")
-    print("saved", OUT, "migu excluded, groups=", now_stamp())
+    print("saved", OUT, "stamp=", now_stamp())
 
 
 if __name__ == "__main__":
@@ -178,4 +199,4 @@ if __name__ == "__main__":
     except Exception:
         traceback.print_exc()
         if not OUT.exists() or OUT.stat().st_size == 0:
-            OUT.write_text("#EXTM3U\n# auto fallback, see actions log\n", encoding="utf-8")
+            OUT.write_text("#EXTM3U\n# auto fallback\n", encoding="utf-8")
