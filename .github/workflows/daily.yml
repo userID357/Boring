@@ -1,33 +1,64 @@
 name: daily-iptv-txt
+
 on:
   schedule:
-    - cron: '0 22 * * *'   # UTC 22:00 = 北京 06:00
+    - cron: '0 22 * * *'   # UTC 22:00 = 北京时间 06:00
   workflow_dispatch:
+
 permissions:
   contents: write
+
+concurrency:
+  group: daily-iptv
+  cancel-in-progress: false
+
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: |
+
+      - name: Install deps
+        run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-      - run: python -m playwright install --with-deps chromium
+
+      - name: Install chromium
+        run: python -m playwright install --with-deps chromium
+
+      - name: Sanity check scraper
+        run: |
+          ls -l scraper.py
+          head -3 scraper.py
+          python -m py_compile scraper.py
+
       - name: Scrape
-        run: python scraper.py
+        run: python -u scraper.py
+        env:
+          PYTHONUNBUFFERED: "1"
+          TZ: Asia/Shanghai
+
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p live
+          if [ ! -f live/latest.txt ]; then
+            echo "::error::live/latest.txt 不存在，脚本没写文件"
+            exit 1
+          fi
+          wc -c live/latest.txt
           git add -f live/latest.txt
           if git diff --cached --quiet; then
-            echo "no change (无CCTV4K / 内容未变 / 全省空)"
+            echo "no change (内容未变，合法跳过)"
           else
-            git commit -m "daily 全省联通CCTV4K $(date -u +\%F)"
+            git commit -m "daily iptv $(date -u +\%F)"
             git push
           fi
