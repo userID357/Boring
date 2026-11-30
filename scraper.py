@@ -28,9 +28,7 @@ def now_stamp():
 
 
 def read_last_ip():
-    if IP_FILE.exists():
-        return IP_FILE.read_text(encoding="utf-8").strip()
-    return ""
+    return IP_FILE.read_text(encoding="utf-8").strip() if IP_FILE.exists() else ""
 
 
 def write_last_ip(ip):
@@ -62,11 +60,22 @@ def row_hit(flat):
     return bool(re.search(r"(\d{1,3}\.){3}\d{1,3}", flat))
 
 
-def scan_rows(page):
+def scan_rows(page, pn=1):
     rows = page.locator("tr")
+    n = rows.count()
+    if n == 0:
+        print(f"page {pn}: 0 rows")
+        return None, None
+    # 调试：过滤前先打本页前5行原始文本
+    print(f"--- page {pn} 前5行原始文本 ---")
+    for i in range(min(5, n)):
+        raw = rows.nth(i).inner_text().replace(" ", "").replace("\n", "")[:80]
+        print(f"  row{i}: {raw}")
+    print(f"--- end page {pn} ---")
+
     best = None
     fb = None
-    for i in range(rows.count()):
+    for i in range(n):
         flat = rows.nth(i).inner_text().replace(" ", "").replace("\n", "")
         if "IP" in flat and "状态" in flat:
             continue
@@ -78,8 +87,6 @@ def scan_rows(page):
         low = flat.lower()
         if "咪咕" not in flat and "migu" not in low:
             return (i, ip), fb
-              for i in range(min(5, rows.count())):
-    print("  row", i, rows.nth(i).inner_text().replace(" ","").replace("\n","")[:80])
     return None, fb
 
 
@@ -93,7 +100,8 @@ def _cur_page(page):
     return int((q.get("page") or ["1"])[0])
 
 
-def next_page(page):
+def next_page(page, pn):
+    # 先试按钮
     for sel in ["a.pagination-btn:has-text('下一页')",
                 "a:has-text('下一页')", "button:has-text('下一页')",
                 "a.pagination-btn:has-text('›')", "a[rel='next']"]:
@@ -104,15 +112,20 @@ def next_page(page):
             page.wait_for_timeout(1500)
             if page.locator("tr").count() != before:
                 return True
-    nxt = build_page_url(page.url, _cur_page(page) + 1)
-    page.goto(nxt, wait_until="domcontentloaded", timeout=30000)
-    page.wait_for_timeout(1200)
-    return page.locator("tr").count() > 1
+    # 按钮不行硬跳 URL page+1（保留 q= 等参数）
+    nxt = build_page_url(page.url, pn + 1)
+    try:
+        page.goto(nxt, wait_until="domcontentloaded", timeout=30000)
+        page.wait_for_timeout(1200)
+        return "page=" in nxt
+    except Exception as e:
+        print(f"next_page goto fail: {e}")
+        return False
 
 
 def grab_txt_url(page, ctx):
     cap = {"url": None}
-    # 主路：劫持 copyToClipboard 截参（headless 系统剪贴板不可靠）
+    # 主路：劫持 copyToClipboard 截参（headless 系统剪贴板不可靠 <ai-citation index="1"></ai-citation>）
     try:
         page.evaluate("""
         () => {
@@ -150,6 +163,7 @@ def grab_txt_url(page, ctx):
         return cap["url"]
     try:
         hij = page.evaluate("() => window.__captured")
+        print("hijacked =", hij)
         if hij and "format=txt" in hij and "s=" in hij and not is_blocked_url(hij.strip()):
             return hij.strip()
     except Exception:
@@ -221,7 +235,7 @@ def main():
         page = ctx.new_page()
         page.goto(BASE + "/", timeout=60000, wait_until="domcontentloaded")
 
-        # 1+2 搜 CCTV4K
+        # 1+2 搜 CCTV4K（频道名反查 IP，唯一用到 SEARCH_KW 处）
         page.wait_for_selector("input", timeout=60000)
         inp = page.locator("input").first
         inp.fill("", timeout=60000)
@@ -237,7 +251,7 @@ def main():
         ip = None
         fb = None
         for pn in range(1, MAX_PAGES + 1):
-            best, any_ok = scan_rows(page)
+            best, any_ok = scan_rows(page, pn)
             if best:
                 tgt, ip = best
                 print(f"page {pn}: hit 联通非咪咕 (搜索={SEARCH_KW})")
@@ -245,7 +259,8 @@ def main():
             if any_ok and fb is None:
                 fb = any_ok
             print(f"page {pn}: no 联通非咪咕, next")
-            if not next_page(page):
+            if not next_page(page, pn):
+                print(f"next_page failed at page {pn}, stop")
                 break
         if tgt is None and fb:
             tgt, ip = fb
