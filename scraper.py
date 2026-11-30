@@ -1,5 +1,7 @@
 import re
 import pathlib
+import random
+import time
 import traceback
 import requests
 from datetime import datetime, timezone, timedelta
@@ -12,19 +14,32 @@ OUT = LIVE / "latest.txt"
 IP_FILE = LIVE / "last_ip.txt"
 LIVE.mkdir(exist_ok=True)
 
-SEARCH_KW = "CCTV4K"
+SEARCH_KW = "联通"
 OK_WORDS = ("存活", "新上线")
 BLOCK_ROW = ("咪咕", "电信", "移动", "暂时失效")
 WANT_ROW = "联通"
 BLOCK_T = {"migu"}
-MAX_PAGES = 10
+MAX_PAGES = 2
+GAP_A, GAP_B = 6.0, 12.0
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
       "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36")
 
+IHOT_WORDS = ("ihot", "爱科幻", "爱江湖", "爱院线", "爱喜剧", "爱浪漫", "爱怀旧",
+              "爱谍战", "爱悬疑", "爱经典", "爱都市", "爱娱乐", "爱青春", "爱家庭",
+              "爱动漫", "爱玩具", "爱电竞", "爱赛车", "爱体育", "爱世界", "爱旅行",
+              "爱解密", "爱军武", "爱幼教", "爱猎奇", "爱历史", "爱科学", "爱时尚",
+              "爱探索", "爱美食", "爱奇谈")
+BESTV_WORDS = ("bestv", "百视通")
+NEWTV_WORDS = ("newtv",)
+
 
 def now_stamp():
     return datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
+
+
+def human_gap():
+    time.sleep(random.uniform(GAP_A, GAP_B))
 
 
 def read_last_ip():
@@ -66,13 +81,11 @@ def scan_rows(page, pn=1):
     if n == 0:
         print(f"page {pn}: 0 rows")
         return None, None
-    # 调试：过滤前先打本页前5行原始文本
-    print(f"--- page {pn} 前5行原始文本 ---")
+    print(f"--- page {pn} 前5行 ---")
     for i in range(min(5, n)):
         raw = rows.nth(i).inner_text().replace(" ", "").replace("\n", "")[:80]
         print(f"  row{i}: {raw}")
-    print(f"--- end page {pn} ---")
-
+    print("--- end ---")
     best = None
     fb = None
     for i in range(n):
@@ -90,18 +103,15 @@ def scan_rows(page, pn=1):
     return None, fb
 
 
-def _cur_page(page):
-    a = page.locator("a.pagination-btn.active").first
-    if a.count():
-        t = a.inner_text().strip()
-        if t.isdigit():
-            return int(t)
-    q = parse_qs(urlparse(page.url).query)
-    return int((q.get("page") or ["1"])[0])
+def hit_ratelimit(page):
+    try:
+        t = page.inner_text("body")
+        return ("过于频繁" in t) or ("请稍后重试" in t)
+    except Exception:
+        return False
 
 
 def next_page(page, pn):
-    # 先试按钮
     for sel in ["a.pagination-btn:has-text('下一页')",
                 "a:has-text('下一页')", "button:has-text('下一页')",
                 "a.pagination-btn:has-text('›')", "a[rel='next']"]:
@@ -109,23 +119,32 @@ def next_page(page, pn):
         if b.count() and b.is_visible():
             before = page.locator("tr").count()
             b.click()
-            page.wait_for_timeout(1500)
+            human_gap()
+            if hit_ratelimit(page):
+                print("限流，退避 15s")
+                time.sleep(15)
+                page.reload(wait_until="domcontentloaded")
+                page.wait_for_timeout(2000)
             if page.locator("tr").count() != before:
                 return True
-    # 按钮不行硬跳 URL page+1（保留 q= 等参数）
     nxt = build_page_url(page.url, pn + 1)
     try:
         page.goto(nxt, wait_until="domcontentloaded", timeout=30000)
-        page.wait_for_timeout(1200)
+        human_gap()
+        if hit_ratelimit(page):
+            print("限流，退避 15s")
+            time.sleep(15)
+            page.reload(wait_until="domcontentloaded")
+            page.wait_for_timeout(2000)
         return "page=" in nxt
     except Exception as e:
-        print(f"next_page goto fail: {e}")
+        print(f"next_page fail: {e}")
         return False
 
 
 def grab_txt_url(page, ctx):
     cap = {"url": None}
-    # 主路：劫持 copyToClipboard 截参（headless 系统剪贴板不可靠 <ai-citation index="1"></ai-citation>）
+    # 主路：劫持 copyToClipboard 截参（headless 系统剪贴板不可靠 <ai-citation index="9"></ai-citation>）
     try:
         page.evaluate("""
         () => {
@@ -148,7 +167,6 @@ def grab_txt_url(page, ctx):
             cap["url"] = u
 
     page.on("request", on_req)
-
     btn = page.locator("[onclick*='copyToClipboard']", has_text=re.compile(r"TXT")).first
     if btn.count() == 0:
         btn = page.get_by_text(re.compile(r"TXT接口"), exact=False).first
@@ -158,7 +176,6 @@ def grab_txt_url(page, ctx):
         return None
     btn.click()
     page.wait_for_timeout(2500)
-
     if cap["url"]:
         return cap["url"]
     try:
@@ -186,9 +203,24 @@ def grab_txt_url(page, ctx):
     return None
 
 
+def has_cctv4k(text):
+    """正文必须有 CCTV4K 类频道才继续；兼容 CCTV4K / CCTV-4K / CCTV 4K /
+       CCTV超高清 / CCTV 超高清 / CCTV-超高清 / CCTV16 4K / UHD"""
+    for line in text.splitlines():
+        n = line.split(",")[0].upper()
+        n = n.replace(" ", "").replace("-", "").replace("_", "")
+        if "CCTV" in n and ("4K" in n or "UHD" in n or "超高清" in n):
+            return True
+        raw_up = line.upper().replace(" ", "")
+        if "CCTV超高清" in raw_up or ("CCTV" in raw_up and "超高清" in raw_up):
+            return True
+    return False
+
+
 def regroup(raw):
     other = now_stamp()
-    bk = {"超高清": [], "央视": [], "卫视": [], "河南": [], other: []}
+    keys = ["超高清", "央视", "卫视", "河南", "iHot/爱系列", "BesTV/百视通", "NewTV", other]
+    bk = {k: [] for k in keys}
     for line in raw.splitlines():
         line = line.strip()
         if not line or "#genre#" in line or "://" not in line:
@@ -201,8 +233,13 @@ def regroup(raw):
         if any(w in low for w in ("migu", "咪咕", "电信", "移动")):
             continue
         up = name.upper()
-        is_uhd = ("超高清" in name) or ("4K" in up) or ("UHD" in up)  # 超清不进
-        if is_uhd:
+        if any(w in low for w in IHOT_WORDS) or "IHOT" in up:
+            g = "iHot/爱系列"
+        elif any(w in low for w in BESTV_WORDS):
+            g = "BesTV/百视通"
+        elif any(w in low for w in NEWTV_WORDS):
+            g = "NewTV"
+        elif ("超高清" in name) or ("4K" in up) or ("UHD" in up):  # 超清不进
             g = "超高清"
         elif "CCTV" in up or "央视" in name:
             g = "央视"
@@ -214,9 +251,9 @@ def regroup(raw):
             g = other
         bk[g].append((name, url))
     out = []
-    for g in ["超高清", "央视", "卫视", "河南", other]:
+    for g in keys:
         if not bk.get(g):
-            continue
+            continue          # 空组不输出
         out.append(f"{g},#genre#")
         for n, u in bk[g]:
             out.append(f"{n},{u}")
@@ -235,7 +272,6 @@ def main():
         page = ctx.new_page()
         page.goto(BASE + "/", timeout=60000, wait_until="domcontentloaded")
 
-        # 1+2 搜 CCTV4K（频道名反查 IP，唯一用到 SEARCH_KW 处）
         page.wait_for_selector("input", timeout=60000)
         inp = page.locator("input").first
         inp.fill("", timeout=60000)
@@ -246,7 +282,6 @@ def main():
             timeout=30000)
         page.wait_for_timeout(1200)
 
-        # 3 翻页找首个 联通/非咪咕/存活
         tgt = None
         ip = None
         fb = None
@@ -259,8 +294,10 @@ def main():
             if any_ok and fb is None:
                 fb = any_ok
             print(f"page {pn}: no 联通非咪咕, next")
+            if pn == MAX_PAGES:
+                break
             if not next_page(page, pn):
-                print(f"next_page failed at page {pn}, stop")
+                print(f"next_page failed at {pn}")
                 break
         if tgt is None and fb:
             tgt, ip = fb
@@ -269,13 +306,11 @@ def main():
             raise SystemExit(f"翻{MAX_PAGES}页无存活/新上线 联通节点 (搜索={SEARCH_KW})")
 
         print("picked ip:", ip, "| last ip:", last_ip or "(none)")
-        # 8 同 IP 跳过复制 TXT
         if ip == last_ip:
-            print(f"SKIP: 本次 IP 与上次相同({ip})，不复制 TXT接口，不覆盖 latest.txt")
+            print(f"SKIP: 同 IP({ip})，不复制 TXT，不覆盖 latest.txt")
             browser.close()
             return
 
-        # 4 进详情 5 查看频道列表 6 复制 TXT接口
         page.locator("tr").nth(tgt).locator("td").first.click()
         page.wait_for_timeout(4000)
         page.get_by_text("查看频道列表", exact=False).first.click()
@@ -292,10 +327,14 @@ def main():
         r.encoding = r.apparent_encoding or "utf-8"
     text = r.text.strip()
     if len(text) < 20:
-        raise SystemExit("TXT 正文为空，保留旧 latest.txt 不覆盖")
+        raise SystemExit("TXT 正文为空，保留旧 latest.txt")
+
+    if not has_cctv4k(text):
+        raise SystemExit("频道列表无 CCTV4K/超高清，按规则不采用此 IP，保留旧 latest.txt")
+
     g = regroup(text)
     if not g.strip():
-        raise SystemExit("分组后为空，保留旧 latest.txt 不覆盖")
+        raise SystemExit("分组后为空，保留旧 latest.txt")
 
     OUT.write_text(g, encoding="utf-8")
     write_last_ip(ip)
