@@ -6,11 +6,13 @@ from datetime import datetime, timezone, timedelta
 from urllib.parse import parse_qs, urlparse, urlencode, urlunparse
 from playwright.sync_api import sync_playwright
 
-BASE = "http://iptv.cqshushu.com"
-OUT = pathlib.Path("live/latest.txt")
-OUT.parent.mkdir(exist_ok=True)
+BASE = "https://iptv.cqshushu.com"
+LIVE = pathlib.Path("live")
+OUT = LIVE / "latest.txt"
+IP_FILE = LIVE / "last_ip.txt"
+LIVE.mkdir(exist_ok=True)
 
-SEARCH_KW = "CCTV4K"          # 只用于首页搜索框：频道名反查 IP
+SEARCH_KW = "CCTV4K"
 OK_WORDS = ("存活", "新上线")
 BLOCK_ROW = ("咪咕", "电信", "移动", "暂时失效")
 WANT_ROW = "联通"
@@ -23,6 +25,16 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
 
 def now_stamp():
     return datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
+
+
+def read_last_ip():
+    if IP_FILE.exists():
+        return IP_FILE.read_text(encoding="utf-8").strip()
+    return ""
+
+
+def write_last_ip(ip):
+    IP_FILE.write_text(ip, encoding="utf-8")
 
 
 def is_blocked_url(u):
@@ -41,7 +53,6 @@ def build_page_url(cur, n):
 
 
 def row_hit(flat):
-    # flat = 行 inner_text 去空格；不拿 CCTV4K 比行文本，只挑节点
     if not any(w in flat for w in OK_WORDS):
         return False
     if any(b in flat for b in BLOCK_ROW):
@@ -99,8 +110,7 @@ def next_page(page):
 
 def grab_txt_url(page, ctx):
     cap = {"url": None}
-
-    # 主路：进详情页先劫持 copyToClipboard，截参数，不碰系统剪贴板 <ai-citation index="9"></ai-citation>
+    # 主路：劫持 copyToClipboard 截参（headless 系统剪贴板不可靠）
     try:
         page.evaluate("""
         () => {
@@ -122,7 +132,7 @@ def grab_txt_url(page, ctx):
                 and "s=" in u and "t=" in u and not is_blocked_url(u)):
             cap["url"] = u
 
-    page.on("request", on_req)   # 路1 XHR
+    page.on("request", on_req)
 
     btn = page.locator("[onclick*='copyToClipboard']", has_text=re.compile(r"TXT")).first
     if btn.count() == 0:
@@ -136,29 +146,21 @@ def grab_txt_url(page, ctx):
 
     if cap["url"]:
         return cap["url"]
-
-    # 路0 回收劫持值
     try:
         hij = page.evaluate("() => window.__captured")
         if hij and "format=txt" in hij and "s=" in hij and not is_blocked_url(hij.strip()):
             return hij.strip()
     except Exception:
         pass
-
-    # 路2 系统剪贴板 <ai-citation index="9"></ai-citation>
     try:
         clip = page.evaluate("() => navigator.clipboard.readText()")
         if clip and "format=txt" in clip and "s=" in clip and not is_blocked_url(clip.strip()):
             return clip.strip()
     except Exception:
         pass
-
-    # 路3 新 tab
     for pg in ctx.pages:
         if "format=txt" in pg.url and "s=" in pg.url and not is_blocked_url(pg.url):
             return pg.url
-
-    # 路4 a[href]
     a = page.locator("a[href*='format=txt']").first
     if a.count():
         h = a.get_attribute("href") or ""
@@ -207,16 +209,17 @@ def regroup(raw):
 
 
 def main():
+    last_ip = read_last_ip()
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         ctx = browser.new_context(
             user_agent=UA,
-            permissions=["clipboard-read", "clipboard-write"],  # <ai-citation index="9"></ai-citation>
+            permissions=["clipboard-read", "clipboard-write"],
         )
         page = ctx.new_page()
         page.goto(BASE + "/", timeout=60000, wait_until="domcontentloaded")
 
-        # 首页搜索框：频道名反查 IP（唯一用到 SEARCH_KW 的地方）
+        # 1+2 搜 CCTV4K
         page.wait_for_selector("input", timeout=60000)
         inp = page.locator("input").first
         inp.fill("", timeout=60000)
@@ -227,6 +230,7 @@ def main():
             timeout=30000)
         page.wait_for_timeout(1200)
 
+        # 3 翻页找首个 联通/非咪咕/存活
         tgt = None
         ip = None
         fb = None
@@ -234,7 +238,7 @@ def main():
             best, any_ok = scan_rows(page)
             if best:
                 tgt, ip = best
-                print(f"page {pn}: hit 联通非咪咕节点 (搜索={SEARCH_KW})")
+                print(f"page {pn}: hit 联通非咪咕 (搜索={SEARCH_KW})")
                 break
             if any_ok and fb is None:
                 fb = any_ok
@@ -247,12 +251,18 @@ def main():
         if tgt is None:
             raise SystemExit(f"翻{MAX_PAGES}页无存活/新上线 联通节点 (搜索={SEARCH_KW})")
 
-        print("picked ip:", ip)
+        print("picked ip:", ip, "| last ip:", last_ip or "(none)")
+        # 8 同 IP 跳过复制 TXT
+        if ip == last_ip:
+            print(f"SKIP: 本次 IP 与上次相同({ip})，不复制 TXT接口，不覆盖 latest.txt")
+            browser.close()
+            return
+
+        # 4 进详情 5 查看频道列表 6 复制 TXT接口
         page.locator("tr").nth(tgt).locator("td").first.click()
         page.wait_for_timeout(4000)
         page.get_by_text("查看频道列表", exact=False).first.click()
         page.wait_for_timeout(3500)
-
         txt_url = grab_txt_url(page, ctx)
         browser.close()
 
@@ -265,20 +275,22 @@ def main():
         r.encoding = r.apparent_encoding or "utf-8"
     text = r.text.strip()
     if len(text) < 20:
-        raise SystemExit("TXT 正文为空")
+        raise SystemExit("TXT 正文为空，保留旧 latest.txt 不覆盖")
     g = regroup(text)
     if not g.strip():
-        raise SystemExit("分组后为空")
+        raise SystemExit("分组后为空，保留旧 latest.txt 不覆盖")
+
     OUT.write_text(g, encoding="utf-8")
-    print("saved", OUT, now_stamp())
+    write_last_ip(ip)
+    print("saved", OUT, "last_ip=", ip, now_stamp())
 
 
 if __name__ == "__main__":
     try:
         main()
-    except SystemExit:
+    except SystemExit as e:
+        print("SYSTEMEXIT:", e)
         raise
     except Exception:
         traceback.print_exc()
-        if not OUT.exists() or OUT.stat().st_size == 0:
-            OUT.write_text("#EXTM3U\n# auto fallback\n", encoding="utf-8")
+        raise
