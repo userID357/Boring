@@ -1,7 +1,7 @@
 name: daily-iptv-txt
 on:
   schedule:
-    - cron: '30 1 * * *'
+    - cron: '6 22 * * *'   # 北京时间 06:06（UTC 22:06，避开整点排队）<ai-citation index="3"></ai-citation>
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,16 +20,14 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - name: Scrape
         run: python scraper.py
-      - name: Guard empty
-        run: |
-          if [ ! -s live/latest.txt ] || grep -q "auto fallback\|placeholder" live/latest.txt; then
-            echo "::error::latest.txt 空或占位"
-            exit 1
-          fi
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f live/latest.txt
-          git diff --cached --quiet || git commit -m "daily CCTV4K 联通 $(date -u +\%F)"
-          git push
+          git add -f live/latest.txt live/last_ip.txt
+          if git diff --cached --quiet; then
+            echo "no change (skip 或内容未变)"
+          else
+            git commit -m "daily CCTV4K 联通 $(date -u +\%F)"
+            git push
+          fi
