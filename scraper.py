@@ -78,6 +78,8 @@ def scan_rows(page):
         low = flat.lower()
         if "咪咕" not in flat and "migu" not in low:
             return (i, ip), fb
+              for i in range(min(5, rows.count())):
+    print("  row", i, rows.nth(i).inner_text().replace(" ","").replace("\n","")[:80])
     return None, fb
 
 
