@@ -11,15 +11,21 @@ from playwright.sync_api import sync_playwright
 BASE = "https://iptv.cqshushu.com"
 LIVE = pathlib.Path("live")
 OUT = LIVE / "latest.txt"
-IP_FILE = LIVE / "last_ip.txt"
 LIVE.mkdir(exist_ok=True)
 
-SEARCH_KW = "联通"
+PROVINCES = [
+    "北京", "天津", "上海", "重庆",
+    "河北", "山西", "辽宁", "吉林", "黑龙江", "江苏", "浙江", "安徽",
+    "福建", "江西", "山东", "河南", "湖北", "湖南", "广东", "海南",
+    "四川", "贵州", "云南", "陕西", "甘肃", "青海", "台湾",
+    "内蒙古", "广西", "西藏", "宁夏", "新疆",
+    "香港", "澳门",
+]
 OK_WORDS = ("存活", "新上线")
 BLOCK_ROW = ("咪咕", "电信", "移动", "暂时失效")
 WANT_ROW = "联通"
 BLOCK_T = {"migu"}
-MAX_PAGES = 2
+MAX_PAGES_PER_PROV = 2
 GAP_A, GAP_B = 6.0, 12.0
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -38,16 +44,8 @@ def now_stamp():
     return datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
 
 
-def human_gap():
-    time.sleep(random.uniform(GAP_A, GAP_B))
-
-
-def read_last_ip():
-    return IP_FILE.read_text(encoding="utf-8").strip() if IP_FILE.exists() else ""
-
-
-def write_last_ip(ip):
-    IP_FILE.write_text(ip, encoding="utf-8")
+def human_gap(a=GAP_A, b=GAP_B):
+    time.sleep(random.uniform(a, b))
 
 
 def is_blocked_url(u):
@@ -75,17 +73,12 @@ def row_hit(flat):
     return bool(re.search(r"(\d{1,3}\.){3}\d{1,3}", flat))
 
 
-def scan_rows(page, pn=1):
+def scan_rows(page, pn=1, tag=""):
     rows = page.locator("tr")
     n = rows.count()
     if n == 0:
-        print(f"page {pn}: 0 rows")
+        print(f"[{tag}] page {pn}: 0 rows")
         return None, None
-    print(f"--- page {pn} 前5行 ---")
-    for i in range(min(5, n)):
-        raw = rows.nth(i).inner_text().replace(" ", "").replace("\n", "")[:80]
-        print(f"  row{i}: {raw}")
-    print("--- end ---")
     best = None
     fb = None
     for i in range(n):
@@ -111,7 +104,7 @@ def hit_ratelimit(page):
         return False
 
 
-def next_page(page, pn):
+def next_page(page, pn, tag=""):
     for sel in ["a.pagination-btn:has-text('下一页')",
                 "a:has-text('下一页')", "button:has-text('下一页')",
                 "a.pagination-btn:has-text('›')", "a[rel='next']"]:
@@ -121,7 +114,7 @@ def next_page(page, pn):
             b.click()
             human_gap()
             if hit_ratelimit(page):
-                print("限流，退避 15s")
+                print(f"[{tag}] 限流退避15s")
                 time.sleep(15)
                 page.reload(wait_until="domcontentloaded")
                 page.wait_for_timeout(2000)
@@ -132,19 +125,38 @@ def next_page(page, pn):
         page.goto(nxt, wait_until="domcontentloaded", timeout=30000)
         human_gap()
         if hit_ratelimit(page):
-            print("限流，退避 15s")
+            print(f"[{tag}] 限流退避15s")
             time.sleep(15)
             page.reload(wait_until="domcontentloaded")
             page.wait_for_timeout(2000)
         return "page=" in nxt
     except Exception as e:
-        print(f"next_page fail: {e}")
+        print(f"[{tag}] next_page fail: {e}")
+        return False
+
+
+def back_to_home(page):
+    """优先点页面上的返回列表/返回按钮，找不到再 goto 首页 <ai-citation index="2"></ai-citation>"""
+    for txt in ["返回列表", "返回", "回列表", "返回首页"]:
+        b = page.get_by_text(txt, exact=False).first
+        if b.count() and b.is_visible():
+            try:
+                b.click()
+                page.wait_for_selector("input", timeout=15000)
+                page.wait_for_timeout(800)
+                return True
+            except Exception:
+                pass
+    try:
+        page.goto(BASE + "/", wait_until="domcontentloaded", timeout=30000)
+        page.wait_for_selector("input", timeout=15000)
+        return True
+    except Exception:
         return False
 
 
 def grab_txt_url(page, ctx):
     cap = {"url": None}
-    # 主路：劫持 copyToClipboard 截参（headless 系统剪贴板不可靠 <ai-citation index="9"></ai-citation>）
     try:
         page.evaluate("""
         () => {
@@ -180,7 +192,6 @@ def grab_txt_url(page, ctx):
         return cap["url"]
     try:
         hij = page.evaluate("() => window.__captured")
-        print("hijacked =", hij)
         if hij and "format=txt" in hij and "s=" in hij and not is_blocked_url(hij.strip()):
             return hij.strip()
     except Exception:
@@ -204,11 +215,8 @@ def grab_txt_url(page, ctx):
 
 
 def has_cctv4k(text):
-    """正文必须有 CCTV4K 类频道才继续；兼容 CCTV4K / CCTV-4K / CCTV 4K /
-       CCTV超高清 / CCTV 超高清 / CCTV-超高清 / CCTV16 4K / UHD"""
     for line in text.splitlines():
-        n = line.split(",")[0].upper()
-        n = n.replace(" ", "").replace("-", "").replace("_", "")
+        n = line.split(",")[0].upper().replace(" ", "").replace("-", "").replace("_", "")
         if "CCTV" in n and ("4K" in n or "UHD" in n or "超高清" in n):
             return True
         raw_up = line.upper().replace(" ", "")
@@ -221,6 +229,7 @@ def regroup(raw):
     other = now_stamp()
     keys = ["超高清", "央视", "卫视", "河南", "iHot/爱系列", "BesTV/百视通", "NewTV", other]
     bk = {k: [] for k in keys}
+    seen = set()
     for line in raw.splitlines():
         line = line.strip()
         if not line or "#genre#" in line or "://" not in line:
@@ -229,6 +238,9 @@ def regroup(raw):
         if len(p) < 2:
             continue
         name, url = p[0].strip(), p[1].strip()
+        if url in seen:
+            continue
+        seen.add(url)
         low = (name + " " + url).lower()
         if any(w in low for w in ("migu", "咪咕", "电信", "移动")):
             continue
@@ -253,7 +265,7 @@ def regroup(raw):
     out = []
     for g in keys:
         if not bk.get(g):
-            continue          # 空组不输出
+            continue
         out.append(f"{g},#genre#")
         for n, u in bk[g]:
             out.append(f"{n},{u}")
@@ -261,8 +273,75 @@ def regroup(raw):
     return "\n".join(out).rstrip() + "\n"
 
 
+def scrape_one_province(page, ctx, prov):
+    """返回该省拉到的 TXT 正文字符串；没节点/没接口返回 ''"""
+    kw = f"{prov}联通"
+    print(f"\n===== 省份 {prov} 搜索词={kw} =====")
+    try:
+        page.wait_for_selector("input", timeout=20000)
+        inp = page.locator("input").first
+        inp.fill("", timeout=20000)
+        inp.fill(kw, timeout=20000)
+        inp.press("Enter")
+        page.wait_for_function(
+            "() => document.querySelectorAll('tr').length>1 && !document.body.innerText.includes('加载中')",
+            timeout=30000)
+        page.wait_for_timeout(1000)
+    except Exception as e:
+        print(f"[{prov}] 搜索失败: {e}")
+        return ""
+
+    tgt = None
+    ip = None
+    fb = None
+    for pn in range(1, MAX_PAGES_PER_PROV + 1):
+        best, any_ok = scan_rows(page, pn, prov)
+        if best:
+            tgt, ip = best
+            print(f"[{prov}] page{pn} hit 联通非咪咕")
+            break
+        if any_ok and fb is None:
+            fb = any_ok
+        print(f"[{prov}] page{pn} 无合适，next")
+        if pn == MAX_PAGES_PER_PROV:
+            break
+        if not next_page(page, pn, prov):
+            break
+    if tgt is None and fb:
+        tgt, ip = fb
+        print(f"[{prov}] 用联通兜底行")
+    if tgt is None:
+        print(f"[{prov}] 无存活联通节点，跳过")
+        return ""
+
+    print(f"[{prov}] picked ip={ip}")
+    try:
+        page.locator("tr").nth(tgt).locator("td").first.click()
+        page.wait_for_timeout(3500)
+        page.get_by_text("查看频道列表", exact=False).first.click()
+        page.wait_for_timeout(3000)
+    except Exception as e:
+        print(f"[{prov}] 进详情失败: {e}")
+        return ""
+
+    txt_url = grab_txt_url(page, ctx)
+    if not txt_url:
+        print(f"[{prov}] 没拿到 TXT接口")
+        return ""
+    try:
+        r = requests.get(txt_url, headers={"User-Agent": UA, "Referer": BASE + "/"}, timeout=30)
+        if r.encoding is None or r.encoding.lower() == "iso-8859-1":
+            r.encoding = r.apparent_encoding or "utf-8"
+        body = r.text.strip()
+        print(f"[{prov}] 拉到 {len(body)} 字节")
+        return body if len(body) >= 20 else ""
+    except Exception as e:
+        print(f"[{prov}] 请求 TXT 失败: {e}")
+        return ""
+
+
 def main():
-    last_ip = read_last_ip()
+    merged_lines = []
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         ctx = browser.new_context(
@@ -271,74 +350,38 @@ def main():
         )
         page = ctx.new_page()
         page.goto(BASE + "/", timeout=60000, wait_until="domcontentloaded")
+        page.wait_for_selector("input", timeout=30000)
 
-        page.wait_for_selector("input", timeout=60000)
-        inp = page.locator("input").first
-        inp.fill("", timeout=60000)
-        inp.fill(SEARCH_KW, timeout=60000)
-        inp.press("Enter")
-        page.wait_for_function(
-            "() => document.querySelectorAll('tr').length>1 && !document.body.innerText.includes('加载中')",
-            timeout=30000)
-        page.wait_for_timeout(1200)
-
-        tgt = None
-        ip = None
-        fb = None
-        for pn in range(1, MAX_PAGES + 1):
-            best, any_ok = scan_rows(page, pn)
-            if best:
-                tgt, ip = best
-                print(f"page {pn}: hit 联通非咪咕 (搜索={SEARCH_KW})")
-                break
-            if any_ok and fb is None:
-                fb = any_ok
-            print(f"page {pn}: no 联通非咪咕, next")
-            if pn == MAX_PAGES:
-                break
-            if not next_page(page, pn):
-                print(f"next_page failed at {pn}")
-                break
-        if tgt is None and fb:
-            tgt, ip = fb
-            print("warn: 用联通兜底行")
-        if tgt is None:
-            raise SystemExit(f"翻{MAX_PAGES}页无存活/新上线 联通节点 (搜索={SEARCH_KW})")
-
-        print("picked ip:", ip, "| last ip:", last_ip or "(none)")
-        if ip == last_ip:
-            print(f"SKIP: 同 IP({ip})，不复制 TXT，不覆盖 latest.txt")
-            browser.close()
-            return
-
-        page.locator("tr").nth(tgt).locator("td").first.click()
-        page.wait_for_timeout(4000)
-        page.get_by_text("查看频道列表", exact=False).first.click()
-        page.wait_for_timeout(3500)
-        txt_url = grab_txt_url(page, ctx)
+        for idx, prov in enumerate(PROVINCES):
+            body = scrape_one_province(page, ctx, prov)
+            if body:
+                merged_lines.append(body)
+            # 回首页重搜（点返回按钮优先，失败 goto 兜底）<ai-citation index="2"></ai-citation>
+            if idx < len(PROVINCES) - 1:
+                if not back_to_home(page):
+                    print(f"[{prov}] 返回首页失败，重建 page")
+                    try:
+                        page.close()
+                    except Exception:
+                        pass
+                    page = ctx.new_page()
+                    page.goto(BASE + "/", timeout=60000, wait_until="domcontentloaded")
+                    page.wait_for_selector("input", timeout=30000)
+                human_gap()   # 省份间慢节奏 <ai-citation index="1"></ai-citation>
         browser.close()
 
-    if not txt_url:
-        raise SystemExit("五路兜底都没拿到 TXT接口 URL")
-    print("today api:", txt_url[:110])
+    if not merged_lines:
+        raise SystemExit("所有省份都没拉到任何 TXT，保留旧 latest.txt")
 
-    r = requests.get(txt_url, headers={"User-Agent": UA, "Referer": BASE + "/"}, timeout=30)
-    if r.encoding is None or r.encoding.lower() == "iso-8859-1":
-        r.encoding = r.apparent_encoding or "utf-8"
-    text = r.text.strip()
-    if len(text) < 20:
-        raise SystemExit("TXT 正文为空，保留旧 latest.txt")
+    all_text = "\n".join(merged_lines)
+    if not has_cctv4k(all_text):
+        raise SystemExit("合并全文无 CCTV4K/CCTV超高清，按规则不采用，保留旧 latest.txt")
 
-    if not has_cctv4k(text):
-        raise SystemExit("频道列表无 CCTV4K/超高清，按规则不采用此 IP，保留旧 latest.txt")
-
-    g = regroup(text)
+    g = regroup(all_text)
     if not g.strip():
         raise SystemExit("分组后为空，保留旧 latest.txt")
-
     OUT.write_text(g, encoding="utf-8")
-    write_last_ip(ip)
-    print("saved", OUT, "last_ip=", ip, now_stamp())
+    print("saved", OUT, "provinces_hit=", len(merged_lines), now_stamp())
 
 
 if __name__ == "__main__":
