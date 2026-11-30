@@ -478,18 +478,27 @@ def main():
         browser.close()          # 缩进 8 格，还在 with 里面 <ai-citation index="1"></ai-citation>
 
     # ↓↓↓ 以下全部顶格，退出 with sync_playwright() 之后 ↓↓↓
-if not merged:
-    raise SystemExit("所有城市都没拉到 TXT，保留旧 latest.txt")
+    if not merged:
+        raise SystemExit("所有城市都没拉到 TXT，保留旧 latest.txt")
 
-all_text = "\n".join(merged)
-if not has_cctv4k(all_text) and not PRIORITY_HITS:
-    raise SystemExit("合并全文无 CCTV4K/CCTV超高清，保留旧 latest.txt")
+    all_text = "\n".join(merged)
+    if not has_cctv4k(all_text) and not PRIORITY_HITS:
+        raise SystemExit("合并全文无 CCTV4K/CCTV超高清，保留旧 latest.txt")
 
-g = regroup(all_text)
-if not g.strip():
-    raise SystemExit("分组后为空，保留旧 latest.txt")
+    g = regroup(all_text)
+    if not g.strip():
+        raise SystemExit("分组后为空，保留旧 latest.txt")
 
-OUT.parent.mkdir(parents=True, exist_ok=True)
-OUT.write_text(g, encoding="utf-8")   # 写模式会整体覆盖 
-print("WROTE", OUT.resolve(), OUT.stat().st_size, "bytes", flush=True)
-print("cities_hit=", len(merged), "priority=", len(PRIORITY_HITS), now_stamp(), flush=True)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(g, encoding="utf-8")   # 写模式会整体覆盖 
+    print("WROTE", OUT.resolve(), OUT.stat().st_size, "bytes", flush=True)
+    print("cities_hit=", len(merged), "priority=", len(PRIORITY_HITS), now_stamp(), flush=True)
+if __name__ == "__main__":
+    try:
+        main()
+    except SystemExit as e:
+        print("SYSTEMEXIT:", e)
+        raise
+    except Exception:
+        traceback.print_exc()
+        raise
