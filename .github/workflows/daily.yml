@@ -15,7 +15,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -40,7 +40,8 @@ jobs:
           python -m py_compile scraper.py
 
       - name: Scrape
-        run: python -u scraper.py
+        run: timeout 2400 python -u scraper.py
+        timeout-minutes: 45
         env:
           PYTHONUNBUFFERED: "1"
           TZ: Asia/Shanghai
@@ -56,9 +57,13 @@ jobs:
           fi
           wc -c live/latest.txt
           git add -f live/latest.txt
+          if [ -f live/hit_cities.txt ]; then
+            git add -f live/hit_cities.txt
+          fi
           if git diff --cached --quiet; then
-            echo "no change (内容未变，合法跳过)"
+            echo "no change (内容未变 / 命中城市集合未变，合法跳过)"
           else
             git commit -m "daily iptv $(date -u +\%F)"
             git push
           fi
+          git status --porcelain=v1 --untracked-files=all || true
