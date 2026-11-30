@@ -1,7 +1,7 @@
 name: daily-iptv-txt
 on:
   schedule:
-    - cron: '6 22 * * *'   # 北京时间 06:06（UTC 22:06，避开整点排队）<ai-citation index="3"></ai-citation>
+    - cron: '0 22 * * *'   # UTC 22:00 = 北京 06:00
   workflow_dispatch:
 permissions:
   contents: write
@@ -26,8 +26,8 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -f live/latest.txt live/last_ip.txt
           if git diff --cached --quiet; then
-            echo "no change (skip 或内容未变)"
+            echo "no change (skip / 无CCTV4K / 内容未变)"
           else
-            git commit -m "daily CCTV4K 联通 $(date -u +\%F)"
+            git commit -m "daily 联通CCTV4K $(date -u +\%F)"
             git push
           fi
