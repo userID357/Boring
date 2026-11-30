@@ -45,7 +45,7 @@ def now_stamp():
 
 
 def human_gap(a=GAP_A, b=GAP_B):
-    time.sleep(random.uniform(a, b))
+    time.sleep(random.uniform(a, b))   # 抖动间隔，固定 sleep 也是机器指纹 <ai-citation index="4"></ai-citation>
 
 
 def is_blocked_url(u):
@@ -135,24 +135,39 @@ def next_page(page, pn, tag=""):
         return False
 
 
-def back_to_home(page):
-    """优先点页面上的返回列表/返回按钮，找不到再 goto 首页 <ai-citation index="2"></ai-citation>"""
+def ensure_home(page, ctx):
+    """保证回到有 input 的首页；按钮→goto→关页重开，三次失败返回 None <ai-citation index="6"></ai-citation>"""
     for txt in ["返回列表", "返回", "回列表", "返回首页"]:
         b = page.get_by_text(txt, exact=False).first
         if b.count() and b.is_visible():
             try:
                 b.click()
-                page.wait_for_selector("input", timeout=15000)
-                page.wait_for_timeout(800)
-                return True
+                page.wait_for_selector("input", state="visible", timeout=20000)
+                return page
             except Exception:
                 pass
+    for attempt in range(3):
+        try:
+            page.goto(BASE + "/", wait_until="domcontentloaded", timeout=45000)
+            page.wait_for_selector("input", state="visible", timeout=20000)
+            return page
+        except Exception as e:
+            print(f"ensure_home goto 第{attempt+1}次失败: {e}")
+            time.sleep(8)
     try:
-        page.goto(BASE + "/", wait_until="domcontentloaded", timeout=30000)
-        page.wait_for_selector("input", timeout=15000)
-        return True
+        page.close()
     except Exception:
-        return False
+        pass
+    np = ctx.new_page()
+    for attempt in range(3):
+        try:
+            np.goto(BASE + "/", wait_until="domcontentloaded", timeout=45000)
+            np.wait_for_selector("input", state="visible", timeout=20000)
+            return np
+        except Exception as e:
+            print(f"新 page goto 第{attempt+1}次失败: {e}")
+            time.sleep(8)
+    return None
 
 
 def grab_txt_url(page, ctx):
@@ -274,11 +289,10 @@ def regroup(raw):
 
 
 def scrape_one_province(page, ctx, prov):
-    """返回该省拉到的 TXT 正文字符串；没节点/没接口返回 ''"""
     kw = f"{prov}联通"
     print(f"\n===== 省份 {prov} 搜索词={kw} =====")
     try:
-        page.wait_for_selector("input", timeout=20000)
+        page.wait_for_selector("input", state="visible", timeout=20000)
         inp = page.locator("input").first
         inp.fill("", timeout=20000)
         inp.fill(kw, timeout=20000)
@@ -349,25 +363,26 @@ def main():
             permissions=["clipboard-read", "clipboard-write"],
         )
         page = ctx.new_page()
-        page.goto(BASE + "/", timeout=60000, wait_until="domcontentloaded")
-        page.wait_for_selector("input", timeout=30000)
+        page = ensure_home(page, ctx)
+        if page is None:
+            raise SystemExit("首次首页都打不开，放弃")
 
         for idx, prov in enumerate(PROVINCES):
+            page = ensure_home(page, ctx)
+            if page is None:
+                print("无法恢复首页，提前收工，用已拿到省份合并")
+                break
+
             body = scrape_one_province(page, ctx, prov)
             if body:
                 merged_lines.append(body)
-            # 回首页重搜（点返回按钮优先，失败 goto 兜底）<ai-citation index="2"></ai-citation>
+
             if idx < len(PROVINCES) - 1:
-                if not back_to_home(page):
-                    print(f"[{prov}] 返回首页失败，重建 page")
-                    try:
-                        page.close()
-                    except Exception:
-                        pass
-                    page = ctx.new_page()
-                    page.goto(BASE + "/", timeout=60000, wait_until="domcontentloaded")
-                    page.wait_for_selector("input", timeout=30000)
-                human_gap()   # 省份间慢节奏 <ai-citation index="1"></ai-citation>
+                human_gap()
+                page = ensure_home(page, ctx)
+                if page is None:
+                    print("返回首页彻底失败，提前收工")
+                    break
         browser.close()
 
     if not merged_lines:
