@@ -1,1 +1,57 @@
-{}
+{
+ "https://iptv.445569.xyz/live.m3u": {
+  "alive": true,
+  "has_4k": true,
+  "fresh": false
+ },
+ "https://github.com/q1017673817/iptvz/raw/main/zubo_all.txt": {
+  "alive": true,
+  "has_4k": true,
+  "fresh": false
+ },
+ "https://github.com/kakaxi-1/IPTV/raw/main/iptv.txt": {
+  "alive": true,
+  "has_4k": true,
+  "fresh": false
+ },
+ "https://github.com/zengzifeng520/ZZF/raw/main/data/public/all.m3u": {
+  "alive": true,
+  "has_4k": true,
+  "fresh": false
+ },
+ "https://github.com/zengzifeng520/china-iptv-sources/raw/main/output/top20.m3u": {
+  "alive": true,
+  "has_4k": true,
+  "fresh": false
+ },
+ "https://github.com/vbskycn/iptv/raw/master/tv/iptv4.txt": {
+  "alive": true,
+  "has_4k": true,
+  "fresh": false
+ },
+ "https://github.com/CCSH/IPTV/raw/main/live.txt": {
+  "alive": true,
+  "has_4k": true,
+  "fresh": false
+ },
+ "https://github.com/TianmuTNT/iptv/raw/main/iptv.txt": {
+  "alive": true,
+  "has_4k": false,
+  "fresh": false
+ },
+ "https://github.com/YueChan/Live/raw/main/IPTV.m3u": {
+  "alive": true,
+  "has_4k": true,
+  "fresh": false
+ },
+ "https://github.com/cs3306/IPTV-Sources/raw/main/data/output/iptv_collection.m3u": {
+  "alive": true,
+  "has_4k": true,
+  "fresh": false
+ },
+ "https://github.com/jn950/live/raw/main/tv/pllive.txt": {
+  "alive": true,
+  "has_4k": true,
+  "fresh": false
+ }
+}
