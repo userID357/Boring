@@ -1,4 +1,4 @@
-name: Build IPTV
+name: Build Boring
 
 on:
   schedule:
