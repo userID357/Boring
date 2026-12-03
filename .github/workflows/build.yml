@@ -26,14 +26,14 @@ jobs:
       - name: Run build
         run: python build.py
 
-      - name: Commit
+      - name: Commit products
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add iptv_main.txt source_state.json
+          git add iptv_mobile.txt iptv_telecom.txt iptv_unicom.txt source_state.json
           if git diff --cached --quiet; then
             echo "no changes"
           else
-            git commit -m "chore: update iptv_main $(date -u +'%Y%m%d%H%M')"
+            git commit -m "chore: update iptv mobile/telecom/unicom $(date -u +'%Y%m%d%H%M')"
             git push
           fi
