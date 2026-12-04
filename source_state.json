@@ -15,13 +15,13 @@
   "fresh": false
  },
  "https://github.com/zengzifeng520/ZZF/raw/main/data/public/all.m3u": {
-  "alive": true,
-  "has_4k": true,
+  "alive": false,
+  "has_4k": false,
   "fresh": false
  },
  "https://github.com/zengzifeng520/china-iptv-sources/raw/main/output/top20.m3u": {
-  "alive": true,
-  "has_4k": true,
+  "alive": false,
+  "has_4k": false,
   "fresh": false
  },
  "https://github.com/vbskycn/iptv/raw/master/tv/iptv4.txt": {
