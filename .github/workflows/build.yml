@@ -20,20 +20,27 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install deps
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install Python deps
         run: pip install requests
 
       - name: Run build
         run: python build.py
+        env:
+          TZ: Asia/Shanghai
 
       - name: Commit products
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add iptv_mobile.txt iptv_telecom.txt iptv_unicom.txt source_state.json
+          git add Boring_mo.txt Boring_tele.txt Boring_uni.txt source_state.json
           if git diff --cached --quiet; then
             echo "no changes"
           else
-            git commit -m "chore: update iptv mobile/telecom/unicom $(date -u +'%Y%m%d%H%M')"
+            git commit -m "chore: rebuild iptv $(date -u +'%Y%m%d%H%M')"
             git push
           fi
