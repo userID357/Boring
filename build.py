@@ -17,9 +17,9 @@ STATE_PATH = os.path.join(BASE, "source_state.json")
 ORDER = ["超高清", "央视", "央视数字", "卫视", "河南", "音乐", "影视", "综艺"]
 NETS = ["移动", "电信", "联通"]
 OUT = {
-    "移动": os.path.join(BASE, "iptv_mobile.txt"),
-    "电信": os.path.join(BASE, "iptv_telecom.txt"),
-    "联通": os.path.join(BASE, "iptv_unicom.txt"),
+    "移动": os.path.join(BASE, "Boring_mo.txt"),
+    "电信": os.path.join(BASE, "Boring_tele.txt"),
+    "联通": os.path.join(BASE, "Boring_uni.txt"),
 }
 
 ERRORS = []
