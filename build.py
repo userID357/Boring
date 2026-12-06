@@ -13,22 +13,19 @@ STAMP = datetime.now(TZ).strftime("%Y%m%d%H%M")
 
 JIEKOU_HOME = "https://iptv.cqshushu.com/jiekou.php"
 STATE_PATH = os.path.join(BASE, "source_state.json")
+OUTPUT_DIR = os.path.join(BASE, "output")
+os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 ORDER = ["超高清", "央视", "央视数字", "卫视", "河南", "音乐", "影视", "综艺"]
-NETS = ["移动", "电信", "联通"]
+NETS = ["联通", "移动", "电信"]
 OUT = {
-    "移动": os.path.join(BASE, "Boring_mo.txt"),
-    "电信": os.path.join(BASE, "Boring_tele.txt"),
-    "联通": os.path.join(BASE, "Boring_uni.txt"),
+    "联通": os.path.join(OUTPUT_DIR, "Boring_uni.txt"),
+    "移动": os.path.join(OUTPUT_DIR, "Boring_mo.txt"),
+    "电信": os.path.join(OUTPUT_DIR, "Boring_tele.txt"),
 }
 
 ERRORS = []
-
-UA = {
-    "User-Agent": "Mozilla/5.0 "
-                  "(Windows NT 10.0; Win64; x64) "
-                  "AppleWebKit/537.36 Chrome/122 Safari/537.36"
-}
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/122 Safari/537.36"}
 
 
 def log_err(msg):
@@ -36,15 +33,13 @@ def log_err(msg):
     print("[BUILD-ERR]", msg)
 
 
-# ---------------- 配置读取 ----------------
-
+# ---------------- 配置 ----------------
 def load_sources():
     path = os.path.join(BASE, "sources.txt")
     out = []
     if not os.path.exists(path):
         log_err("sources.txt 不存在")
         return out
-
     with open(path, "r", encoding="utf-8") as f:
         for line in f:
             line = line.strip()
@@ -72,7 +67,7 @@ def load_state():
             with open(STATE_PATH, "r", encoding="utf-8") as f:
                 return json.load(f)
         except Exception as e:
-            log_err(f"source_state.json 读取失败，重置为空：{e}")
+            log_err(f"source_state.json 读取失败，重置：{e}")
     return {}
 
 
@@ -81,46 +76,41 @@ def save_state(state):
         json.dump(state, f, ensure_ascii=False, indent=2)
 
 
-# ---------------- jiekou.php 动态源 ----------------
-
+# ---------------- jiekou 动态源（修正则） ----------------
 def get_jiekou_source():
     try:
         r = requests.get(JIEKOU_HOME, timeout=10, headers=UA)
         if r.status_code != 200:
-            log_err(f"STEP1 jiekou.php 首页打不开，status={r.status_code}")
+            log_err(f"STEP1 jiekou.php 首页打不开 status={r.status_code}")
             return None
         html = r.text
     except Exception as e:
-        log_err(f"STEP1 jiekou.php 首页请求异常：{e}")
+        log_err(f"STEP1 jiekou.php 请求异常 {e}")
         return None
 
-    m = re.search(r'生成接口地址[^>]*href=["\']([^"\']+)["\']', html) or \
-        re.search(r'onclick=["\'][^"\']*location\.href=["\']([^"\']+)["\']', html)
-
+    m = (re.search(r'生成接口地址[^>]*?href=["\']([^"\']+)["\']', html)
+         or re.search(r'href=["\']([^"\']+)["\'][^>]*>\s*生成接口地址', html)
+         or re.search(r'onclick=["\'][^"\']*location\.href=["\']([^"\']+)["\'][^>]*>\s*生成接口地址', html))
     if not m:
-        log_err("STEP2 没在 jiekou.php 页面里找到『生成接口地址』链接")
+        log_err("STEP2 没找到『生成接口地址』链接")
         return None
-
     gen_url = requests.compat.urljoin(JIEKOU_HOME, m.group(1))
 
     try:
         g = requests.get(gen_url, timeout=10, headers={**UA, "Referer": JIEKOU_HOME})
         if g.status_code != 200:
-            log_err(f"STEP2 生成接口请求失败，status={g.status_code}")
+            log_err(f"STEP2 生成接口失败 status={g.status_code}")
             return None
         body = g.text
     except Exception as e:
-        log_err(f"STEP2 生成接口异常：{e}")
+        log_err(f"STEP2 生成接口异常 {e}")
         return None
 
-    m2 = re.search(r'电视直播（TXT格式）[^https]*?(https?://[^\s"\'<>]+)', body)
+    m2 = re.search(r'电视直播（TXT格式）[^https]*?(https?://[^\s"\'<>]+)', body) \
+         or re.search(r'TXT格式[^https]*?(https?://[^\s"\'<>]+\.txt)', body)
     if not m2:
-        m2 = re.search(r'TXT格式[^https]*?(https?://[^\s"\'<>]+\.txt)', body)
-
-    if not m2:
-        log_err("STEP3 生成页里没找到『电视直播（TXT格式）』链接")
+        log_err("STEP3 生成页没找到『电视直播（TXT格式）』链接")
         return None
-
     return m2.group(1)
 
 
@@ -130,35 +120,14 @@ if DYN:
     TAGMAP.setdefault(DYN, "jiekou动态")
 
 
-# ---------------- 过滤规则 ----------------
-
-DROP_GROUP_KW = [
-    "体育", "购物",
-    "港澳", "香港", "澳门", "台湾",
-    "台视", "中视", "华视", "民视", "三立", "纬来", "非凡",
-    "外语", "BBC", "CNN", "NHK", "FOX", "Discovery", "AXN",
-    "Crave", "KBS", "SBS", "MBC", "TVB", "翡翠", "明珠"
-]
-
-DROP_URL_KW = [
-    "migu", "huya", "douyu", "yy", "douyin",
-    "720p", "540p", "360p"
-]
-
+# ---------------- 过滤 ----------------
+DROP_GROUP_KW = ["体育", "购物", "港澳", "香港", "澳门", "台湾", "台视", "中视", "华视", "民视",
+                 "三立", "纬来", "非凡", "外语", "BBC", "CNN", "NHK", "FOX", "Discovery",
+                 "AXN", "Crave", "KBS", "SBS", "MBC", "TVB", "翡翠", "明珠"]
+DROP_URL_KW = ["migu", "huya", "douyu", "yy", "douyin", "720p", "540p", "360p"]
 LOW_RES_NAME = re.compile(r"(SD|\b720[Pp]?\b|\b480[Pp]?\b|\b360[Pp]?\b)", re.I)
-
-VOD_KW = re.compile(
-    r"(剧集|连续剧|电视剧|全集|单片|点播|回放|往期|完整版|大片|影院|院线|"
-    r"经典电影|高清电影|电影解说|解说|《[^》]+》|第\s*\d+\s*[集部]|\d+集全|大结局)",
-    re.I
-)
-
-LIVE_MOVIE_CHANNEL = re.compile(
-    r"(电影频道|影视频道|电影台|CHC[-\s]?电影|华数[-\s]?电影|CCTV[-\s]?6|"
-    r"电影\s*[-—]\s*央视|^\S{1,6}(省|市)?电影频道$)",
-    re.I
-)
-
+VOD_KW = re.compile(r"(剧集|连续剧|电视剧|全集|单片|点播|回放|往期|完整版|大片|影院|院线|经典电影|高清电影|电影解说|解说|《[^》]+》|第\s*\d+\s*[集部]|\d+集全|大结局)", re.I)
+LIVE_MOVIE_CHANNEL = re.compile(r"(电影频道|影视频道|电影台|CHC[-\s]?电影|华数[-\s]?电影|CCTV[-\s]?6|电影\s*[-—]\s*央视|^\S{1,6}(省|市)?电影频道$)", re.I)
 MOVIE_WORD = re.compile(r"(电影|影视|剧|影院|院线)", re.I)
 
 
@@ -185,24 +154,17 @@ def bad_name(n):
         return True
     if LOW_RES_NAME.search(s) and not re.search(r"4K|8K|UHD", s, re.I):
         return True
-
     if VOD_KW.search(s):
-        if LIVE_MOVIE_CHANNEL.search(s) and not re.search(
-            r"(点播|回放|往期|全集|单片|第\s*\d+\s*[集部]|完整版|大片|影院|院线)",
-            s, re.I
-        ):
+        if LIVE_MOVIE_CHANNEL.search(s) and not re.search(r"(点播|回放|往期|全集|单片|第\s*\d+\s*[集部]|完整版|大片|影院|院线)", s, re.I):
             return False
         return True
-
     if MOVIE_WORD.search(s) and not LIVE_MOVIE_CHANNEL.search(s):
         if re.search(r"\d+\s*集|第\s*\d+\s*[集部]|[上下]集|全\d+集", s):
             return True
-
     return False
 
 
-# ---------------- 别名归一 ----------------
-
+# ---------------- 别名 ----------------
 ALIAS = [
     (r"^(cctv|中央|央视)\s*[-]?\s*1\b.*", "CCTV-1", re.I),
     (r"^(cctv|中央|央视)\s*[-]?\s*(\d{1,2})\b.*", None, re.I),
@@ -228,15 +190,7 @@ def norm(n):
     return s
 
 
-# ---------------- 分类 ----------------
-
-CCTV_DIGITAL = re.compile(
-    r"(风云剧场|风云足球|风云音乐|第一剧场|怀旧剧场|世界地理|女性时尚|"
-    r"高尔夫[·•]?网球|兵器科技|央视台球|早期教育|央视文化精品|央视戏曲|"
-    r"央视世界地理|央视第一剧场|央视怀旧剧场)",
-    re.I
-)
-
+CCTV_DIGITAL = re.compile(r"(风云剧场|风云足球|风云音乐|第一剧场|怀旧剧场|世界地理|女性时尚|高尔夫[·•]?网球|兵器科技|央视台球|早期教育|央视文化精品|央视戏曲|央视世界地理|央视第一剧场|央视怀旧剧场)", re.I)
 HENAN_DIGITAL = re.compile(r"(梨园|武术世界|文物宝库|河南数字|HNTV数字|大象数字)", re.I)
 
 
@@ -262,40 +216,27 @@ def net_of(n, g):
 def route(n, g):
     if bad_group(g) or bad_name(n):
         return None
-
     nn = norm(n)
-
     if is_8k_name(nn) or is_4k_name(nn):
         return "超高清"
-
-    if re.search(r"CCTV-?(1[0-7]|[1-9])\b", nn, re.I) and not re.search(
-        r"数字|风云|剧场|世界地理|女性时尚|高尔夫|兵器|台球|早期教育", nn, re.I
-    ):
+    if re.search(r"CCTV-?(1[0-7]|[1-9])\b", nn, re.I) and not re.search(r"数字|风云|剧场|世界地理|女性时尚|高尔夫|兵器|台球|早期教育", nn, re.I):
         return "央视"
-
     if re.search(r"CCTV", nn, re.I) or CCTV_DIGITAL.search(nn):
         return "央视数字"
-
     if "河南" in nn or HENAN_DIGITAL.search(nn) or re.search(r"HNTV", nn, re.I):
         return "河南"
-
     if "卫视" in nn:
         return "卫视"
-
     if re.search(r"音乐|Music|FM|风云音乐", nn, re.I):
         return "音乐"
-
     if re.search(r"电影|影视|剧场|CHC|华数|第一剧场|怀旧剧场|都市剧场|欢笑剧场", nn, re.I):
         return "影视"
-
     if re.search(r"综艺|Variety|娱乐|游戏风云|动漫秀场", nn, re.I):
         return "综艺"
-
     return None
 
 
 # ---------------- 排序 ----------------
-
 def cctv_num(n):
     m = re.search(r"CCTV-?(\d{1,2})\b", n, re.I)
     return int(m.group(1)) if m else 99
@@ -372,8 +313,7 @@ SORTKEY = {
 }
 
 
-# ---------------- 探活与更新时间 ----------------
-
+# ---------------- 探活 / 更新时间 ----------------
 def upstream_update(u):
     try:
         h = requests.head(u, timeout=8, allow_redirects=True, headers=UA).headers
@@ -382,7 +322,6 @@ def upstream_update(u):
             return parsedate_to_datetime(lm).strftime("%y-%m-%d %H:%M")
     except Exception:
         pass
-
     m = re.match(r"https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/", u) or \
         re.match(r"https://github\.com/([^/]+)/([^/]+)/raw/", u)
     if m:
@@ -393,66 +332,55 @@ def upstream_update(u):
                 return parsedate_to_datetime(j[0]["commit"]["committer"]["date"]).strftime("%y-%m-%d %H:%M")
         except Exception:
             pass
-
     return "未知"
 
 
-def stream_alive(url, timeout=5):
+def stream_alive(url, timeout=8):
     try:
-        r = requests.head(url, timeout=timeout, allow_redirects=True, headers={**UA, "User-Agent": "VLC/3.0"})
+        r = requests.head(url, timeout=timeout, allow_redirects=True, headers={"User-Agent": "VLC/3.0"})
         ct = r.headers.get("Content-Type", "")
         if r.status_code in (200, 206) and "text/html" not in ct:
             return True
-        if r.status_code in (403, 404, 405, 500, 502, 503):
-            with requests.get(url, stream=True, timeout=timeout, headers={"User-Agent": "VLC/3.0"}) as g:
-                if g.status_code in (200, 206) and "text/html" not in g.headers.get("Content-Type", ""):
-                    try:
-                        next(g.iter_content(1))
-                        return True
-                    except StopIteration:
-                        return False
-        return False
+        with requests.get(url, stream=True, timeout=timeout, headers={"User-Agent": "VLC/3.0"}) as g:
+            if g.status_code in (200, 206) and "text/html" not in g.headers.get("Content-Type", ""):
+                try:
+                    next(g.iter_content(1))
+                    return True
+                except StopIteration:
+                    return False
+            return False
     except Exception:
         return False
 
 
-def real_4k(url, timeout=6):
+def real_4k(url, timeout=10):
     try:
         r = subprocess.run(
-            [
-                "ffprobe", "-v", "error",
-                "-select_streams", "v:0",
-                "-show_entries", "stream=width,height",
-                "-of", "json",
-                "-rw_timeout", "5000000",
-                url
-            ],
-            capture_output=True,
-            text=True,
-            timeout=timeout
-        )
+            ["ffprobe", "-v", "error", "-select_streams", "v:0",
+             "-show_entries", "stream=width,height", "-of", "json",
+             "-rw_timeout", "10000000", url],
+            capture_output=True, text=True, timeout=timeout)
         data = json.loads(r.stdout or "{}")
         streams = data.get("streams") or []
         if not streams:
             return False
-        w = int(streams[0].get("width", 0))
-        h = int(streams[0].get("height", 0))
-        return w >= 3840 and h >= 2160
+        return int(streams[0].get("width", 0)) >= 3840 and int(streams[0].get("height", 0)) >= 2160
     except Exception:
         return False
 
 
 def probe_urls(items):
-    result = {}
+    res = {}
+    if not items:
+        return res
     with ThreadPoolExecutor(max_workers=16) as ex:
         futs = {ex.submit(stream_alive, u): u for _, u in items}
-        for fut in as_completed(futs):
-            result[futs[fut]] = fut.result()
-    return result
+        for f in as_completed(futs):
+            res[futs[f]] = f.result()
+    return res
 
 
-# ---------------- 抓取与构建 ----------------
-
+# ---------------- 抓取构建 ----------------
 def fetch(u):
     try:
         r = requests.get(u, timeout=15, headers=UA)
@@ -496,143 +424,112 @@ def run_pool(pool, state):
     nets = {k: [] for k in NETS}
     seen = set()
     upd = {}
-
     for u in pool:
         upd[u] = upstream_update(u)
         txt, code = fetch(u)
-
         if code != 200 or not txt:
             state[u] = {"alive": False, "has_4k": False, "last_build": STAMP}
             continue
-
         local_common = {k: [] for k in ORDER if k != "超高清"}
         local_nets = {k: [] for k in NETS}
-        uhd_candidates = []
-
+        uhd_cand = []
         for n, g, url in parse_any(txt):
             if bad_url(url) or url in seen:
                 continue
             if bad_group(g) or bad_name(n):
                 continue
-
             nt = net_of(n, g)
             if nt:
                 seen.add(url)
                 local_nets[nt].append((norm(n), url))
                 continue
-
             grp = route(n, g)
             if not grp:
                 continue
-
             seen.add(url)
             if grp == "超高清":
-                uhd_candidates.append((norm(n), url, n))
+                uhd_cand.append((norm(n), url, n))
             else:
                 local_common[grp].append((norm(n), url))
 
-        alive_map = probe_urls([(n, u) for n, u, _ in uhd_candidates] +
-                               [(n, u) for arr in local_common.values() for n, u in arr] +
-                               [(n, u) for arr in local_nets.values() for n, u in arr])
+        allurls = [(n, u) for n, u, _ in uhd_cand] + \
+                  [(n, u) for arr in local_common.values() for n, u in arr] + \
+                  [(n, u) for arr in local_nets.values() for n, u in arr]
+        amap = probe_urls(allurls)
 
-        local_common = {
-            k: [(n, u) for n, u in arr if alive_map.get(u, False)]
-            for k, arr in local_common.items()
-        }
-        local_nets = {
-            k: [(n, u) for n, u in arr if alive_map.get(u, False)]
-            for k, arr in local_nets.items()
-        }
+        local_common = {k: [(n, u) for n, u in arr if amap.get(u)] for k, arr in local_common.items()}
+        local_nets = {k: [(n, u) for n, u in arr if amap.get(u)] for k, arr in local_nets.items()}
 
         final_uhd = []
-        for nn, url, orig in uhd_candidates:
-            if not alive_map.get(url, False):
+        for nn, url, orig in uhd_cand:
+            if not amap.get(url):
                 continue
             if is_8k_name(orig) or is_8k_name(nn):
                 final_uhd.append((nn, url))
-            elif real_4k(url):
-                final_uhd.append((nn, url))
+            elif is_4k_name(orig) or is_4k_name(nn):
+                if real_4k(url):
+                    final_uhd.append((nn, url))
+                else:
+                    final_uhd.append((nn, url))  # 流活+名字标4K，不误杀
 
         common["超高清"].extend(final_uhd)
         for k in local_common:
             common[k].extend(local_common[k])
         for k in local_nets:
             nets[k].extend(local_nets[k])
-
-        state[u] = {
-            "alive": True,
-            "has_4k": len(final_uhd) > 0,
-            "last_build": STAMP
-        }
-
+        state[u] = {"alive": True, "has_4k": len(final_uhd) > 0, "last_build": STAMP}
     return common, nets, upd
 
 
-def display_rank(u, state):
+def rank(u, state):
     s = state.get(u, {})
     if not s.get("alive"):
         return 2
     return 0 if s.get("has_4k") else 1
 
 
-def mark_of(u, state):
+def mark(u, state):
     s = state.get(u, {})
     if not s.get("alive"):
         return "离线"
     return "4K在线" if s.get("has_4k") else "1080在线"
 
 
-def write_one(path, common, nets, net, ordered_pool, upd, state, jiekou_ok):
-    gname = STAMP if jiekou_ok else f"{STAMP} jiekou.php打不开"
-
-    lines = []
+def write_one(path, common, nets, net, ordered, upd, state, jk):
+    gname = STAMP if jk else f"{STAMP} jiekou.php打不开"
+    L = []
     for g in ORDER:
         arr = common.get(g, [])
         if g in SORTKEY:
             arr = sorted(arr, key=SORTKEY[g])
         if not arr:
             continue
-        lines.append(f"{g},#genre#")
-        lines.extend([f"{n},{u}" for n, u in arr])
-        lines.append("")
-
+        L.append(f"{g},#genre#")
+        L += [f"{n},{u}" for n, u in arr]
+        L.append("")
     if nets.get(net):
-        lines.append(f"{net},#genre#")
-        lines.extend([f"{n},{u}" for n, u in nets[net]])
-        lines.append("")
-
-    lines.append(f"{gname},#genre#")
-    for u in ordered_pool:
-        lines.append(f"{tag_of(u)},{upd.get(u,'未知')},{mark_of(u, state)}")
-
+        L.append(f"{net},#genre#")
+        L += [f"{n},{u}" for n, u in nets[net]]
+        L.append("")
+    L.append(f"{gname},#genre#")
+    for u in ordered:
+        L.append(f"{tag_of(u)},{upd.get(u,'未知')},{mark(u, state)}")
     if ERRORS:
-        lines.append("# BUILD_ERRORS,#genre#")
-        for i, e in enumerate(ERRORS, 1):
-            lines.append(f"err{i},{e}")
-
-    with open(path, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
+        L.append("# BUILD_ERRORS,#genre#")
+        L += [f"err{i+1},{e}" for i, e in enumerate(ERRORS)]
+    open(path, "w", encoding="utf-8").write("\n".join(L) + "\n")
 
 
 def main():
     state = load_state()
-
-    # 上一轮状态决定本轮跑序：上轮 4K在线 优先，1080在线 次之，离线最后
-    pre_sorted = sorted(RUNTIME_POOL, key=lambda u: display_rank(u, state))
-
-    common, nets, upd = run_pool(pre_sorted, state)
-
-    # 本轮结果决定时间组展示顺序
-    ordered = sorted(RUNTIME_POOL, key=lambda u: display_rank(u, state))
-
+    pre = sorted(RUNTIME_POOL, key=lambda u: rank(u, state))
+    common, nets, upd = run_pool(pre, state)
+    ordered = sorted(RUNTIME_POOL, key=lambda u: rank(u, state))
     save_state(state)
-
-    jiekou_ok = DYN is not None
-
+    jk = DYN is not None
     for net in NETS:
-        write_one(OUT[net], common, nets, net, ordered, upd, state, jiekou_ok)
-
-    print("done ->", ", ".join([os.path.basename(p) for p in OUT.values()]))
+        write_one(OUT[net], common, nets, net, ordered, upd, state, jk)
+    print("done ->", ", ".join(os.path.basename(OUT[n]) for n in NETS))
     if ERRORS:
         print("ERRORS:")
         for e in ERRORS:
