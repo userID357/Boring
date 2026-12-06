@@ -1,18 +1,23 @@
-name: Build Boring
+name: build Boring
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
-
-permissions:
-  contents: write
+  push:
+    branches: [ main ]
+    paths:
+      - 'build.py'
+      - 'sources.txt'
+      - '.github/workflows/build.yml'
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - name: Checkout
+      - name: Checkout Boring
         uses: actions/checkout@v4
 
       - name: Setup Python
@@ -20,27 +25,22 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install ffmpeg
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
+      - name: Cache sources_state.json
+        uses: actions/cache@v4
+        with:
+          path: sources_state.json
+          key: boring-state-${{ github.run_id }}
+          restore-keys: boring-state-
 
-      - name: Install Python deps
-        run: pip install requests
-
-      - name: Run build
-        run: python build.py
+      - name: Run build.py
         env:
-          TZ: Asia/Shanghai
+          DYN_TXT_URL: ${{ secrets.DYN_TXT_URL }}
+        run: python build.py
 
-      - name: Commit products
+      - name: Commit outputs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add output/Boring_uni.txt output/Boring_mo.txt output/Boring_tele.txt source_state.json
-          if git diff --cached --quiet; then
-            echo "no changes"
-          else
-            git commit -m "chore: rebuild iptv $(date -u +'%Y%m%d%H%M')"
-            git push
-          fi
+          git add output/*.txt
+          git diff --cached --quiet || git commit -m "chore(build Boring): $(date -u +'%F %T')"
+          git push
