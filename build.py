@@ -22,11 +22,12 @@ OUT = {
     "电信": "output/Boring_tele.txt",
 }
 
+SRC_TAG = {}   # url -> sources.txt 第二列 tag
+
 def log_err(e): ERRORS.append(str(e))
 def tag_of(u):
     m = re.match(r"https?://([^/]+)", u or "")
     return m.group(1) if m else (u or "?")[:40]
-def bad_url(u): return (not u) or ("://" not in u)
 def bad_group(g): return bool(re.search(r"(广告|推广|测试|废弃|失效)", g or "", re.I))
 
 def load_state():
@@ -47,30 +48,26 @@ def load_sources(path=SOURCES_FILE):
         with open(path, "r", encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
-                if not line or line.startswith("#"):
-                    continue
+                if not line or line.startswith("#"): continue
                 parts = line.split()
                 url = parts[0]
-                if "://" not in url:
-                    continue
+                if "://" not in url: continue
                 pool.append(url)
-                if len(parts) > 1 and "force" in parts[1:]:
-                    force.add(url)
+                SRC_TAG[url] = parts[1] if len(parts) > 1 else tag_of(url)
+                if len(parts) > 1 and "force" in parts[1:]: force.add(url)
     except FileNotFoundError:
         log_err(f"源池文件缺失: {path}")
     return pool, force
 
 RUNTIME_POOL, FORCE_POOL = load_sources()
 
-# ================= 指纹检查（--check 用） =================
+# ================= 指纹检查 =================
 def source_fingerprint(u):
     try:
         h = requests.head(u, timeout=8, allow_redirects=True, headers=UA).headers
         lm = h.get("Last-Modified")
-        if lm:
-            return parsedate_to_datetime(lm).strftime("%y-%m-%d %H:%M:%S")
-    except Exception:
-        pass
+        if lm: return parsedate_to_datetime(lm).strftime("%y-%m-%d %H:%M:%S")
+    except Exception: pass
     m = re.match(r"https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/", u) or \
         re.match(r"https://github\.com/([^/]+)/([^/]+)/raw/", u)
     if m:
@@ -79,8 +76,7 @@ def source_fingerprint(u):
             j = requests.get(api, timeout=8, headers=UA).json()
             if j and j[0].get("commit", {}).get("committer", {}).get("date"):
                 return parsedate_to_datetime(j[0]["commit"]["committer"]["date"]).strftime("%y-%m-%d %H:%M:%S")
-        except Exception:
-            pass
+        except Exception: pass
     return None
 
 def check_changed():
@@ -88,36 +84,30 @@ def check_changed():
     need = False
     for u in RUNTIME_POOL:
         if u in FORCE_POOL:
-            need = True
-            continue
+            need = True; continue
         fp = source_fingerprint(u)
-        if fp is None:
-            continue
+        if fp is None: continue
         old = state.get(u, {}).get("last_fp")
         if old != fp:
             state.setdefault(u, {})["last_fp"] = fp
             need = True
     if not state.get("__booted__"):
-        state["__booted__"] = True
-        need = True
-    if need:
-        save_state(state)
+        state["__booted__"] = True; need = True
+    if need: save_state(state)
     print("CHANGED=1" if need else "CHANGED=0")
     return need
 
-# ================= 正则 / 别名 =================
+# ================= 正则 =================
 LOW_QUALITY = re.compile(
     r"(720p|720i|1080i|576p|540p|480p|360p|288p|标清|SD|低清|普清)", re.I
 )
-# 允许出现的英文：白名单台标 + 清晰度标记；其余含字母一律丢
-ALLOWED_EN = re.compile(
-    r"(CCTV|BesTV|NewTV|iHOT|CHC|4K|8K|UHD|HD|FHD)",
-    re.I
-)
+ALLOWED_EN = re.compile(r"(CCTV|BesTV|NewTV|iHOT|CHC|4K|8K|UHD|HD|FHD)", re.I)
 HAS_EN = re.compile(r"[A-Za-z]")
 TW_BLACK = re.compile(
     r"(东森|靖天|纬来|民视|中天|八大|三立|TVBS|CTi|GTV|华视|台视|中视|非凡|年代|壹电视)", re.I
 )
+DROP_NAME_PAT = re.compile(r"电影_|解说_|「电影」")
+BAD_URL_PAT = re.compile(r"(huya|douyu|douyin)", re.I)
 MOVIE_WORD = re.compile(r"(电影|影院|院线|大片|CHC)", re.I)
 LIVE_MOVIE_CHANNEL = re.compile(r"(CHC|电影|影院|院线)", re.I)
 
@@ -138,8 +128,7 @@ def norm(n):
     for pat, rep, flags in ALIAS:
         m = re.match(pat, s, flags)
         if m:
-            if rep is None:
-                return f"CCTV-{int(m.group(2))}"
+            if rep is None: return f"CCTV-{int(m.group(2))}"
             return re.sub(pat, rep, s, flags=flags)
     return s
 
@@ -148,35 +137,37 @@ CCTV_DIGITAL = re.compile(
 )
 HENAN_DIGITAL = re.compile(r"(梨园|武术世界|文物宝库|河南数字|HNTV数字|大象数字)", re.I)
 
-def is_4k_name(n):
-    return bool(re.search(r"4K|UHD", n or "", re.I)) and "超清" not in (n or "")
-def is_8k_name(n):
-    return bool(re.search(r"8K|UHD-?8K", n or "", re.I))
+def is_4k_name(n): return bool(re.search(r"4K|UHD", n or "", re.I)) and "超清" not in (n or "")
+def is_8k_name(n): return bool(re.search(r"8K|UHD-?8K", n or "", re.I))
 
-# ================= 过滤 / 路由 =================
+# ================= 过滤 =================
 def bad_name(s):
-    if LOW_QUALITY.search(s or ""): return True
-        # ★ 新增：除白名单台标/清晰度外，含字母即丢
+    s = s or ""
+    if LOW_QUALITY.search(s): return True
+    if DROP_NAME_PAT.search(s): return True
     if HAS_EN.search(s):
-        # 把允许的英文全部抠掉，剩下的还有字母 → 丢
-        stripped = ALLOWED_EN.sub("", s)
-        if HAS_EN.search(stripped):
-            return True
-    if TW_BLACK.search(s or ""): return True
-    if LIVE_MOVIE_CHANNEL.search(s or "") and not re.search(
-        r"(点播|回放|往期|全集|单片|第\s*\d+\s*[集部]|完整版|大片|影院|院线)", s or "", re.I):
+        if HAS_EN.search(ALLOWED_EN.sub("", s)): return True
+    if TW_BLACK.search(s): return True
+    if LIVE_MOVIE_CHANNEL.search(s) and not re.search(
+        r"(点播|回放|往期|全集|单片|第\s*\d+\s*[集部]|完整版|大片|影院|院线)", s, re.I):
         return False
-    if MOVIE_WORD.search(s or "") and not LIVE_MOVIE_CHANNEL.search(s or ""):
-        if re.search(r"\d+\s*集|第\s*\d+\s*[集部]|[上下]集|全\d+集", s or ""):
-            return True
+    if MOVIE_WORD.search(s) and not LIVE_MOVIE_CHANNEL.search(s):
+        if re.search(r"\d+\s*集|第\s*\d+\s*[集部]|[上下]集|全\d+集", s): return True
     return False
 
-def net_of(n, g):
-    s = (n or "") + " " + (g or "")
-    if "Boring_mo" in s: return None
-    if "移动" in s: return "移动"
-    if "电信" in s: return "电信"
-    if "联通" in s or "UNICOM" in s.upper(): return "联通"
+def bad_url_extra(u):
+    u = u or ""
+    if BAD_URL_PAT.search(u): return True
+    if LOW_QUALITY.search(u): return True
+    if u.lower().endswith(".mp4"): return True
+    return False
+
+def net_of(n, g, u=""):
+    s = ((n or "") + " " + (g or "") + " " + (u or "")).lower()
+    if "migu" in s: return "移动"
+    if "移动" in s or "china mobile" in s or "cmcc" in s: return "移动"
+    if "电信" in s or "china telecom" in s or "telecom" in s: return "电信"
+    if "联通" in s or "unicom" in s or "china unicom" in s: return "联通"
     return None
 
 def route(n, g):
@@ -184,9 +175,9 @@ def route(n, g):
     nn = norm(n)
     if is_8k_name(nn) or is_4k_name(nn): return "超高清"
     if re.search(r"CCTV-?(1[0-7]|[1-9])\b", nn, re.I) and not re.search(
-        r"风云|剧场|世界地理|女性时尚|高尔夫|兵器|台球|早期教育|戏曲|文化精品", nn, re.I):
+        r"风云|剧场|世界地理|女性时尚|高尔夫|兵器|台球|早期教育|戏曲|文化精品", n or "", re.I):
         return "央视"
-    if re.search(r"CCTV", nn, re.I) or CCTV_DIGITAL.search(nn): return "央视数字"
+    if CCTV_DIGITAL.search(nn): return "央视数字"
     if "河南" in nn or HENAN_DIGITAL.search(nn) or re.search(r"HNTV", nn, re.I): return "河南"
     if "卫视" in nn: return "卫视"
     if re.search(r"音乐|Music|FM|风云音乐", nn, re.I): return "音乐"
@@ -247,7 +238,7 @@ SORTKEY = {
     "音乐": music_key,
 }
 
-# ================= 探活 / 更新时间 =================
+# ================= 探活 =================
 def upstream_update(u):
     try:
         h = requests.head(u, timeout=8, allow_redirects=True, headers=UA).headers
@@ -306,7 +297,7 @@ def probe_urls(items):
             res[futs[f]] = f.result()
     return res
 
-# ================= 抓取构建 =================
+# ================= 抓取 =================
 def fetch(u):
     try:
         r = requests.get(u, timeout=15, headers=UA)
@@ -314,7 +305,7 @@ def fetch(u):
         if r.status_code != 200 or not r.text.strip(): return None, r.status_code
         return r.text, r.status_code
     except Exception as e:
-        log_err(f"源列表拉取失败 {tag_of(u)} {u} -> {e}")
+        log_err(f"源列表拉取失败 {SRC_TAG.get(u, tag_of(u))} {u} -> {e}")
         return None, 0
 
 def parse_any(text):
@@ -341,15 +332,15 @@ def run_pool(pool, state):
         upd[u] = upstream_update(u)
         txt, code = fetch(u)
         if code != 200 or not txt:
-            state[u] = {"alive": False, "has_4k": False, "last_build": STAMP}
-            continue
+            state[u] = {"alive": False, "has_4k": False, "last_build": STAMP}; continue
         local_common = {k: [] for k in ORDER if k != "超高清"}
         local_nets = {k: [] for k in NETS}
         uhd_cand = []
         for n, g, url in parse_any(txt):
-            if bad_url(url) or url in seen: continue
+            if bad_url_extra(url): continue
+            if url in seen: continue
             if bad_group(g) or bad_name(n): continue
-            nt = net_of(n, g)
+            nt = net_of(n, g, url)
             if nt:
                 seen.add(url); local_nets[nt].append((norm(n), url)); continue
             grp = route(n, g)
@@ -405,7 +396,8 @@ def write_one(path, common, nets, net, ordered, upd, state):
     for u in ordered:
         s = state.get(u, {})
         t = upd.get(u) or s.get("last_ok") or "未知"
-        L.append(f"{tag_of(u)},{t},{mark(u, state)}")
+        # 第一列=源池 tag（jsnzkpg/iptvz/...），第二列=更新时间，第三列=状态，第四列链接留空
+        L.append(f"{SRC_TAG.get(u, tag_of(u))},{t},{mark(u, state)},")
     if ERRORS:
         L.append("# BUILD_ERRORS,#genre#")
         L += [f"err{i+1},{e}" for i, e in enumerate(ERRORS)]
@@ -414,26 +406,19 @@ def write_one(path, common, nets, net, ordered, upd, state):
 
 def main():
     if "--check" in sys.argv:
-        check_changed()
-        return
-
+        check_changed(); return
     state = load_state()
     pool = list(RUNTIME_POOL)
     prune_state(state, pool)
-
     pre = sorted(pool, key=lambda u: rank(u, state))
     common, nets, upd = run_pool(pre, state)
-
     for u, t in upd.items():
         if t and t != "未知": state.setdefault(u, {})["last_ok"] = t
-
     ordered = sorted(pool, key=lambda u: rank(u, state))
     state["__booted__"] = True
     save_state(state)
-
     for net in NETS:
         write_one(OUT[net], common, nets, net, ordered, upd, state)
-
     print(f"[{REPO}] done ->", ", ".join(os.path.basename(OUT[n]) for n in NETS))
     if ERRORS:
         print("ERRORS:")
