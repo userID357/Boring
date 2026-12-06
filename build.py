@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-import os, re, json, subprocess
-from datetime import datetime, timedelta
+import os, re, json, subprocess, sys
+from datetime import datetime
 from email.utils import parsedate_to_datetime
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import requests
@@ -10,11 +10,6 @@ REPO = "Boring"
 STAMP = datetime.now().strftime("%y-%m-%d %H:%M")
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 ERRORS = []
-
-JIEKOU_BASE  = "https://iptv.cqshushu.com/jiekou.php"
-GEN_URL      = JIEKOU_BASE + "?action=generate"
-DYN_TTL_DAYS = 28
-DYN_ENV      = os.environ.get("DYN_TXT_URL") or None
 
 SOURCES_FILE = "sources.txt"
 STATE_FILE   = "sources_state.json"
@@ -47,68 +42,68 @@ def save_state(s):
         json.dump(s, f, ensure_ascii=False, indent=1)
 
 def load_sources(path=SOURCES_FILE):
-    pool = []
+    pool, force = [], set()
     try:
         with open(path, "r", encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
                 if not line or line.startswith("#"):
                     continue
-                url = line.split()[0]
-                if "://" in url:
-                    pool.append(url)
+                parts = line.split()
+                url = parts[0]
+                if "://" not in url:
+                    continue
+                pool.append(url)
+                if len(parts) > 1 and "force" in parts[1:]:
+                    force.add(url)
     except FileNotFoundError:
         log_err(f"源池文件缺失: {path}")
-    return pool
+    return pool, force
 
-RUNTIME_POOL = load_sources()
+RUNTIME_POOL, FORCE_POOL = load_sources()
 
-# ================= 动态源自动续期 =================
-def _now(): return datetime.now()
-def _parse_t(s):
-    try: return datetime.strptime(s, "%Y-%m-%d %H:%M:%S")
-    except Exception: return None
-
-def regenerate_dyn_url():
+# ================= 指纹检查（--check 用） =================
+def source_fingerprint(u):
     try:
-        r = requests.get(GEN_URL, timeout=15,
-                         headers={**UA, "Referer": JIEKOU_BASE},
-                         allow_redirects=True)
-        if "jk=txt" in r.url and "token=" in r.url:
-            return r.url
+        h = requests.head(u, timeout=8, allow_redirects=True, headers=UA).headers
+        lm = h.get("Last-Modified")
+        if lm:
+            return parsedate_to_datetime(lm).strftime("%y-%m-%d %H:%M:%S")
+    except Exception:
+        pass
+    m = re.match(r"https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/", u) or \
+        re.match(r"https://github\.com/([^/]+)/([^/]+)/raw/", u)
+    if m:
         try:
-            blob = json.dumps(r.json(), ensure_ascii=False)
-            m = re.search(r'(https?://[^"\']+jk=txt&token=[0-9a-f]+)', blob)
-            if m: return m.group(1)
-        except Exception: pass
-        m = re.search(r'(https?://[^"\'\s<>]+jk=txt&token=[0-9a-f]+)', r.text)
-        if m: return m.group(1).replace("&amp;", "&")
-        m2 = re.search(r'token=([0-9a-f]{16,})', r.text)
-        if m2: return f"{JIEKOU_BASE}?jk=txt&token={m2.group(1)}"
-    except Exception as e:
-        log_err(f"[dyn] 生成接口请求失败: {e}")
+            api = f"https://api.github.com/repos/{m.group(1)}/{m.group(2)}/commits?per_page=1"
+            j = requests.get(api, timeout=8, headers=UA).json()
+            if j and j[0].get("commit", {}).get("committer", {}).get("date"):
+                return parsedate_to_datetime(j[0]["commit"]["committer"]["date"]).strftime("%y-%m-%d %H:%M:%S")
+        except Exception:
+            pass
     return None
 
-def get_dyn_url(state):
-    if DYN_ENV:
-        state["dyn_token"] = DYN_ENV
-        state["dyn_token_time"] = _now().strftime("%Y-%m-%d %H:%M:%S")
-        return DYN_ENV
-    rec = state.get("dyn_token")
-    t = _parse_t(state.get("dyn_token_time", ""))
-    if rec and t and (_now() - t) < timedelta(days=DYN_TTL_DAYS):
-        return rec
-    new = regenerate_dyn_url()
-    if new:
-        state["dyn_token"] = new
-        state["dyn_token_time"] = _now().strftime("%Y-%m-%d %H:%M:%S")
-        log_err(f"[dyn] 自动续期成功，预计有效至 {(_now()+timedelta(days=30)).strftime('%Y-%m-%d')}")
-        return new
-    if rec:
-        log_err("[dyn] 续期失败，暂用旧 token")
-        return rec
-    log_err("[dyn] 无 token 且生成失败，跳过动态源")
-    return None
+def check_changed():
+    state = load_state()
+    need = False
+    for u in RUNTIME_POOL:
+        if u in FORCE_POOL:
+            need = True
+            continue
+        fp = source_fingerprint(u)
+        if fp is None:
+            continue
+        old = state.get(u, {}).get("last_fp")
+        if old != fp:
+            state.setdefault(u, {})["last_fp"] = fp
+            need = True
+    if not state.get("__booted__"):
+        state["__booted__"] = True
+        need = True
+    if need:
+        save_state(state)
+    print("CHANGED=1" if need else "CHANGED=0")
+    return need
 
 # ================= 正则 / 别名 =================
 LOW_QUALITY = re.compile(
@@ -303,9 +298,6 @@ def probe_urls(items):
 def fetch(u):
     try:
         r = requests.get(u, timeout=15, headers=UA)
-        if "cqshushu.com" in u and r.status_code in (403, 404, 503):
-            log_err("[dyn] token 疑似失效，下轮 build 会自动点生成续期")
-            return None, r.status_code
         r.encoding = r.apparent_encoding or "utf-8"
         if r.status_code != 200 or not r.text.strip(): return None, r.status_code
         return r.text, r.status_code
@@ -337,7 +329,8 @@ def run_pool(pool, state):
         upd[u] = upstream_update(u)
         txt, code = fetch(u)
         if code != 200 or not txt:
-            state[u] = {"alive": False, "has_4k": False, "last_build": STAMP}; continue
+            state[u] = {"alive": False, "has_4k": False, "last_build": STAMP}
+            continue
         local_common = {k: [] for k in ORDER if k != "超高清"}
         local_nets = {k: [] for k in NETS}
         uhd_cand = []
@@ -382,13 +375,12 @@ def mark(u, state):
 
 def prune_state(state, pool):
     keep = set(pool)
-    meta = {"dyn_token", "dyn_token_time"}
+    meta = {"__booted__"}
     for u in list(state.keys()):
         if u in meta: continue
         if u not in keep: del state[u]
 
-def write_one(path, common, nets, net, ordered, upd, state, jk):
-    gname = STAMP if jk else f"{STAMP} jiekou.php打不开"
+def write_one(path, common, nets, net, ordered, upd, state):
     L = []
     for g in ORDER:
         arr = common.get(g, [])
@@ -397,7 +389,7 @@ def write_one(path, common, nets, net, ordered, upd, state, jk):
         L.append(f"{g},#genre#"); L += [f"{n},{u}" for n, u in arr]; L.append("")
     if nets.get(net):
         L.append(f"{net},#genre#"); L += [f"{n},{u}" for n, u in nets[net]]; L.append("")
-    L.append(f"{gname},#genre#")
+    L.append(f"{STAMP},#genre#")
     for u in ordered:
         s = state.get(u, {})
         t = upd.get(u) or s.get("last_ok") or "未知"
@@ -409,11 +401,13 @@ def write_one(path, common, nets, net, ordered, upd, state, jk):
     open(path, "w", encoding="utf-8").write("\n".join(L) + "\n")
 
 def main():
+    if "--check" in sys.argv:
+        check_changed()
+        return
+
     state = load_state()
     pool = list(RUNTIME_POOL)
-    dyn = get_dyn_url(state)
-    if dyn: pool.append(dyn)
-    prune_state(state, pool + ([state["dyn_token"]] if state.get("dyn_token") else []))
+    prune_state(state, pool)
 
     pre = sorted(pool, key=lambda u: rank(u, state))
     common, nets, upd = run_pool(pre, state)
@@ -422,11 +416,11 @@ def main():
         if t and t != "未知": state.setdefault(u, {})["last_ok"] = t
 
     ordered = sorted(pool, key=lambda u: rank(u, state))
+    state["__booted__"] = True
     save_state(state)
 
-    jk = bool(dyn)
     for net in NETS:
-        write_one(OUT[net], common, nets, net, ordered, upd, state, jk)
+        write_one(OUT[net], common, nets, net, ordered, upd, state)
 
     print(f"[{REPO}] done ->", ", ".join(os.path.basename(OUT[n]) for n in NETS))
     if ERRORS:
