@@ -12,29 +12,59 @@ on:
       - '.github/workflows/build.yml'
 
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    outputs:
+      changed: ${{ steps.chk.outputs.changed }}
     steps:
-      - name: Checkout Boring
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Cache sources_state.json
+      - name: Restore state
         uses: actions/cache@v4
         with:
           path: sources_state.json
           key: boring-state-${{ github.run_id }}
           restore-keys: boring-state-
 
-      - name: Run build.py
-        env:
-          DYN_TXT_URL: ${{ secrets.DYN_TXT_URL }}
+      - name: Probe fingerprints
+        id: chk
+        run: |
+          out=$(python build.py --check)
+          echo "$out"
+          if echo "$out" | grep -q "CHANGED=1"; then
+            echo "changed=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=0" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save state after check
+        uses: actions/cache@v4
+        with:
+          path: sources_state.json
+          key: boring-state-${{ github.run_id }}-chk
+          restore-keys: boring-state-
+
+  build:
+    needs: check
+    if: needs.check.outputs.changed == '1'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+
+      - name: Restore state from check
+        uses: actions/cache@v4
+        with:
+          path: sources_state.json
+          key: boring-state-${{ github.run_id }}-chk
+          restore-keys: boring-state-
+
+      - name: Full build
         run: python build.py
 
       - name: Commit outputs
