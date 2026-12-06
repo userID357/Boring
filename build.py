@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
-import os, re, json, subprocess, sys
+import os, re, json, subprocess, sys, hashlib
 from datetime import datetime
-from email.utils import parsedate_to_datetime
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import requests
 
@@ -61,39 +60,39 @@ def load_sources(path=SOURCES_FILE):
 
 RUNTIME_POOL, FORCE_POOL = load_sources()
 
-# ================= 指纹检查 =================
+# ================= 内容指纹（md5）=================
 def source_fingerprint(u):
+    """拉源内容算 md5；拉不到/空返回 None（不触发，等下次）"""
     try:
-        h = requests.head(u, timeout=8, allow_redirects=True, headers=UA).headers
-        lm = h.get("Last-Modified")
-        if lm: return parsedate_to_datetime(lm).strftime("%y-%m-%d %H:%M:%S")
-    except Exception: pass
-    m = re.match(r"https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/", u) or \
-        re.match(r"https://github\.com/([^/]+)/([^/]+)/raw/", u)
-    if m:
-        try:
-            api = f"https://api.github.com/repos/{m.group(1)}/{m.group(2)}/commits?per_page=1"
-            j = requests.get(api, timeout=8, headers=UA).json()
-            if j and j[0].get("commit", {}).get("committer", {}).get("date"):
-                return parsedate_to_datetime(j[0]["commit"]["committer"]["date"]).strftime("%y-%m-%d %H:%M:%S")
-        except Exception: pass
-    return None
+        r = requests.get(u, timeout=15, headers=UA)
+        if r.status_code != 200 or not r.text.strip():
+            return None
+        r.encoding = r.apparent_encoding or "utf-8"
+        return hashlib.md5(r.text.encode("utf-8")).hexdigest()
+    except Exception:
+        return None
 
 def check_changed():
     state = load_state()
     need = False
     for u in RUNTIME_POOL:
         if u in FORCE_POOL:
-            need = True; continue
+            need = True
+            state.setdefault(u, {})["last_change"] = STAMP
+            continue
         fp = source_fingerprint(u)
-        if fp is None: continue
+        if fp is None:
+            continue
         old = state.get(u, {}).get("last_fp")
         if old != fp:
             state.setdefault(u, {})["last_fp"] = fp
+            state[u]["last_change"] = STAMP
             need = True
     if not state.get("__booted__"):
-        state["__booted__"] = True; need = True
-    if need: save_state(state)
+        state["__booted__"] = True
+        need = True
+    if need:
+        save_state(state)
     print("CHANGED=1" if need else "CHANGED=0")
     return need
 
@@ -107,12 +106,21 @@ TW_BLACK = re.compile(
     r"(东森|靖天|纬来|民视|中天|八大|三立|TVBS|CTi|GTV|华视|台视|中视|非凡|年代|壹电视)", re.I
 )
 DROP_NAME_PAT = re.compile(r"电影_|解说_|「电影」")
-BAD_URL_PAT = re.compile(r"(huya|douyu|douyin|yy|mp4)", re.I)
+BAD_URL_PAT = re.compile(r"(huya|douyu|douyin|yy|)", re.I)
 MOVIE_WORD = re.compile(r"(电影|影院|院线|大片|CHC)", re.I)
 LIVE_MOVIE_CHANNEL = re.compile(r"(CHC|电影|影院|院线)", re.I)
 
+CN_NUM = {"一":1,"二":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9,"十":10}
+def _cn_or_arabic(s):
+    s = s.strip()
+    if s.isdigit(): return int(s)
+    if s in CN_NUM: return CN_NUM[s]
+    if s.startswith("十") and len(s) == 2:
+        n = CN_NUM.get(s[1])
+        if n: return 10 + n
+    return None
+
 ALIAS = [
-    (r"^(cctv|中央|央视)\s*[-]?\s*(\d{1,2})\b.*", None, re.I),
     (r"^湖南.*卫?视.*", "湖南卫视", 0),
     (r"^hunan.*tv.*", "湖南卫视", re.I),
     (r"^浙江.*卫?视.*", "浙江卫视", 0),
@@ -125,10 +133,16 @@ ALIAS = [
 
 def norm(n):
     s = (n or "").strip()
+    # ① 央视/中央/CCTV + 数字（阿拉伯或中文，允许紧挨中文名，无 \b）
+    m = re.match(r"^(cctv|中央|央视)\s*[-—·•]?\s*([0-9]{1,2}|[一二三四五六七八九十]{1,2})", s, re.I)
+    if m:
+        num = _cn_or_arabic(m.group(2))
+        if num is not None:
+            return f"CCTV-{num}"
+    # ② 卫视别名
     for pat, rep, flags in ALIAS:
-        m = re.match(pat, s, flags)
-        if m:
-            if rep is None: return f"CCTV-{int(m.group(2))}"
+        mm = re.match(pat, s, flags)
+        if mm:
             return re.sub(pat, rep, s, flags=flags)
     return s
 
@@ -159,7 +173,7 @@ def bad_url_extra(u):
     u = u or ""
     if BAD_URL_PAT.search(u): return True
     if LOW_QUALITY.search(u): return True
-    if u.lower().endswith(".mp4"): return True
+    if u.lower().endswith(".mp4|.mp4＃"): return True
     return False
 
 def net_of(n, g, u=""):
@@ -174,14 +188,15 @@ def route(n, g):
     if bad_group(g) or bad_name(n): return None
     nn = norm(n)
     if is_8k_name(nn) or is_4k_name(nn): return "超高清"
+    # 央视 1-17 硬进央视（排除词不含 戏曲/文化精品，保证 3/6/11/15 不漏）
     if re.search(r"CCTV-?(1[0-7]|[1-9])\b", nn, re.I) and not re.search(
-        r"风云|剧场|世界地理|女性时尚|高尔夫|兵器|台球|早期教育|戏曲|文化精品", n or "", re.I):
+        r"风云|剧场|世界地理|女性时尚|高尔夫|兵器|台球|早期教育", n or "", re.I):
         return "央视"
     if CCTV_DIGITAL.search(nn): return "央视数字"
     if "河南" in nn or HENAN_DIGITAL.search(nn) or re.search(r"HNTV", nn, re.I): return "河南"
     if "卫视" in nn: return "卫视"
-    if re.search(r"音乐|Music|FM", nn, re.I): return "音乐"
-    if re.search(r"电影|影视|剧场|CHC|华数|都市剧场|欢笑剧场", nn, re.I): return "影视"
+    if re.search(r"音乐|Music|FM|风云音乐", nn, re.I): return "音乐"
+    if re.search(r"电影|影视|剧场|CHC|华数|第一剧场|怀旧剧场|都市剧场|欢笑剧场", nn, re.I): return "影视"
     if re.search(r"综艺|Variety|娱乐|游戏风云|动漫秀场", nn, re.I): return "综艺"
     return None
 
@@ -239,22 +254,11 @@ SORTKEY = {
 }
 
 # ================= 探活 =================
-def upstream_update(u):
-    try:
-        h = requests.head(u, timeout=8, allow_redirects=True, headers=UA).headers
-        lm = h.get("Last-Modified")
-        if lm: return parsedate_to_datetime(lm).strftime("%y-%m-%d %H:%M")
-    except Exception: pass
-    m = re.match(r"https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/", u) or \
-        re.match(r"https://github\.com/([^/]+)/([^/]+)/raw/", u)
-    if m:
-        try:
-            api = f"https://api.github.com/repos/{m.group(1)}/{m.group(2)}/commits?per_page=1"
-            j = requests.get(api, timeout=8, headers=UA).json()
-            if j and j[0].get("commit", {}).get("committer", {}).get("date"):
-                return parsedate_to_datetime(j[0]["commit"]["committer"]["date"]).strftime("%y-%m-%d %H:%M")
-        except Exception: pass
-    return "未知"
+def upstream_update(u, state=None):
+    # 内容指纹已在 check 阶段判过；状态区时间 = 上次内容变更时间，没有就本轮 STAMP
+    if state and state.get(u, {}).get("last_change"):
+        return state[u]["last_change"]
+    return STAMP
 
 def relax_timeout(name):
     if is_8k_name(name) or is_4k_name(name): return 20
@@ -329,10 +333,11 @@ def run_pool(pool, state):
     nets = {k: [] for k in NETS}
     seen, upd = set(), {}
     for u in pool:
-        upd[u] = upstream_update(u)
+        upd[u] = upstream_update(u, state)
         txt, code = fetch(u)
         if code != 200 or not txt:
-            state[u] = {"alive": False, "has_4k": False, "last_build": STAMP}; continue
+            state[u] = {"alive": False, "has_4k": False, "last_build": STAMP}
+            continue
         local_common = {k: [] for k in ORDER if k != "超高清"}
         local_nets = {k: [] for k in NETS}
         uhd_cand = []
@@ -395,8 +400,7 @@ def write_one(path, common, nets, net, ordered, upd, state):
     L.append(f"{STAMP},#genre#")
     for u in ordered:
         s = state.get(u, {})
-        t = upd.get(u) or s.get("last_ok") or "未知"
-        # 第一列=源池 tag（jsnzkpg/iptvz/...），第二列=更新时间，第三列=状态，第四列链接留空
+        t = upd.get(u) or s.get("last_change") or STAMP
         L.append(f"{SRC_TAG.get(u, tag_of(u))},{t},{mark(u, state)},")
     if ERRORS:
         L.append("# BUILD_ERRORS,#genre#")
@@ -412,8 +416,6 @@ def main():
     prune_state(state, pool)
     pre = sorted(pool, key=lambda u: rank(u, state))
     common, nets, upd = run_pool(pre, state)
-    for u, t in upd.items():
-        if t and t != "未知": state.setdefault(u, {})["last_ok"] = t
     ordered = sorted(pool, key=lambda u: rank(u, state))
     state["__booted__"] = True
     save_state(state)
