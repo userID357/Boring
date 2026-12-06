@@ -107,7 +107,7 @@ TW_BLACK = re.compile(
     r"(东森|靖天|纬来|民视|中天|八大|三立|TVBS|CTi|GTV|华视|台视|中视|非凡|年代|壹电视)", re.I
 )
 DROP_NAME_PAT = re.compile(r"电影_|解说_|「电影」")
-BAD_URL_PAT = re.compile(r"(huya|douyu|douyin)", re.I)
+BAD_URL_PAT = re.compile(r"(huya|douyu|douyin|yy|mp4)", re.I)
 MOVIE_WORD = re.compile(r"(电影|影院|院线|大片|CHC)", re.I)
 LIVE_MOVIE_CHANNEL = re.compile(r"(CHC|电影|影院|院线)", re.I)
 
@@ -180,8 +180,8 @@ def route(n, g):
     if CCTV_DIGITAL.search(nn): return "央视数字"
     if "河南" in nn or HENAN_DIGITAL.search(nn) or re.search(r"HNTV", nn, re.I): return "河南"
     if "卫视" in nn: return "卫视"
-    if re.search(r"音乐|Music|FM|风云音乐", nn, re.I): return "音乐"
-    if re.search(r"电影|影视|剧场|CHC|华数|第一剧场|怀旧剧场|都市剧场|欢笑剧场", nn, re.I): return "影视"
+    if re.search(r"音乐|Music|FM", nn, re.I): return "音乐"
+    if re.search(r"电影|影视|剧场|CHC|华数|都市剧场|欢笑剧场", nn, re.I): return "影视"
     if re.search(r"综艺|Variety|娱乐|游戏风云|动漫秀场", nn, re.I): return "综艺"
     return None
 
