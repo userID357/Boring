@@ -1,4 +1,4 @@
-https://iptv.445569.xyz/live.m3u jsnzkpg
+https://iptv.445569.xyz/live.m3u jsnzkpg force
 https://github.com/q1017673817/iptvz/raw/main/zubo_all.txt iptvz
 https://github.com/kakaxi-1/IPTV/raw/main/iptv.txt kakaxi
 https://github.com/zengzifeng520/IPTV/raw/main/data/public/all.m3u zzf520
