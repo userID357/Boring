@@ -1,4 +1,4 @@
-name: build Boring
+name: Build Boring
 
 on:
   schedule:
@@ -27,6 +27,9 @@ jobs:
           path: sources_state.json
           key: boring-state-${{ github.run_id }}
           restore-keys: boring-state-
+
+      - name: Install dependencies
+        run: pip install requests
 
       - name: Probe fingerprints
         id: chk
@@ -63,6 +66,9 @@ jobs:
           path: sources_state.json
           key: boring-state-${{ github.run_id }}-chk
           restore-keys: boring-state-
+
+      - name: Install dependencies
+        run: pip install requests
 
       - name: Full build
         run: python build.py
