@@ -109,6 +109,12 @@ def check_changed():
 LOW_QUALITY = re.compile(
     r"(720p|720i|1080i|576p|540p|480p|360p|288p|标清|SD|低清|普清)", re.I
 )
+# 允许出现的英文：白名单台标 + 清晰度标记；其余含字母一律丢
+ALLOWED_EN = re.compile(
+    r"(CCTV|BesTV|NewTV|iHOT|CHC|4K|8K|UHD|HD|FHD)",
+    re.I
+)
+HAS_EN = re.compile(r"[A-Za-z]")
 TW_BLACK = re.compile(
     r"(东森|靖天|纬来|民视|中天|八大|三立|TVBS|CTi|GTV|华视|台视|中视|非凡|年代|壹电视)", re.I
 )
@@ -150,6 +156,12 @@ def is_8k_name(n):
 # ================= 过滤 / 路由 =================
 def bad_name(s):
     if LOW_QUALITY.search(s or ""): return True
+        # ★ 新增：除白名单台标/清晰度外，含字母即丢
+    if HAS_EN.search(s):
+        # 把允许的英文全部抠掉，剩下的还有字母 → 丢
+        stripped = ALLOWED_EN.sub("", s)
+        if HAS_EN.search(stripped):
+            return True
     if TW_BLACK.search(s or ""): return True
     if LIVE_MOVIE_CHANNEL.search(s or "") and not re.search(
         r"(点播|回放|往期|全集|单片|第\s*\d+\s*[集部]|完整版|大片|影院|院线)", s or "", re.I):
