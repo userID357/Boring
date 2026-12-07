@@ -20,6 +20,15 @@ WEISHI_ORDER = ["北京","上海","天津","重庆","河北","山西","辽宁","
     "四川","贵州","云南","陕西","甘肃","青海","内蒙古","广西","西藏","宁夏","新疆",
     "香港","澳门","台湾"]
 DROP_KW = ["购物","电视购物","港澳","香港","澳门","台湾","台视","中视","华视"]
+FOREIGN_KW = ["BBC","CNN","NHK","Discovery","National Geographic","CNBC","DW",
+              "France24","Sky","ABC","NBC","CBS","Fox","ESPN","Eurosport",
+              "RT","Rai","TVE","ARD","ZDF","Channel 5","ITV","TV5","Arte",
+              "NHK World","CGTN","A&E","HBO","Star Sports","beIN"]
+LOCAL_JUNK_KW = ["影视","影院","电影台","戏曲台","美食台","旅游台",
+                  "健康台","养生","棋牌","彩票","成人","伦理"]
+PURE_VIDEO_KW = ["纯视频","纯视","测试","测试图","彩条","无信号","视频测试",
+                  "test","testpattern","video only","彩屏","无台标"]
+DROP_EXT = re.compile(r"\.(mp4|flv|mov|mkv|avi|webm|m4v|ts|m4s)$", re.I)
 
 # ---------- 基础 ----------
 def load_pool():
@@ -56,7 +65,7 @@ def norm_name(raw):
         "CCTV12社会与法":"CCTV12","CCTV13新闻":"CCTV13","CCTV14少儿":"CCTV14",
         "CCTV15音乐":"CCTV15","CCTV16奥林匹克":"CCTV16","CCTV17农业农村":"CCTV17",
         "IHOT":"IHOT","爱奇艺":"IHOT","百视通":"BESTV","华数":"HUASHU",
-        "NEW TV":"NEWTV","新电视":"NEWTV",
+        "NEW TV":"NEWTV",
     }
     return alias.get(s, s)
 
@@ -70,6 +79,18 @@ def detect_q(name, url):
 def is_drop(raw):
     if any(k in raw for k in DROP_KW):
         return True
+    up = raw.upper()
+    if any(k.upper() in up for k in FOREIGN_KW):
+        return True
+    if any(k in raw for k in LOCAL_JUNK_KW):
+        return True
+    # VS 对抗赛：有无空格都丢，VS 前后不能是字母数字
+    if re.search(r"(?<![A-Za-z0-9])VS(?![A-Za-z0-9])", raw, re.I):
+        return True
+    low = raw.lower()
+    if any(k.lower() in low for k in PURE_VIDEO_KW):
+        if not re.search(r"(CCTV|卫视|广播电视台|电视台|电台)", raw, re.I):
+            return True
     s = re.sub(r"[\s\-—_.]", "", raw)
     if not s or len(s) <= 1:
         return True
@@ -82,6 +103,7 @@ def parse_body(text):
     while i < len(lines):
         line = lines[i].strip()
         if line.startswith("#EXTINF:"):
+            radio_attr = 'radio="true"' in line
             name = line.split(",", 1)[-1].strip() if "," in line else ""
             j = i + 1
             while j < len(lines) and not lines[j].strip():
@@ -89,14 +111,14 @@ def parse_body(text):
             if j < len(lines):
                 u = lines[j].strip()
                 if u.startswith(("http", "rtsp", "rtmp")):
-                    out.append((name, u))
+                    out.append((name, u, radio_attr))
             i = j + 1
             continue
         if line and not line.startswith("#"):
             m = re.search(r"(https?://\S+|rtsp://\S+|rtmp://\S+)", line)
             if m:
                 name = re.sub(r"(https?://\S+|rtsp://\S+|rtmp://\S+)", "", line).strip(" ,，-—")
-                out.append((name, m.group(1)))
+                out.append((name, m.group(1), False))
         i += 1
     return out
 
@@ -166,44 +188,58 @@ def classify(ch):
     raw = ch["raw_name"]
     n = norm_name(raw)
     u = ch["url"].lower()
+    ru = raw.upper()
     if is_drop(raw):
         return None
 
-    if any(n.startswith(x) or x in n for x in ["CCTV4K", "CCTV8K", "CCTV16"]) \
-       or "4K" in raw.upper() or "4k" in u:
+    # 中数传媒系优先（除汽摩），抢在超高清前
+    if ("中数" in raw or "中央数字" in raw or "CDM" in ru
+        or "央视风云" in raw) and "汽摩" not in raw:
+        return "央视数字"
+
+    # 超高清：只认频道名，不认 URL 里的 4k
+    if any(n.startswith(x) or x in n for x in ["CCTV4K", "CCTV8K", "CCTV16"]):
+        return "超高清"
+    if re.search(r"(4K|8K)$", n) or re.search(r"(4K|8K)$", ru):
         return "超高清"
     if re.search(r"(卫视|北京|上海|广东|浙江|江苏|湖南|山东)4K", raw):
         return "超高清"
     if re.search(r"(市|哈尔滨|成都|广州|深圳)4K", raw):
         return "超高清"
 
+    # 央视 CCTV1-17
     m = re.match(r"CCTV(\d{1,2})", n)
-    if m and 1 <= int(m.group(1)) <= 17 and "4K" not in raw.upper():
+    if m and 1 <= int(m.group(1)) <= 17:
         return "央视"
 
-    if ("中数" in raw or "中央数字" in raw) and "汽摩" not in raw:
-        return "央视数字"
-
+    # 卫视
     for w in WEISHI_ORDER:
         if w in raw and "卫视" in raw:
             return "卫视"
 
+    # 河南
     if "河南" in raw:
         return "河南"
 
-    if "广播" in raw or "/radio" in u or "fm" in u or "radio" in u:
-        return "广播"
-
-    if "iptv" in u or "IPTV" in raw.upper():
+    # 运营商兜底：只认名字前缀，不认 URL 裸 iptv
+    if ru.startswith("IPTV") or re.match(r"^iptv[-_ ]", raw, re.I):
         return "IPTV"
-    if "ihot" in u or "爱奇艺" in raw or "IHOT" in raw.upper():
+    if raw.startswith("爱奇艺") or ru.startswith("IHOT"):
         return "iHOT"
-    if "bestv" in u or "百视通" in raw or "BESTV" in raw.upper():
+    if raw.startswith("百视通") or ru.startswith("BESTV"):
         return "BesTV"
-    if "wasu" in u or "huashu" in u or "华数" in raw:
+    if raw.startswith("华数") or ru.startswith("WASU") or ru.startswith("HUASHU"):
         return "华数"
-    if "newtv" in u or "新电视" in raw or "NEWTV" in raw.upper():
+    if ru.startswith("NEWTV") or raw.lower().startswith("new tv"):
         return "NewTV"
+
+    # 广播强判断（放最后）
+    name_looks_radio = (
+        re.search(r"(广播|电台|Radio|FM)\s*$", raw, re.I)
+        or re.match(r"^(广播|电台|Radio|FM)", raw, re.I)
+    ) and not re.search(r"(卫视|电视|TV|频道|CHANNEL|高清|4K)", raw, re.I)
+    if ch.get("radio_attr") or name_looks_radio:
+        return "广播"
 
     return None
 
@@ -258,7 +294,7 @@ def main():
             src_status.append((item["tag"], old.get("changed_at", now), "-", "离线"))
             continue
 
-        links = [u for _, u in ents]
+        links = [u for _, u, _ in ents]
         changed = diff_changed(old.get("links"), links)
         cat = now if changed else old.get("changed_at", now)
         new_st[url] = {
@@ -270,7 +306,11 @@ def main():
         shown = item.get("_upstream_at") or cat
         src_status.append((item["tag"], shown, sq, "在线"))
 
-        for name, u in ents:
+        for name, u, radio_attr in ents:
+            # 直链视频文件丢
+            path = u.split("?", 1)[0].split("#", 1)[0].lower()
+            if DROP_EXT.search(path):
+                continue
             if detect_q(name, u) in ("720", "SD"):
                 continue
             channels.append({
@@ -278,6 +318,7 @@ def main():
                 "url": u,
                 "src_tag": item["tag"],
                 "src_idx": item["src_idx"],
+                "radio_attr": radio_attr,
             })
 
     STATE.write_text(json.dumps(new_st, ensure_ascii=False), encoding="utf-8")
