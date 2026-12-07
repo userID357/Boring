@@ -106,7 +106,15 @@ TW_BLACK = re.compile(
     r"(东森|靖天|纬来|民视|中天|八大|三立|TVBS|CTi|GTV|华视|台视|中视|非凡|年代|壹电视)", re.I
 )
 DROP_NAME_PAT = re.compile(r"电影_|解说_|「电影」")
-BAD_URL_PAT = re.compile(r"(huya|douyu|douyin|yy|)", re.I)
+
+# 不会误杀的 URL 黑名单：
+# - huya / douyu / douyin 整词
+# - yy 只当独立路径段（/yy/、yy.、-yy-、/yy 结尾），不碰 myun / yyyy.tv / oyy.com
+BAD_URL_PAT = re.compile(
+    r"(huya|douyu|douyin|(?:^|[./-])yy(?=[./-]|$))",
+    re.I
+)
+
 MOVIE_WORD = re.compile(r"(电影|影院|院线|大片|CHC)", re.I)
 LIVE_MOVIE_CHANNEL = re.compile(r"(CHC|电影|影院|院线)", re.I)
 
@@ -133,13 +141,11 @@ ALIAS = [
 
 def norm(n):
     s = (n or "").strip()
-    # ① 央视/中央/CCTV + 数字（阿拉伯或中文，允许紧挨中文名，无 \b）
     m = re.match(r"^(cctv|中央|央视)\s*[-—·•]?\s*([0-9]{1,2}|[一二三四五六七八九十]{1,2})", s, re.I)
     if m:
         num = _cn_or_arabic(m.group(2))
         if num is not None:
             return f"CCTV-{num}"
-    # ② 卫视别名
     for pat, rep, flags in ALIAS:
         mm = re.match(pat, s, flags)
         if mm:
@@ -170,10 +176,19 @@ def bad_name(s):
     return False
 
 def bad_url_extra(u):
-    u = u or ""
-    if BAD_URL_PAT.search(u): return True
-    if LOW_QUALITY.search(u): return True
-    if u.lower().endswith(".mp4|.mp4＃"): return True
+    u = (u or "").strip()
+    if not u:
+        return True
+    if BAD_URL_PAT.search(u):
+        return True
+    if LOW_QUALITY.search(u):
+        return True
+    low = u.lower()
+    if ".mp4#" in low:
+        return True
+    base = low.split("#", 1)[0].split("?", 1)[0]
+    if base.endswith(".mp4"):
+        return True
     return False
 
 def net_of(n, g, u=""):
@@ -188,15 +203,14 @@ def route(n, g):
     if bad_group(g) or bad_name(n): return None
     nn = norm(n)
     if is_8k_name(nn) or is_4k_name(nn): return "超高清"
-    # 央视 1-17 硬进央视（排除词不含 戏曲/文化精品，保证 3/6/11/15 不漏）
     if re.search(r"CCTV-?(1[0-7]|[1-9])\b", nn, re.I) and not re.search(
         r"风云|剧场|世界地理|女性时尚|高尔夫|兵器|台球|早期教育", n or "", re.I):
         return "央视"
     if CCTV_DIGITAL.search(nn): return "央视数字"
     if "河南" in nn or HENAN_DIGITAL.search(nn) or re.search(r"HNTV", nn, re.I): return "河南"
     if "卫视" in nn: return "卫视"
-    if re.search(r"音乐|Music|FM|风云音乐", nn, re.I): return "音乐"
-    if re.search(r"电影|影视|剧场|CHC|华数|第一剧场|怀旧剧场|都市剧场|欢笑剧场", nn, re.I): return "影视"
+    if re.search(r"音乐|Music|FM", nn, re.I): return "音乐"
+    if re.search(r"电影|影视|剧场|CHC|华数|都市剧场|欢笑剧场", nn, re.I): return "影视"
     if re.search(r"综艺|Variety|娱乐|游戏风云|动漫秀场", nn, re.I): return "综艺"
     return None
 
@@ -255,7 +269,6 @@ SORTKEY = {
 
 # ================= 探活 =================
 def upstream_update(u, state=None):
-    # 内容指纹已在 check 阶段判过；状态区时间 = 上次内容变更时间，没有就本轮 STAMP
     if state and state.get(u, {}).get("last_change"):
         return state[u]["last_change"]
     return STAMP
