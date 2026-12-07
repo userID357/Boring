@@ -1,10 +1,10 @@
-https://iptv.445569.xyz/live.m3u jsnzkpg force
-https://github.com/q1017673817/iptvz/raw/main/zubo_all.txt iptvz
-https://github.com/kakaxi-1/IPTV/raw/main/iptv.txt kakaxi
-https://github.com/zengzifeng520/IPTV/raw/main/data/public/all.m3u zzf520
-https://github.com/vbskycn/iptv/raw/master/tv/iptv4.txt vbskycn
-https://github.com/CCSH/IPTV/raw/main/live.txt CCSH
-https://github.com/TianmuTNT/iptv/raw/main/iptv.txt TianmuTNT
-https://github.com/YueChan/Live/raw/main/IPTV.m3u yuechan
-https://github.com/cs3306/IPTV-Sources/raw/main/data/output/iptv_collection.m3u cs3306
-https://github.com/jn950/live/raw/main/tv/pllive.txt jn950
+jsnzkpg https://iptv.445569.xyz/live.m3u
+iptvz https://github.com/q1017673817/iptvz/raw/main/zubo_all.txt
+kakaxi https://github.com/kakaxi-1/IPTV/raw/main/iptv.txt
+zzf520 https://github.com/zengzifeng520/IPTV/raw/main/data/public/all.m3u
+vbskycn https://github.com/vbskycn/iptv/raw/master/tv/iptv4.txt
+CCSH https://github.com/CCSH/IPTV/raw/main/live.txt
+TianmuTNT https://github.com/TianmuTNT/iptv/raw/main/iptv.txt
+YueChan https://github.com/YueChan/Live/raw/main/IPTV.m3u
+cs3306 https://github.com/cs3306/IPTV-Sources/raw/main/data/output/iptv_collection.m3u
+jn950 https://github.com/jn950/live/raw/main/tv/pllive.txt
