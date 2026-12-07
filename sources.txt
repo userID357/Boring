@@ -1,3 +1,5 @@
+ysp1 http://129.204.52.87:1800/
+ysp2 http://115.233.248.176:50580/
 jsnzkpg https://iptv.445569.xyz/live.m3u
 iptvz https://github.com/q1017673817/iptvz/raw/main/zubo_all.txt
 kakaxi https://github.com/kakaxi-1/IPTV/raw/main/iptv.txt
