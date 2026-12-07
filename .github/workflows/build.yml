@@ -17,15 +17,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Restore state cache
-        id: state-cache
-        uses: actions/cache@v4
-        with:
-          path: state.json
-          key: boring-state-${{ github.ref_name }}
-          restore-keys: |
-            boring-state-${{ github.ref_name }}-
-        
+  
       - name: Install dependencies
         run: pip install requests
 
@@ -33,13 +25,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.PAT_READ }}
         run: python build.py
-
-      - name: Save state cache
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: state.json
-          key: boring-state-${{ github.ref_name }}-${{ github.run_id }}
 
       - name: Commit output & state
         run: |
