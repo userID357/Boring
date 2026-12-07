@@ -41,7 +41,7 @@ jobs:
           path: state.json
           key: boring-state-${{ github.ref_name }}-${{ github.run_id }}
 
-      - name: Commit output
+      - name: Commit output & state
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
