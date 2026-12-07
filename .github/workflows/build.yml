@@ -25,6 +25,9 @@ jobs:
           key: boring-state-${{ github.ref_name }}
           restore-keys: |
             boring-state-${{ github.ref_name }}-
+        
+      - name: Install dependencies
+        run: pip install requests
 
       - name: Run build
         env:
@@ -42,6 +45,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add output/Boring.txt
+          git add output/Boring.txt state.json
           git diff --cached --quiet || git commit -m "chore: rebuild Boring $(date -u +'%Y-%m-%d %H:%M')"
           git push
