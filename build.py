@@ -13,7 +13,7 @@ GH_TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or None
 LOCAL_TZ = timezone(timedelta(hours=8))
 GH_API = "https://api.github.com"
 
-GROUP_ORDER = ["超高清","央视","央视数字","卫视","河南","广播",
+GROUP_ORDER = ["超高清","央视","央视数字","卫视","河南","CHC","广播",
                "IPTV","iHOT","BesTV","华数","NewTV"]
 WEISHI_ORDER = ["北京","上海","天津","重庆","河北","山西","辽宁","吉林","黑龙江",
     "江苏","浙江","安徽","福建","江西","山东","河南","湖北","湖南","广东","海南",
@@ -24,11 +24,28 @@ FOREIGN_KW = ["BBC","CNN","NHK","Discovery","National Geographic","CNBC","DW",
               "France24","Sky","ABC","NBC","CBS","Fox","ESPN","Eurosport",
               "RT","Rai","TVE","ARD","ZDF","Channel 5","ITV","TV5","Arte",
               "NHK World","CGTN","A&E","HBO","Star Sports","beIN"]
+FOREIGN_RADIO_KW = ["BBC","NHK","France","Deutsche","Radio Canada","Rai","RT ",
+                     "ARD","ZDF","DW ","VOA","RFI","ABC Radio","NPR","Sky"]
 LOCAL_JUNK_KW = ["影视","影院","电影台","戏曲台","美食台","旅游台",
                   "健康台","养生","棋牌","彩票","成人","伦理"]
 PURE_VIDEO_KW = ["纯视频","纯视","测试","测试图","彩条","无信号","视频测试",
                   "test","testpattern","video only","彩屏","无台标"]
+LIVE_PLATFORM_NAME = ["huya","douyu","douyin","yy直播","虎牙","斗鱼","抖音","歪歪"]
 DROP_EXT = re.compile(r"\.(mp4|flv|mov|mkv|avi|webm|m4v|ts|m4s)$", re.I)
+CCTV_VALID = {1:"综合",2:"财经",3:"综艺",4:"中文国际",5:"体育",6:"电影",7:"国防军事",
+              8:"电视剧",9:"纪录",10:"科教",11:"戏曲",12:"社会与法",13:"新闻",14:"少儿",
+              15:"音乐",16:"奥林匹克",17:"农业农村"}
+ZHONGSHU_KW = [
+    "电视指南","央视指南","第一剧场","风云剧场","怀旧剧场","风云音乐","风云足球",
+    "世界地理","女性时尚","央视精品","央视文化精品","发现之旅","老故事",
+    "高尔夫网球","高尔夫·网球","央视台球","兵器科技","卫生健康","早期教育",
+    "环球奇观","书画","中学生","国学","天元围棋","摄影频道","DV生活",
+    "先锋纪录","孕育指南","青年学苑","说文解字","文物宝库","城市建设",
+    "武术世界","宝贝家","百姓健康","彩民在线","游戏竞技","英语辅导",
+    "留学频道","梨园","现代女性","老年福","东方物流","新科动漫",
+    "CCTV戏曲","CCTV娱乐","中数","中央数字","央视风云",
+]
+CHC_KW = ["CHC","CHC动作电影","CHC家庭影院","CHC高清电影","CHC影迷电影","CHC武侠电影"]
 
 # ---------- 基础 ----------
 def load_pool():
@@ -70,26 +87,46 @@ def norm_name(raw):
     return alias.get(s, s)
 
 def detect_q(name, url):
-    b = (name + " " + url).upper()
-    if "4K" in b or "8K" in b: return "4K"
-    if "1080" in b: return "1080"
-    if any(x in b for x in ["720", "SD", "标清"]): return "720"
+    s = (name + " " + url).upper()
+    marks = [(s.rfind("4K"), "4K"), (s.rfind("8K"), "8K"), (s.rfind("1080"), "1080"),
+             (s.rfind("720"), "720"), (s.rfind("SD"), "SD")]
+    marks = [(i, k) for i, k in marks if i >= 0]
+    if not marks:
+        return "1080"
+    last = max(marks, key=lambda x: x[0])[1]
+    if last in ("4K", "8K"): return last
+    if last == "1080": return "1080"
+    if last in ("720", "SD"): return last
     return "1080"
 
 def is_drop(raw):
+    up = raw.upper()
+    if re.search(r"(?<![A-Za-z0-9])VS(?![A-Za-z0-9])", raw, re.I):
+        return True
     if any(k in raw for k in DROP_KW):
         return True
-    up = raw.upper()
     if any(k.upper() in up for k in FOREIGN_KW):
         return True
     if any(k in raw for k in LOCAL_JUNK_KW):
         return True
-    # VS 对抗赛：有无空格都丢，VS 前后不能是字母数字
-    if re.search(r"(?<![A-Za-z0-9])VS(?![A-Za-z0-9])", raw, re.I):
-        return True
+    # CHC 先放行，别被后面规则误杀
+    if any(k.upper() in up for k in CHC_KW):
+        return False
     low = raw.lower()
     if any(k.lower() in low for k in PURE_VIDEO_KW):
-        if not re.search(r"(CCTV|卫视|广播电视台|电视台|电台)", raw, re.I):
+        if not re.search(r"(CCTV|卫视|广播电视台|电视台|电台|CHC)", raw, re.I):
+            return True
+    if any(p.lower() in low for p in LIVE_PLATFORM_NAME):
+        if not re.search(r"(卫视|电视台|广播电视台|CCTV|CHC)", raw, re.I):
+            return True
+    m = re.match(r"^CCTV(\d{1,2})\s*(.+)$", raw, re.I)
+    if m:
+        num = int(m.group(1)); tail = m.group(2)
+        tail_clean = re.sub(r"(HD|hd|1080[Pp]?|4[Kk]|8[Kk]|高清|标清|超清|\s|[（）()\-—_])", "", tail)
+        if num in CCTV_VALID:
+            if tail_clean and tail_clean != CCTV_VALID[num] and not tail_clean.startswith(CCTV_VALID[num]):
+                return True
+        else:
             return True
     s = re.sub(r"[\s\-—_.]", "", raw)
     if not s or len(s) <= 1:
@@ -193,8 +230,7 @@ def classify(ch):
         return None
 
     # 中数传媒系优先（除汽摩），抢在超高清前
-    if ("中数" in raw or "中央数字" in raw or "CDM" in ru
-        or "央视风云" in raw) and "汽摩" not in raw:
+    if any(k in raw for k in ZHONGSHU_KW) and "汽摩" not in raw:
         return "央视数字"
 
     # 超高清：只认频道名，不认 URL 里的 4k
@@ -217,9 +253,19 @@ def classify(ch):
         if w in raw and "卫视" in raw:
             return "卫视"
 
-    # 河南
-    if "河南" in raw:
+    # 河南：双条件收口
+    if "河南" in raw and not re.search(
+        r"(VS|huya|douyu|douyin|yy|虎牙|斗鱼|抖音|歪歪|测试|test|纯视频|彩条|无信号|福利|成人|棋牌|彩票|影视|影院)",
+        raw, re.I
+    ) and re.search(
+        r"(卫视|电视台|广播电视台|数字|付费|DTMB|新媒体|境外|国际|都市|民生|新闻|经济|法治|农业|教育|文化|科技|体育|戏曲)",
+        raw, re.I
+    ):
         return "河南"
+
+    # CHC 单独分组，放广播前
+    if any(k.upper() in ru for k in CHC_KW):
+        return "CHC"
 
     # 运营商兜底：只认名字前缀，不认 URL 裸 iptv
     if ru.startswith("IPTV") or re.match(r"^iptv[-_ ]", raw, re.I):
@@ -233,7 +279,9 @@ def classify(ch):
     if ru.startswith("NEWTV") or raw.lower().startswith("new tv"):
         return "NewTV"
 
-    # 广播强判断（放最后）
+    # 广播强判断（放最后，国外广播先挡）
+    if any(k.lower() in raw.lower() for k in FOREIGN_RADIO_KW):
+        return None
     name_looks_radio = (
         re.search(r"(广播|电台|Radio|FM)\s*$", raw, re.I)
         or re.match(r"^(广播|电台|Radio|FM)", raw, re.I)
@@ -262,6 +310,12 @@ def sort_key(g, ch):
     if g == "河南":
         for i, k in enumerate(["电视台", "付费", "DTMB", "新媒体", "境外"]):
             if k in ch["raw_name"] or k.upper() in ch["raw_name"].upper():
+                return (0, i)
+        return (0, 99)
+    if g == "CHC":
+        pri = ["CHC高清电影", "CHC动作电影", "CHC家庭影院", "CHC影迷电影", "CHC武侠电影", "CHC"]
+        for i, x in enumerate(pri):
+            if x.upper() in ch["raw_name"].upper():
                 return (0, i)
         return (0, 99)
     return (1, n, ch.get("src_idx", 0))
@@ -307,9 +361,11 @@ def main():
         src_status.append((item["tag"], shown, sq, "在线"))
 
         for name, u, radio_attr in ents:
-            # 直链视频文件丢
             path = u.split("?", 1)[0].split("#", 1)[0].lower()
             if DROP_EXT.search(path):
+                continue
+            low_u = u.lower()
+            if re.search(r"(douyu|douyin|huya)\.", low_u) or re.search(r"(^|\.)yy\.com", low_u) or "/yy/" in low_u:
                 continue
             if detect_q(name, u) in ("720", "SD"):
                 continue
