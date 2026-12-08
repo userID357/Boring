@@ -65,6 +65,9 @@ def load_pool():
 def load_state():
     return json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
 
+def now_bj():
+    return datetime.now(LOCAL_TZ).strftime("%Y-%m-%d %H:%M")
+
 def norm_name(raw):
     s = unicodedata.normalize("NFKC", raw)
     s = re.sub(r"\s+", "", s)
@@ -101,36 +104,59 @@ def detect_q(name, url):
 
 def is_drop(raw):
     up = raw.upper()
+
+    # VS 对抗赛：有无空格都丢，VS 前后不能是字母数字
     if re.search(r"(?<![A-Za-z0-9])VS(?![A-Za-z0-9])", raw, re.I):
         return True
+
+    # 基础丢弃词
     if any(k in raw for k in DROP_KW):
         return True
+
+    # 国外台
     if any(k.upper() in up for k in FOREIGN_KW):
         return True
+
+    # 地方野台词
     if any(k in raw for k in LOCAL_JUNK_KW):
         return True
+
     # CHC 先放行，别被后面规则误杀
     if any(k.upper() in up for k in CHC_KW):
         return False
+
     low = raw.lower()
+
+    # 纯视频/测试流
     if any(k.lower() in low for k in PURE_VIDEO_KW):
         if not re.search(r"(CCTV|卫视|广播电视台|电视台|电台|CHC)", raw, re.I):
             return True
+
+    # 直播平台名出现在频道名里
     if any(p.lower() in low for p in LIVE_PLATFORM_NAME):
         if not re.search(r"(卫视|电视台|广播电视台|CCTV|CHC)", raw, re.I):
             return True
-    m = re.match(r"^CCTV(\d{1,2})\s*(.+)$", raw, re.I)
-    if m:
-        num = int(m.group(1)); tail = m.group(2)
-        tail_clean = re.sub(r"(HD|hd|1080[Pp]?|4[Kk]|8[Kk]|高清|标清|超清|\s|[（）()\-—_])", "", tail)
-        if num in CCTV_VALID:
+
+    # CCTV 名实校验（4K/8K 先放行，兼容 CCTV-1 / CCTV 1 / cctv1）
+    if not re.match(r"^CCTV[\s\-—_]*\d{1,2}(4[Kk]|8[Kk])", raw, re.I):
+        m = re.match(r"^CCTV[\s\-—_]*(\d{1,2})[\s\-—_]*(.*)$", raw, re.I)
+        if m:
+            num = int(m.group(1))
+            tail = m.group(2)
+            tail_clean = re.sub(
+                r"(HD|hd|1080[Pp]?|4[Kk]|8[Kk]|高清|标清|超清|\s|[（）()\-—_+·])",
+                "", tail
+            )
+            if num not in CCTV_VALID:
+                return True
             if tail_clean and tail_clean != CCTV_VALID[num] and not tail_clean.startswith(CCTV_VALID[num]):
                 return True
-        else:
-            return True
+
+    # 单字/纯符号
     s = re.sub(r"[\s\-—_.]", "", raw)
     if not s or len(s) <= 1:
         return True
+
     return False
 
 def parse_body(text):
@@ -253,7 +279,7 @@ def classify(ch):
         if w in raw and "卫视" in raw:
             return "卫视"
 
-    # 河南：双条件收口
+    # 河南：带“河南”走双条件；华诚集成的河南开办裸名频道直接收
     if (
         ("河南" in raw and not re.search(
             r"(VS|huya|douyu|douyin|yy|虎牙|斗鱼|抖音|歪歪|测试|test|纯视频|彩条|无信号|福利|成人|棋牌|彩票|影视|影院)",
@@ -324,16 +350,29 @@ def sort_key(g, ch):
         return (0, 99)
     return (1, n, ch.get("src_idx", 0))
 
+def heartbeat_rewrite_group_name():
+    now = now_bj()
+    if not OUT.exists():
+        return now
+    lines = OUT.read_text(encoding="utf-8").splitlines()
+    for i in range(len(lines) - 1, -1, -1):
+        if lines[i].endswith(",#genre#"):
+            lines[i] = f"{now},#genre#"
+            break
+    OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return now
+
 # ---------- 主流程 ----------
 def main():
     pool = load_pool()
     st = load_state()
 
     if not any_upstream_changed(pool, st):
-        print("no github-raw file commit change, skip full build")
+        hb = heartbeat_rewrite_group_name()
+        print(f"no github-raw file commit change, heartbeat group name -> {hb}")
         return
 
-    now = time.strftime("%Y-%m-%d %H:%M")
+    now = now_bj()
     new_st = {}
     src_status = []
     channels = []
@@ -360,10 +399,8 @@ def main():
             "changed_at": cat,
             "upstream_at": item.get("_upstream_at", old.get("upstream_at")),
         }
-        sq = detect_q(" ".join(links), "")
-        shown = item.get("_upstream_at") or cat
-        src_status.append((item["tag"], shown, sq, "在线"))
 
+        kept_links = []
         for name, u, radio_attr in ents:
             path = u.split("?", 1)[0].split("#", 1)[0].lower()
             if DROP_EXT.search(path):
@@ -373,6 +410,7 @@ def main():
                 continue
             if detect_q(name, u) in ("720", "SD"):
                 continue
+            kept_links.append(u)
             channels.append({
                 "raw_name": name,
                 "url": u,
@@ -380,6 +418,11 @@ def main():
                 "src_idx": item["src_idx"],
                 "radio_attr": radio_attr,
             })
+
+        blob = " ".join(kept_links).upper()
+        sq = "4K" if ("4K" in blob or "8K" in blob) else "1080"
+        shown = item.get("_upstream_at") or cat
+        src_status.append((item["tag"], shown, sq, "在线"))
 
     STATE.write_text(json.dumps(new_st, ensure_ascii=False), encoding="utf-8")
 
