@@ -2,9 +2,16 @@ name: Build Boring
 
 on:
   schedule:
+    # 每 4 小时主跑（UTC 整点）：00:00 / 04:00 / 08:00 / 12:00 / 16:00 / 20:00
     - cron: '0 */4 * * *'
-    - cron: '30 */4 * * *'
+    # 错峰补跑，防 GitHub schedule 丢跑（UTC :25）
+    - cron: '25 */4 * * *'
   workflow_dispatch:
+  push:
+    paths:
+      - 'build.py'
+      - 'sources.txt'
+      - '.github/workflows/build.yml'
 
 jobs:
   build:
@@ -18,9 +25,13 @@ jobs:
         with:
           python-version: '3.11'
 
-  
-      - name: Install dependencies
+      - name: Install deps
         run: pip install requests
+
+      # 改 build.py / sources.txt / yml 推上来时，清 state 强制全量重跑，验证新逻辑
+      - name: Reset state on code push
+        if: github.event_name == 'push'
+        run: rm -f state.json
 
       - name: Run build
         env:
