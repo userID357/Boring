@@ -46,6 +46,7 @@ ZHONGSHU_KW = [
     "CCTV戏曲","CCTV娱乐","中数","中央数字","央视风云",
 ]
 CHC_KW = ["CHC","CHC动作电影","CHC家庭影院","CHC高清电影","CHC影迷电影","CHC武侠电影"]
+TAIL_PREFIX_KW = ("CCTV","BTV","IPTV","IHOT","BESTV","NEWTV","CHC")
 
 # ---------- 基础 ----------
 def load_pool():
@@ -73,9 +74,18 @@ def norm_name(raw):
     s = re.sub(r"\s+", "", s)
     s = re.sub(r"[（）()\[\]{}【】《》<>|\\/·\-—_.~!！,，:：;；'\"`]", "", s)
     s = re.sub(r"(SD|480[Pp]?|720[Pp]?|1080[Pp]?)", "", s)
-    s = re.sub(r"(高清|标清|超清|HD|hd)", "", s)
+    # 清晰度词整词剥：超高清 / 高清 / 标清 / 超清 / HD 全割，不留「超」尾巴
+    s = re.sub(r"(超高清|高清|标清|超清|HD|hd)", "", s)
+    # 结尾 4k/8k 保留并大写
     s = re.sub(r"4[kK]$", "4K", s)
     s = re.sub(r"8[kK]$", "8K", s)
+    # 全频道通用：剥结尾「分隔符+纯数字」后缀（防 CCTV1 1 / 北京卫视-02 / CHC_3 裂台）
+    # 但保护台号：head 是纯台前缀（CCTV/BTV/IPTV/...）时不剥
+    m = re.search(r"([\s\-—_·]*)(\d+)$", s)
+    if m:
+        head = s[:m.start()]
+        if head and not re.match(r"^(%s)$" % "|".join(TAIL_PREFIX_KW), head, re.I):
+            s = head
     s = s.upper()
     alias = {
         "CCTV1综合":"CCTV1","CCTV2财经":"CCTV2","CCTV3综艺":"CCTV3",
@@ -137,8 +147,8 @@ def is_drop(raw):
         if not re.search(r"(卫视|电视台|广播电视台|CCTV|CHC)", raw, re.I):
             return True
 
-    # CCTV 名实校验（4K/8K 先放行，兼容 CCTV-1 / CCTV 1 / cctv1）
-    if not re.match(r"^CCTV[\s\-—_]*\d{1,2}(4[Kk]|8[Kk])", raw, re.I):
+    # CCTV 名实校验：4K/8K 直接放行，不进数字栏目比对
+    if not re.search(r"(CCTV[\s\-—_]*\d{1,2}[\s\-—_]*[48][Kk]|CCTV[\s\-—_]*[48][Kk]|(4[Kk]|8[Kk])\s*$)", raw, re.I):
         m = re.match(r"^CCTV[\s\-—_]*(\d{1,2})[\s\-—_]*(.*)$", raw, re.I)
         if m:
             num = int(m.group(1))
