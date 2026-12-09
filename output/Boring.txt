@@ -6935,7 +6935,7 @@ NEWTV青春动漫,http://gslbserv.itv.cmvideo.cn:80/1.m3u8?channel-id=FifastbLiv
 NEWTV黑莓动画,http://gslbserv.itv.cmvideo.cn:80/1.m3u8?channel-id=FifastbLive&Contentid=6497762188035533951&livemode=1&stbId=yu&mode=1&$4M
 NEWTV黑莓动画,http://gslbserv.itv.cmvideo.cn:80/1.m3u8?channel-id=FifastbLive&Contentid=1000000004000021734&livemode=1&stbId=yu&mode=1&$4M
 
-2026-12-10 01:27,#genre#
+2026-12-10 02:10,#genre#
 ysp1|2026-12-10 01:27|4K|在线,
 ysp2|2026-12-09 13:55|-|离线,
 jsnzkpg|2026-12-10 01:27|4K|在线,
