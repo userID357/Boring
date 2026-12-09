@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 import re, os, json, time, unicodedata, requests
+from collections import Counter, defaultdict
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 
@@ -45,8 +46,28 @@ ZHONGSHU_KW = [
     "留学频道","现代女性","老年福","东方物流","新科动漫",
     "CCTV戏曲","CCTV娱乐","中数","中央数字","央视风云",
 ]
+ZHONGSHU_ALIAS = {
+    "电视指南":"CCTV电视指南","央视指南":"CCTV央视指南","第一剧场":"CCTV第一剧场",
+    "风云剧场":"CCTV风云剧场","怀旧剧场":"CCTV怀旧剧场","风云音乐":"CCTV风云音乐",
+    "风云足球":"CCTV风云足球","世界地理":"CCTV世界地理","女性时尚":"CCTV女性时尚",
+    "央视精品":"CCTV央视精品","央视文化精品":"CCTV央视文化精品","发现之旅":"CCTV发现之旅",
+    "老故事":"CCTV老故事","高尔夫网球":"CCTV高尔夫网球","央视台球":"CCTV央视台球",
+    "兵器科技":"CCTV兵器科技","卫生健康":"CCTV卫生健康","早期教育":"CCTV早期教育",
+    "环球奇观":"CCTV环球奇观","书画":"CCTV书画","中学生":"CCTV中学生",
+    "国学":"CCTV国学","天元围棋":"CCTV天元围棋","摄影频道":"CCTV摄影频道",
+    "DV生活":"CCTVDV生活","先锋纪录":"CCTV先锋纪录","孕育指南":"CCTV孕育指南",
+    "青年学苑":"CCTV青年学苑","说文解字":"CCTV说文解字","城市建设":"CCTV城市建设",
+    "宝贝家":"CCTV宝贝家","百姓健康":"CCTV百姓健康","彩民在线":"CCTV彩民在线",
+    "游戏竞技":"CCTV游戏竞技","英语辅导":"CCTV英语辅导","留学频道":"CCTV留学频道",
+    "现代女性":"CCTV现代女性","老年福":"CCTV老年福","东方物流":"CCTV东方物流",
+    "新科动漫":"CCTV新科动漫","戏曲":"CCTV戏曲","娱乐":"CCTV娱乐",
+}
 CHC_KW = ["CHC","CHC动作电影","CHC家庭影院","CHC高清电影","CHC影迷电影","CHC武侠电影"]
 TAIL_PREFIX_KW = ("CCTV","BTV","IPTV","IHOT","BESTV","NEWTV","CHC")
+
+# IPTV 同数字不同汉字：运行时按出现次数投票，统一成出现最多的 IPTV数字汉字
+IPTV_VARIANT_VOTES = Counter()
+IPTV_CANONICAL = {}
 
 # ---------- 基础 ----------
 def load_pool():
@@ -69,31 +90,78 @@ def load_state():
 def now_bj():
     return datetime.now(LOCAL_TZ).strftime("%Y-%m-%d %H:%M")
 
-def norm_name(raw):
+def base_norm(raw):
+    """不含 IPTV 投票映射的基础归一，用来统计 IPTV 变体"""
     s = unicodedata.normalize("NFKC", raw)
     s = re.sub(r"\s+", "", s)
     s = re.sub(r"[（）()\[\]{}【】《》<>|\\/·\-—_.~!！,，:：;；'\"`]", "", s)
     s = re.sub(r"(SD|480[Pp]?|720[Pp]?|1080[Pp]?)", "", s)
-    # 清晰度词整词剥：超高清 / 高清 / 标清 / 超清 / HD 全割，不留「超」尾巴
     s = re.sub(r"(超高清|高清|标清|超清|HD|hd)", "", s)
-    # 结尾 4k/8k 保留并大写
-    s = re.sub(r"4[kK]$", "4K", s)
-    s = re.sub(r"8[kK]$", "8K", s)
-    # 全频道通用：剥结尾「分隔符+纯数字」后缀（防 CCTV1 1 / 北京卫视-02 / CHC_3 裂台）
-    # 但保护台号：head 是纯台前缀（CCTV/BTV/IPTV/...）时不剥
+    s = re.sub(r"(超|[Ff])$", "", s)
+    s = re.sub(r"4[kK]$", " 4K", s)   # 数字和 4K 中间留空格
+    s = re.sub(r"8[kK]$", " 8K", s)
+    s = re.sub(r"[\s]+", "", s)
     m = re.search(r"([\s\-—_·]*)(\d+)$", s)
     if m:
         head = s[:m.start()]
         if head and not re.match(r"^(%s)$" % "|".join(TAIL_PREFIX_KW), head, re.I):
             s = head
     s = s.upper()
+
+    core = re.sub(r"^(CCTV|中数|中央数字|央视风云)+", "", s)
+    core = re.sub(r"(4K|8K)$", "", core)
+    if core in ZHONGSHU_ALIAS:
+        tail4k = "4K" if s.endswith("4K") else ("8K" if s.endswith("8K") else "")
+        return ZHONGSHU_ALIAS[core] + tail4k
+
+    s = re.sub(r"^(CCTV16)奥林匹克(4K|8K)?$", r"\1 \2", s).strip()
+    s = re.sub(r"\s+", "", s)
+
+    if "河南" in s or re.search(r"^(梨园|武术世界|文物宝库)$", s):
+        base = re.sub(r"^河南(广播电视台)?", "", s)
+        base = re.sub(r"频道$", "", base)
+        if not base or base in ("卫视", "电视台", "广播电视台"):
+            return "河南"
+        return "河南" + base
+
+    return s
+
+def build_iptv_canonical(raw_names):
+    """同 IPTV+数字 下，汉字变体投票，最多者胜；无汉字则纯数字"""
+    groups = defaultdict(Counter)
+    for raw in raw_names:
+        s = base_norm(raw)
+        m = re.match(r"^(IPTV)(\d+)([\u4e00-\u9fa5A-Z]*)$", s)
+        if m:
+            groups[m.group(2)][m.group(3)] += 1
+    IPTV_CANONICAL.clear()
+    for num, counter in groups.items():
+        # 含汉字的变体里取最多；若全是无汉字，则 canonical 汉字为空
+        hanzi_counter = {k: v for k, v in counter.items() if k}
+        if hanzi_counter:
+            best = max(hanzi_counter.items(), key=lambda x: (x[1], x[0]))[0]
+            IPTV_CANONICAL[num] = best
+        else:
+            IPTV_CANONICAL[num] = ""
+
+def norm_name(raw):
+    s = base_norm(raw)
+    # IPTV 投票统一
+    m = re.match(r"^(IPTV)(\d+)([\u4e00-\u9fa5A-Z]*)$", s)
+    if m:
+        num, hz = m.group(2), m.group(3)
+        canon_hz = IPTV_CANONICAL.get(num, "")
+        # 源里没汉字 → 只能用数字；源里有汉字 → 统一成投票胜出的汉字
+        s = "IPTV" + num + (canon_hz if hz or canon_hz else "")
+
     alias = {
         "CCTV1综合":"CCTV1","CCTV2财经":"CCTV2","CCTV3综艺":"CCTV3",
-        "CCTV4中文国际":"CCTV4","CCTV5体育":"CCTV5","CCTV5+体育赛事":"CCTV5P",
-        "CCTV6电影":"CCTV6","CCTV7国防军事":"CCTV7","CCTV8电视剧":"CCTV8",
-        "CCTV9纪录":"CCTV9","CCTV10科教":"CCTV10","CCTV11戏曲":"CCTV11",
-        "CCTV12社会与法":"CCTV12","CCTV13新闻":"CCTV13","CCTV14少儿":"CCTV14",
-        "CCTV15音乐":"CCTV15","CCTV16奥林匹克":"CCTV16","CCTV17农业农村":"CCTV17",
+        "CCTV4中文国际":"CCTV4","CCTV5体育":"CCTV5","CCTV5+体育赛事":"CCTV5+",
+        "CCTV5+":"CCTV5+","CCTV6电影":"CCTV6","CCTV7国防军事":"CCTV7",
+        "CCTV8电视剧":"CCTV8","CCTV9纪录":"CCTV9","CCTV10科教":"CCTV10",
+        "CCTV11戏曲":"CCTV11","CCTV12社会与法":"CCTV12","CCTV13新闻":"CCTV13",
+        "CCTV14少儿":"CCTV14","CCTV15音乐":"CCTV15","CCTV16奥林匹克":"CCTV16",
+        "CCTV16":"CCTV16","CCTV17农业农村":"CCTV17",
         "IHOT":"IHOT","爱奇艺":"IHOT","百视通":"BESTV","华数":"HUASHU",
         "NEW TV":"NEWTV",
     }
@@ -114,59 +182,35 @@ def detect_q(name, url):
 
 def is_drop(raw):
     up = raw.upper()
-
-    # VS 对抗赛：有无空格都丢，VS 前后不能是字母数字
     if re.search(r"(?<![A-Za-z0-9])VS(?![A-Za-z0-9])", raw, re.I):
         return True
-
-    # 基础丢弃词
     if any(k in raw for k in DROP_KW):
         return True
-
-    # 国外台
     if any(k.upper() in up for k in FOREIGN_KW):
         return True
-
-    # 地方野台词
     if any(k in raw for k in LOCAL_JUNK_KW):
         return True
-
-    # CHC 先放行，别被后面规则误杀
     if any(k.upper() in up for k in CHC_KW):
         return False
-
     low = raw.lower()
-
-    # 纯视频/测试流
     if any(k.lower() in low for k in PURE_VIDEO_KW):
         if not re.search(r"(CCTV|卫视|广播电视台|电视台|电台|CHC)", raw, re.I):
             return True
-
-    # 直播平台名出现在频道名里
     if any(p.lower() in low for p in LIVE_PLATFORM_NAME):
         if not re.search(r"(卫视|电视台|广播电视台|CCTV|CHC)", raw, re.I):
             return True
-
-    # CCTV 名实校验：4K/8K 直接放行，不进数字栏目比对
     if not re.search(r"(CCTV[\s\-—_]*\d{1,2}[\s\-—_]*[48][Kk]|CCTV[\s\-—_]*[48][Kk]|(4[Kk]|8[Kk])\s*$)", raw, re.I):
         m = re.match(r"^CCTV[\s\-—_]*(\d{1,2})[\s\-—_]*(.*)$", raw, re.I)
         if m:
-            num = int(m.group(1))
-            tail = m.group(2)
-            tail_clean = re.sub(
-                r"(HD|hd|1080[Pp]?|4[Kk]|8[Kk]|高清|标清|超清|\s|[（）()\-—_+·])",
-                "", tail
-            )
+            num = int(m.group(1)); tail = m.group(2)
+            tail_clean = re.sub(r"(HD|hd|1080[Pp]?|4[Kk]|8[Kk]|高清|标清|超清|\s|[（）()\-—_+·])", "", tail)
             if num not in CCTV_VALID:
                 return True
             if tail_clean and tail_clean != CCTV_VALID[num] and not tail_clean.startswith(CCTV_VALID[num]):
                 return True
-
-    # 单字/纯符号
     s = re.sub(r"[\s\-—_.]", "", raw)
     if not s or len(s) <= 1:
         return True
-
     return False
 
 def parse_body(text):
@@ -265,12 +309,10 @@ def classify(ch):
     if is_drop(raw):
         return None
 
-    # 中数传媒系优先（除汽摩），抢在超高清前
     if any(k in raw for k in ZHONGSHU_KW) and "汽摩" not in raw:
         return "央视数字"
 
-    # 超高清：只认频道名，不认 URL 里的 4k
-    if any(n.startswith(x) or x in n for x in ["CCTV4K", "CCTV8K", "CCTV16"]):
+    if any(n.startswith(x) or x in n for x in ["CCTV4K", "CCTV8K"]):
         return "超高清"
     if re.search(r"(4K|8K)$", n) or re.search(r"(4K|8K)$", ru):
         return "超高清"
@@ -279,35 +321,22 @@ def classify(ch):
     if re.search(r"(市|哈尔滨|成都|广州|深圳)4K", raw):
         return "超高清"
 
-    # 央视 CCTV1-17
     m = re.match(r"CCTV(\d{1,2})", n)
     if m and 1 <= int(m.group(1)) <= 17:
         return "央视"
 
-    # 卫视
     for w in WEISHI_ORDER:
         if w in raw and "卫视" in raw:
             return "卫视"
 
-    # 河南：带“河南”走双条件；华诚集成的河南开办裸名频道直接收
-    if (
-        ("河南" in raw and not re.search(
-            r"(VS|huya|douyu|douyin|yy|虎牙|斗鱼|抖音|歪歪|测试|test|纯视频|彩条|无信号|福利|成人|棋牌|彩票|影视|影院)",
-            raw, re.I
-        ) and re.search(
-            r"(卫视|电视台|广播电视台|数字|付费|DTMB|新媒体|境外|国际|都市|民生|新闻|经济|法治|农业|教育|文化|科技|体育|戏曲|梨园|武术世界|文物宝库)",
-            raw, re.I
-        ))
-        or re.search(r"^(梨园|武术世界|文物宝库)$", raw.strip())
-        or re.search(r"(河南广播电视台)?(梨园|武术世界|文物宝库)", raw)
-    ):
-        return "河南"
+    if n.startswith("河南") or re.search(r"^(梨园|武术世界|文物宝库)$", raw.strip()) \
+       or re.search(r"(河南广播电视台)?(梨园|武术世界|文物宝库)", raw):
+        if not re.search(r"(VS|huya|douyu|douyin|yy|虎牙|斗鱼|抖音|歪歪|测试|test|纯视频|彩条|无信号|福利|成人|棋牌|彩票|影视|影院)", raw, re.I):
+            return "河南"
 
-    # CHC 单独分组，放广播前
     if any(k.upper() in ru for k in CHC_KW):
         return "CHC"
 
-    # 运营商兜底：只认名字前缀，不认 URL 裸 iptv
     if ru.startswith("IPTV") or re.match(r"^iptv[-_ ]", raw, re.I):
         return "IPTV"
     if raw.startswith("爱奇艺") or ru.startswith("IHOT"):
@@ -319,7 +348,6 @@ def classify(ch):
     if ru.startswith("NEWTV") or raw.lower().startswith("new tv"):
         return "NewTV"
 
-    # 广播强判断（放最后，国外广播先挡）
     if any(k.lower() in raw.lower() for k in FOREIGN_RADIO_KW):
         return None
     name_looks_radio = (
@@ -337,7 +365,7 @@ def sort_key(g, ch):
         m = re.match(r"CCTV(\d+)", n)
         return (0, int(m.group(1)) if m else 99)
     if g == "超高清":
-        pri = ["CCTV4K", "CCTV8K", "CCTV16", "4K", "卫视4K", "市4K"]
+        pri = ["CCTV4K", "CCTV8K", "4K", "卫视4K", "市4K"]
         for i, x in enumerate(pri):
             if x in n or x in ch["raw_name"].upper():
                 return (0, i)
@@ -348,10 +376,7 @@ def sort_key(g, ch):
                 return (0, i)
         return (0, 99)
     if g == "河南":
-        for i, k in enumerate(["电视台", "付费", "DTMB", "新媒体", "境外"]):
-            if k in ch["raw_name"] or k.upper() in ch["raw_name"].upper():
-                return (0, i)
-        return (0, 99)
+        return (0, n)
     if g == "CHC":
         pri = ["CHC高清电影", "CHC动作电影", "CHC家庭影院", "CHC影迷电影", "CHC武侠电影", "CHC"]
         for i, x in enumerate(pri):
@@ -433,6 +458,9 @@ def main():
         sq = "4K" if ("4K" in blob or "8K" in blob) else "1080"
         shown = item.get("_upstream_at") or cat
         src_status.append((item["tag"], shown, sq, "在线"))
+
+    # IPTV 同数字不同汉字投票：先统计全部候选，再统一归一
+    build_iptv_canonical([c["raw_name"] for c in channels])
 
     STATE.write_text(json.dumps(new_st, ensure_ascii=False), encoding="utf-8")
 
