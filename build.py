@@ -67,6 +67,10 @@ ZHONGSHU_ALIAS = {
 CHC_KW = ["CHC","CHC动作电影","CHC家庭影院","CHC高清电影","CHC影迷电影","CHC武侠电影"]
 TAIL_PREFIX_KW = ("CCTV","BTV","IPTV","IHOT","BESTV","NEWTV","CHC")
 
+HENAN_HUACHENG_BARE = {"梨园", "武术世界", "文物宝库"}
+HENAN_OWN_BARE = {"国学", "睛彩中原", "移动戏曲", "乡村频道", "中华功夫", "收藏天下", "移动电视"}
+HENAN_BARE = HENAN_HUACHENG_BARE | HENAN_OWN_BARE
+
 IPTV_CANONICAL = {}
 
 # ---------- 基础 ----------
@@ -114,11 +118,6 @@ def base_norm(raw):
 
     s = re.sub(r"^(CCTV16)奥林匹克(4K|8K)?$", r"\1\2", s)
 
-    # 河南组归一：裸名保持；带河南的保留"频道/卫视"原字，不剥尾巴
-    HENAN_HUACHENG_BARE = {"梨园", "武术世界", "文物宝库"}
-    HENAN_OWN_BARE = {"国学", "睛彩中原", "移动戏曲", "乡村频道","中华功夫", "收藏天下", "移动电视",
-    }
-    HENAN_BARE = HENAN_HUACHENG_BARE | HENAN_OWN_BARE
     if s in HENAN_BARE:
         return s
     if "河南" in s:
@@ -167,16 +166,13 @@ def norm_name(raw):
 
 def epg_match_key(name):
     s = norm_name(name)
-    # 超高清：CCTV4K/CCTV8K 保留，其它去 4K/8K 尾 + 去空格
     if not (s.startswith("CCTV4K") or s.startswith("CCTV8K")):
         s = re.sub(r"\s*(4K|8K)$", "", s)
         s = s.replace(" ", "")
         s = re.sub(r"(4K|8K)$", "", s)
-    # 央视数字：CCTV风云剧场 -> 风云剧场（保护 CCTV+数字 不剥）
     if s.startswith("CCTV") and not re.match(r"CCTV\d", s):
         s = s[4:]
     return s
-
 
 def detect_q(name, url):
     s = (name + " " + url).upper()
@@ -258,28 +254,21 @@ def fetch_src(url, timeout=20):
         {"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15"},
         {},
     ]
-    last = None
     for h in ua_list:
         for attempt in range(2):
             try:
                 r = requests.get(url, timeout=(8, timeout), headers=h, allow_redirects=True)
                 if r.status_code != 200:
-                    last = f"HTTP{r.status_code}"
                     break
                 txt = r.content.decode("utf-8", errors="ignore")
                 if not txt.strip():
-                    last = "empty200"
                     break
                 low = txt[:300].lstrip().lower()
                 if low.startswith("<") or "sign error" in low or "forbidden" in low or "not found" in low:
-                    last = "badbody200"
                     break
-                ents = parse_body(txt)
-                return ents, "在线"
-            except Exception as e:
-                last = repr(e)
+                return parse_body(txt), "在线"
+            except Exception:
                 time.sleep(1)
-    print(f"[FETCH-FAIL] {url[:80]} -> {last}")
     return None, "离线"
 
 def diff_changed(old, new):
@@ -287,6 +276,7 @@ def diff_changed(old, new):
         return True
     return len(old) != len(new) or set(old) != set(new)
 
+# ---------- GitHub raw 文件级 commit 时间 ----------
 def gh_raw_parts(url):
     m = re.match(r"https://github\.com/([^/]+)/([^/]+)/raw/([^/]+)/(.+)", url)
     if not m:
@@ -334,6 +324,7 @@ def any_upstream_changed(pool, state):
             must = True
     return must
 
+# ---------- EPG ----------
 def load_epg_urls():
     if not EPG_FILE.exists():
         return []
@@ -343,8 +334,6 @@ def load_epg_urls():
         if line and not line.startswith("#"):
             urls.append(line)
     return urls
-
-EPG_INDEX = {}
 
 def fetch_epg_index(urls, timeout=20):
     index = {}
@@ -357,27 +346,25 @@ def fetch_epg_index(urls, timeout=20):
             for m in re.finditer(r"<channel\s+id=[\"']([^\"']+)[\"'][^>]*>(.*?)</channel>", txt, re.S | re.I):
                 cid, block = m.group(1), m.group(2)
                 names = re.findall(r"<display-name[^>]*>(.*?)</display-name>", block, re.S | re.I)
-                clean = []
-                for nm in names:
-                    nm = re.sub(r"<[^>]+>", "", nm).strip()
-                    if nm:
-                        clean.append(nm)
-                if not clean:
+                clean_names = [re.sub(r"<[^>]+>", "", nm).strip() for nm in names]
+                clean_names = [nm for nm in clean_names if nm]
+                if not clean_names:
                     continue
-                entry = {"id": cid, "display": clean[0], "names": clean}
-                for nm in clean:
+                entry = {"id": cid, "display": clean_names[0], "names": clean_names}
+                for nm in clean_names:
                     for key in {
                         epg_match_key(nm).upper(),
                         norm_name(nm).upper(),
                         nm.strip().upper(),
                         re.sub(r"[\s\-—_]", "", nm).upper(),
-                        re.sub(r"(频道|台|高清|标清|HD)$", "", nm.strip()).upper(),
                     }:
                         if key:
-                            index.setdefault(key, entry)   # 后写覆盖先写
+                            index[key] = entry
         except Exception:
             continue
     return index
+
+EPG_INDEX = {}
 
 def display_name_for(ch):
     raw = ch["raw_name"]
@@ -385,20 +372,21 @@ def display_name_for(ch):
     if not EPG_INDEX:
         return fallback, ""
     keys = [
-        epg_match_key(raw),
+        epg_match_key(raw).upper(),
         norm_name(raw).upper(),
         raw.strip().upper(),
         re.sub(r"[\s\-—_]", "", raw).upper(),
-        re.sub(r"(频道|台|高清|标清|HD)$", "", raw.strip()).upper(),
     ]
     for k in keys:
         if k in EPG_INDEX:
             return EPG_INDEX[k]["display"], EPG_INDEX[k]["id"]
     return fallback, ""
 
+# ---------- 分类 / 排序 ----------
 def classify(ch):
     raw = ch["raw_name"]
     n = norm_name(raw)
+    u = ch["url"].lower()
     ru = raw.upper()
     if is_drop(raw):
         return None
@@ -423,7 +411,6 @@ def classify(ch):
         if w in raw and "卫视" in raw:
             return "卫视"
 
-    bn = base_norm(raw)
     if n.startswith("河南") or (raw.strip() in HENAN_BARE) \
        or re.search(r"(梨园|武术世界|文物宝库|国学|睛彩中原|移动戏曲|乡村频道|中华功夫|收藏天下|移动电视)", raw):
         if not re.search(r"(VS|huya|douyu|douyin|yy|虎牙|斗鱼|抖音|歪歪|测试|test|纯视频|彩条|无信号|福利|成人|棋牌|彩票|影视|影院)", raw, re.I):
@@ -492,6 +479,7 @@ def heartbeat_rewrite_group_name():
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return now
 
+# ---------- 主流程 ----------
 def main():
     global EPG_INDEX
     pool = load_pool()
@@ -561,10 +549,6 @@ def main():
 
     buckets = {g: [] for g in GROUP_ORDER}
     for ch in channels:
-      HENAN_HUACHENG_BARE = {"梨园", "武术世界", "文物宝库"}
-      HENAN_OWN_BARE = {"国学", "睛彩中原", "移动戏曲", "乡村频道","中华功夫", "收藏天下", "移动电视",
-      }
-      HENAN_BARE = HENAN_HUACHENG_BARE | HENAN_OWN_BARE
         g = classify(ch)
         if g:
             buckets[g].append(ch)
@@ -589,12 +573,14 @@ def main():
         for tag, shown, sq, online in src_status:
             f.write(f"{tag}|{shown}|{sq}|{online},\n")
 
+    OUT_M3U.parent.mkdir(parents=True, exist_ok=True)
     with OUT_M3U.open("w", encoding="utf-8") as f:
         f.write("#EXTM3U\n")
         for g in GROUP_ORDER:
             arr = sorted(buckets[g], key=lambda x: sort_key(g, x))
             if not arr:
                 continue
+            f.write(f'#EXTINF:-1 group-title="{g}",{g}\n')
             for ch in arr:
                 disp, tid = display_name_for(ch)
                 f.write(f'#EXTINF:-1 tvg-id="{tid}" tvg-name="{disp}" tvg-logo="" group-title="{g}",{disp}\n')
@@ -606,7 +592,8 @@ def main():
             f.write(f'#EXTINF:-1 tvg-id="" tvg-name="{line}" tvg-logo="" group-title="{grp}",\n')
             f.write('\n')
 
-    print(f"written {OUT} / {OUT_M3U} at {now}")
+    print(f"written {OUT} at {now}")
+    print(f"written {OUT_M3U} at {now}")
 
 if __name__ == "__main__":
     main()
