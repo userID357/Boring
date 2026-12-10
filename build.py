@@ -68,7 +68,7 @@ CHC_KW = ["CHC","CHC动作电影","CHC家庭影院","CHC高清电影","CHC影迷
 TAIL_PREFIX_KW = ("CCTV","BTV","IPTV","IHOT","BESTV","NEWTV","CHC")
 
 HENAN_HUACHENG_BARE = {"梨园", "武术世界", "文物宝库"}
-HENAN_OWN_BARE = {"国学", "睛彩中原", "移动戏曲", "乡村频道", "中华功夫", "收藏天下", "移动电视"}
+HENAN_OWN_BARE = {"国学", "睛彩中原", "移动戏曲", "中华功夫", "收藏天下"}
 HENAN_BARE = HENAN_HUACHENG_BARE | HENAN_OWN_BARE
 
 IPTV_CANONICAL = {}
@@ -412,7 +412,7 @@ def classify(ch):
             return "卫视"
 
     if n.startswith("河南") or (raw.strip() in HENAN_BARE) \
-       or re.search(r"(梨园|武术世界|文物宝库|国学|睛彩中原|移动戏曲|乡村频道|中华功夫|收藏天下|移动电视)", raw):
+       or re.search(r"(梨园|武术世界|文物宝库|国学|睛彩中原|移动戏曲|中华功夫|收藏天下)", raw):
         if not re.search(r"(VS|huya|douyu|douyin|yy|虎牙|斗鱼|抖音|歪歪|测试|test|纯视频|彩条|无信号|福利|成人|棋牌|彩票|影视|影院)", raw, re.I):
             return "河南"
 
