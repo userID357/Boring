@@ -115,7 +115,10 @@ def base_norm(raw):
     s = re.sub(r"^(CCTV16)奥林匹克(4K|8K)?$", r"\1\2", s)
 
     # 河南组归一：裸名保持；带河南的保留"频道/卫视"原字，不剥尾巴
-    HENAN_BARE = {"梨园", "武术世界", "文物宝库"}
+    HENAN_HUACHENG_BARE = {"梨园", "武术世界", "文物宝库"}
+    HENAN_OWN_BARE = {"国学", "睛彩中原", "移动戏曲", "乡村频道","中华功夫", "收藏天下", "移动电视",
+    }
+    HENAN_BARE = HENAN_HUACHENG_BARE | HENAN_OWN_BARE
     if s in HENAN_BARE:
         return s
     if "河南" in s:
@@ -421,7 +424,8 @@ def classify(ch):
             return "卫视"
 
     bn = base_norm(raw)
-    if bn.startswith("河南") or re.search(r"^(梨园|武术世界|文物宝库)$", raw.strip()):
+    if n.startswith("河南") or (raw.strip() in HENAN_BARE) \
+       or re.search(r"(梨园|武术世界|文物宝库|国学|睛彩中原|移动戏曲|乡村频道|中华功夫|收藏天下|移动电视)", raw):
         if not re.search(r"(VS|huya|douyu|douyin|yy|虎牙|斗鱼|抖音|歪歪|测试|test|纯视频|彩条|无信号|福利|成人|棋牌|彩票|影视|影院)", raw, re.I):
             return "河南"
 
