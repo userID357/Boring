@@ -1263,7 +1263,6 @@ CCTV8,http://1.192.242.60:8188/rtp/239.16.20.8:10080$河南电信21
 CCTV8,http://121.237.245.192:8888/rtp/239.49.1.8:6000$江苏电信31
 CCTV8,http://114.254.36.150:8888/rtp/239.3.1.175:8001$北京联通31
 CCTV8,http://home.pinkfloyd.cn:5000/rtp/238.1.78.173:7256
-CCTV8,http://124.165.251.82:85/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV8,http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226008/index.m3u8
 CCTV8,http://38.75.136.137:82/live2/sxy.m3u8?id=cctv8&usign=iAC6PpvqWaMuHJ-udIHnjw
 CCTV8,http://38.75.136.137:98/gslb/dsdqpub/cctv8k.m3u8?auth=testpub
@@ -1722,7 +1721,6 @@ CCTV12,http://121.237.245.192:8888/rtp/239.49.8.135:6000$江苏电信31
 CCTV12,http://114.254.36.150:8888/rtp/239.3.1.64:8124$北京联通31
 CCTV12,http://121.237.245.192:8888/rtp/239.49.8.55:9822$江苏电信32
 CCTV12,http://1266.kshome1266.top:8701/rtp/233.18.204.78:5140
-CCTV12,http://124.165.251.82:85/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV12,http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225731/index.m3u8
 CCTV12,http://38.75.136.137:82/live2/cctvxw.m3u8?bt=2&id=cctv12hd&usign=iAC6PpvqWaMuHJ-udIHnjw
 CCTV12,https://php.jdshipin.com/TVOD/iptv.php?id=cctv12
@@ -4047,11 +4045,11 @@ IPTV国学,http://123.117.173.7:8118/rtp/239.3.1.77:4120
 浙江卫视,http://114.254.36.150:8888/rtp/239.3.1.137:8036$北京联通31
 浙江卫视,http://121.237.245.192:8888/rtp/239.49.8.20:9618$江苏电信32
 浙江卫视,http://123.117.173.7:8118/rtp/239.3.1.137:8036
-浙江卫视,http://ali-vl.cztv.com/channels/lantian/channel001/360p.m3u8
-浙江卫视,https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8
-浙江卫视,http://ali-xwl.cztv.com/live/channel011080Plxw.m3u8
 浙江卫视,https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8?
-浙江卫视,http://ali-m-l.cztv.com/channels/lantian/channel01/1080p.m3u8
+浙江卫视,http://ali-m-l.cztv.com:80/channels/lantian/channel001/1080p.m3u8
+浙江卫视,http://ali-xwl.cztv.com/live/channel011080Plxw.m3u8
+浙江卫视,http://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8
+浙江卫视,https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8
 浙江卫视,http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226339/index.m3u8
 浙江卫视,http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225612/index.m3u8
 浙江卫视,http://ali-xwl.cztv.com/live/channel011080Plxw.m3u8
@@ -5652,7 +5650,6 @@ IPTV国学,http://123.117.173.7:8118/rtp/239.3.1.77:4120
 青海卫视,http://121.237.245.192:8888/rtp/239.49.1.53:6000$江苏电信31
 青海卫视,http://114.254.36.150:8888/rtp/239.3.1.44:8184$北京联通31
 青海卫视,http://175.0.79.127:8888/udp/239.76.254.132:9000
-青海卫视,https://hls-qhmh.lanzhousobey.cn/qhmh/mhds.m3u8
 青海卫视,http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225628/index.m3u8
 青海卫视,http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226323/index.m3u8
 青海卫视,https://iptv.catvod.com/catvod.php?id=qhws
@@ -5896,7 +5893,6 @@ IPTV国学,http://123.117.173.7:8118/rtp/239.3.1.77:4120
 西藏卫视,http://114.254.36.150:8888/rtp/239.3.1.47:8164$北京联通31
 西藏卫视,http://183.16.200.23:55555/rtp/239.77.1.26:5146
 西藏卫视藏语,http://fb4wd00001.f3322.net:1111/rtp/232.0.0.104:1234
-西藏卫视,http://112.27.5.218:9901/tsfile/live/0111_1.m3u8?key=txiptv&playlive=1&authid=0
 西藏卫视,http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225638/index.m3u8
 西藏卫视,http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226433/index.m3u8
 西藏卫视,https://iptv.catvod.com/catvod.php?id=xzws
@@ -7073,16 +7069,16 @@ NEWTV青春动漫,http://gslbserv.itv.cmvideo.cn:80/1.m3u8?channel-id=FifastbLiv
 NEWTV黑莓动画,http://gslbserv.itv.cmvideo.cn:80/1.m3u8?channel-id=FifastbLive&Contentid=6497762188035533951&livemode=1&stbId=yu&mode=1&$4M
 NEWTV黑莓动画,http://gslbserv.itv.cmvideo.cn:80/1.m3u8?channel-id=FifastbLive&Contentid=1000000004000021734&livemode=1&stbId=yu&mode=1&$4M
 
-2026-12-10 16:56,#genre#
-ysp0|2026-12-10 16:53|4K|在线,
-ysp1|2026-12-10 16:53|1080|在线,
-ysp2|2026-12-10 16:53|-|离线,
-ysp3|2026-12-10 16:53|1080|在线,
-jsnzkpg|2026-12-10 16:53|4K|在线,
+2026-12-10 19:14,#genre#
+ysp0|2026-12-10 19:14|4K|在线,
+ysp1|2026-12-10 19:14|1080|在线,
+ysp2|2026-12-10 19:14|-|离线,
+ysp3|2026-12-10 19:14|1080|在线,
+jsnzkpg|2026-12-10 19:14|4K|在线,
 iptvz|2026-12-09 18:07|1080|在线,
 kakaxi|2026-12-10 09:00|1080|在线,
 zzf520|2026-12-04 10:41|1080|在线,
-vbskycn|2026-12-10 12:11|4K|在线,
+vbskycn|2026-12-10 18:13|4K|在线,
 CCSH|2026-12-10 16:38|4K|在线,
 TianmuTNT|2026-12-10 13:52|1080|在线,
 YueChan|2026-12-09 19:32|1080|在线,
