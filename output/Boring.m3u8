@@ -1,6 +1,4 @@
 #EXTM3U
-#EXTINF:-1 group-title="超高清",超高清
-#EXTGRP:超高清
 #EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="" group-title="超高清",CCTV4K
 http://129.204.52.87:1800/relay/ysp-cctv4k.m3u8
 #EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="" group-title="超高清",CCTV4K
@@ -56,27 +54,29 @@ https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/708821.m3u8
 #EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="" group-title="超高清",CCTV4K
 http://104.152.209.49:8181/720p/cctv4k.m3u8
 #EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="" group-title="超高清",CCTV4K
-http://198.204.228.26/live/cctv4k.m3u8
-#EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="" group-title="超高清",CCTV4K
-http://38.75.136.137:98/gslb/dsdqbv/cctv4k.m3u8?auth=test20251009
-#EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="" group-title="超高清",CCTV4K
-http://192.151.150.154/live/cctv164k.m3u8
-#EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="" group-title="超高清",CCTV4K
-http://198.204.228.26/live/cctv164k.m3u8
-#EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="" group-title="超高清",CCTV4K
-http://107.150.60.122/live/cctv4ka.m3u8
-#EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="" group-title="超高清",CCTV4K
-http://38.75.136.137:98/gslb/dsdqpub/cctv4ka.m3u8?auth=testpub
+http://124.112.189.42:4022/rtp/238.1.78.137:6968
 #EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="" group-title="超高清",CCTV4K
 http://38.75.136.137:98/gslb/dsdqbv/cctv164k.m3u8?auth=test20251009
 #EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="" group-title="超高清",CCTV4K
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv4ka
+http://107.150.60.122/live/cctv4ka.m3u8
+#EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="" group-title="超高清",CCTV4K
+http://192.151.150.154/live/cctv164k.m3u8
+#EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="" group-title="超高清",CCTV4K
+http://38.75.136.137:98/gslb/dsdqpub/cctv4ka.m3u8?auth=testpub
+#EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="" group-title="超高清",CCTV4K
+http://198.204.228.26/live/cctv164k.m3u8
 #EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="" group-title="超高清",CCTV4K
 http://107.150.60.122/live/cctv164k.m3u8
+#EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="" group-title="超高清",CCTV4K
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv4ka
 #EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="" group-title="超高清",CCTV4K
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv164k
 #EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="" group-title="超高清",CCTV4K
 http://www.rongrong.me:14022/rtp/233.18.204.188:5140
+#EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="" group-title="超高清",CCTV4K
+http://38.75.136.137:98/gslb/dsdqbv/cctv4k.m3u8?auth=test20251009
+#EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="" group-title="超高清",CCTV4K
+http://198.204.228.26/live/cctv4k.m3u8
 #EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="" group-title="超高清",CCTV4K
 http://116.233.67.80:8899/rtp/233.18.204.188:5140
 #EXTINF:-1 tvg-id="CCTV4K" tvg-name="CCTV4K" tvg-logo="" group-title="超高清",CCTV4K
@@ -97,23 +97,23 @@ http://107.150.60.122/live/cctv8k.m3u8
 http://198.204.240.250:82/live/cctv8k.m3u8
 #EXTINF:-1 tvg-id="CCTV8K" tvg-name="CCTV8K" tvg-logo="" group-title="超高清",CCTV8K
 http://38.75.136.137:98/gslb/dsdqbv/cctv8k.m3u8?auth=test20251009
-#EXTINF:-1 tvg-id="" tvg-name="CCTV16 4K" tvg-logo="" group-title="超高清",CCTV16 4K
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="" group-title="超高清",CCTV16
 http://129.204.52.87:1800/relay/ysp-cctv164k.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="湖南卫视4K" tvg-logo="" group-title="超高清",湖南卫视4K
+#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" tvg-logo="" group-title="超高清",湖南卫视
 http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/Y2RuZXhfaWQ9YWxfaGxzX2xkdnQmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="浙江卫视4K" tvg-logo="" group-title="超高清",浙江卫视4K
+#EXTINF:-1 tvg-id="浙江卫视" tvg-name="浙江卫视" tvg-logo="" group-title="超高清",浙江卫视
 http://ali-xwl.cztv.com/live/channel4k2160p.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="广东4K" tvg-logo="" group-title="超高清",广东4K
 http://129.204.52.87:1800/relay/gdtv-16.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="广州南国都市4K" tvg-logo="" group-title="超高清",广州南国都市4K
 http://129.204.52.87:1800/gztv-3003
-#EXTINF:-1 tvg-id="" tvg-name="深圳卫视4K" tvg-logo="" group-title="超高清",深圳卫视4K
+#EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" tvg-logo="" group-title="超高清",深圳卫视
 http://129.204.52.87:1800/proxy/sztv-24725.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="江苏卫视4K" tvg-logo="" group-title="超高清",江苏卫视4K
+#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" tvg-logo="" group-title="超高清",江苏卫视
 http://129.204.52.87:1800/proxy/jstv-676.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="苏州4K" tvg-logo="" group-title="超高清",苏州4K
 https://live-auth.51kandianshi.com/szgd/csztv4k_4k.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="北京卫视4K" tvg-logo="" group-title="超高清",北京卫视4K
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="" group-title="超高清",北京卫视
 http://38.75.136.137:82/live2/btv.m3u8?id=bjws4k&usign=St-G4jKwcPTGDUhxDP3w9Q
 #EXTINF:-1 tvg-id="" tvg-name="看东方4K" tvg-logo="" group-title="超高清",看东方4K
 http://bp-resource-dfl.bestv.cn/148/3/video.m3u8
@@ -129,37 +129,37 @@ http://gslbserv.itv.cmvideo.cn:80/1.m3u8?channel-id=FifastbLive&Contentid=300000
 http://gslbserv.itv.cmvideo.cn:80/5000000011000265001/1.m3u8?channel-id=FifastbLive&Contentid=3000000010000015686&livemode=1&stbId=toShengfen&mode=1&$24M-FifastbLive
 #EXTINF:-1 tvg-id="" tvg-name="咪视界4K" tvg-logo="" group-title="超高清",咪视界4K
 http://gslbserv.itv.cmvideo.cn:80/3000000010000005180/index.m3u8?channel-id=FifastbLive&Contentid=3000000010000005180&livemode=1&stbId=3$
-#EXTINF:-1 tvg-id="" tvg-name="湖南卫视4K" tvg-logo="" group-title="超高清",湖南卫视4K
+#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" tvg-logo="" group-title="超高清",湖南卫视
 http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="东方卫视4K" tvg-logo="" group-title="超高清",东方卫视4K
+#EXTINF:-1 tvg-id="东方卫视" tvg-name="东方卫视" tvg-logo="" group-title="超高清",东方卫视
 http://bp-resource-dfl.bestv.cn/148/3/video.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="浙江卫视4K" tvg-logo="" group-title="超高清",浙江卫视4K
+#EXTINF:-1 tvg-id="浙江卫视" tvg-name="浙江卫视" tvg-logo="" group-title="超高清",浙江卫视
 http://ali-xwl.cztv.com/live/channel4k2160p.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="上海欢笑剧场4K" tvg-logo="" group-title="超高清",上海欢笑剧场4K
 http://42.92.117.151:8231/udp/239.255.29.7:8231
-#EXTINF:-1 tvg-id="" tvg-name="CCTV16 4K" tvg-logo="" group-title="超高清",CCTV16 4K
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="" group-title="超高清",CCTV16
 http://115.211.1.213:8001/udp/233.50.201.63:5140
-#EXTINF:-1 tvg-id="" tvg-name="北京卫视4K" tvg-logo="" group-title="超高清",北京卫视4K
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="" group-title="超高清",北京卫视
 http://115.171.216.85:4000/udp/225.1.8.120:8002
-#EXTINF:-1 tvg-id="" tvg-name="北京卫视4K" tvg-logo="" group-title="超高清",北京卫视4K
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="" group-title="超高清",北京卫视
 http://115.171.216.85:4000/rtp/225.1.8.128:8002
 #EXTINF:-1 tvg-id="" tvg-name="北京IPTV4K" tvg-logo="" group-title="超高清",北京IPTV4K
 http://115.171.216.85:4000/rtp/225.1.8.211:8002
-#EXTINF:-1 tvg-id="" tvg-name="北京卫视4K" tvg-logo="" group-title="超高清",北京卫视4K
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="" group-title="超高清",北京卫视
 http://115.171.216.96:4000/udp/225.1.8.120:8002
-#EXTINF:-1 tvg-id="" tvg-name="北京卫视4K" tvg-logo="" group-title="超高清",北京卫视4K
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="" group-title="超高清",北京卫视
 http://115.171.216.96:4000/rtp/225.1.8.128:8002
 #EXTINF:-1 tvg-id="" tvg-name="北京IPTV4K" tvg-logo="" group-title="超高清",北京IPTV4K
 http://115.171.216.96:4000/rtp/225.1.8.211:8002
-#EXTINF:-1 tvg-id="" tvg-name="CCTV16 4K" tvg-logo="" group-title="超高清",CCTV16 4K
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="" group-title="超高清",CCTV16
 http://124.114.103.202:6789/rtp/239.111.205.134:5140
-#EXTINF:-1 tvg-id="" tvg-name="北京卫视4K" tvg-logo="" group-title="超高清",北京卫视4K
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="" group-title="超高清",北京卫视
 http://36.49.50.4:8800/rtp/239.37.0.109:5540
-#EXTINF:-1 tvg-id="" tvg-name="北京卫视4K" tvg-logo="" group-title="超高清",北京卫视4K
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="" group-title="超高清",北京卫视
 http://106.116.241.206:9999/rtp/239.254.201.68:6000
 #EXTINF:-1 tvg-id="" tvg-name="上海欢笑剧场4K" tvg-logo="" group-title="超高清",上海欢笑剧场4K
 http://106.116.241.206:9999/rtp/239.254.201.164:6355
-#EXTINF:-1 tvg-id="" tvg-name="CCTV16 4K" tvg-logo="" group-title="超高清",CCTV16 4K
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="" group-title="超高清",CCTV16
 http://223.198.241.63:4000/rtp/239.253.64.126:5140
 #EXTINF:-1 tvg-id="" tvg-name="爱上4K" tvg-logo="" group-title="超高清",爱上4K
 http://223.198.241.63:4000/rtp/239.253.64.243:5140
@@ -173,13 +173,13 @@ http://113.103.53.17:8686/udp/239.77.1.237:5146
 http://113.103.53.17:8686/udp/239.77.0.244:5146
 #EXTINF:-1 tvg-id="" tvg-name="南国都市4K" tvg-logo="" group-title="超高清",南国都市4K
 http://113.103.53.17:8686/udp/239.253.43.99:5146
-#EXTINF:-1 tvg-id="" tvg-name="CCTV16 4K" tvg-logo="" group-title="超高清",CCTV16 4K
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="" group-title="超高清",CCTV16
 http://123.179.60.191:4022/rtp/239.29.1.149:5000
 #EXTINF:-1 tvg-id="" tvg-name="华数爱上4K" tvg-logo="" group-title="超高清",华数爱上4K
 http://113.251.74.107:8012/rtp/235.254.198.102:7980
-#EXTINF:-1 tvg-id="" tvg-name="北京卫视4K" tvg-logo="" group-title="超高清",北京卫视4K
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="" group-title="超高清",北京卫视
 http://220.167.170.192:4000/rtp/239.120.1.111:8254
-#EXTINF:-1 tvg-id="" tvg-name="北京卫视4K" tvg-logo="" group-title="超高清",北京卫视4K
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="" group-title="超高清",北京卫视
 http://220.167.170.192:4000/rtp/239.120.1.110:8250
 #EXTINF:-1 tvg-id="" tvg-name="欢笑剧场4K" tvg-logo="" group-title="超高清",欢笑剧场4K
 http://223.167.230.155:4022/rtp/239.45.1.4:5140
@@ -193,47 +193,47 @@ http://223.167.230.155:4022/rtp/239.45.3.107:5140
 http://223.167.230.155:4022/rtp/239.45.1.10:5140
 #EXTINF:-1 tvg-id="" tvg-name="华数爱上4K" tvg-logo="" group-title="超高清",华数爱上4K
 http://180.140.188.254:4022/udp/239.81.0.123:4056
-#EXTINF:-1 tvg-id="" tvg-name="CCTV16 4K" tvg-logo="" group-title="超高清",CCTV16 4K
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="" group-title="超高清",CCTV16
 http://106.59.3.189:55555/rtp/239.200.200.194:8780
-#EXTINF:-1 tvg-id="" tvg-name="CCTV16 4K" tvg-logo="" group-title="超高清",CCTV16 4K
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="" group-title="超高清",CCTV16
 http://118.248.156.76:8889/udp/239.76.253.230:9000
-#EXTINF:-1 tvg-id="" tvg-name="CCTV16 4K" tvg-logo="" group-title="超高清",CCTV16 4K
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="" group-title="超高清",CCTV16
 http://118.248.156.76:8889/udp/239.76.254.200:9000
-#EXTINF:-1 tvg-id="" tvg-name="北京卫视4K" tvg-logo="" group-title="超高清",北京卫视4K
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="" group-title="超高清",北京卫视
 http://118.248.156.76:8889/udp/239.76.253.246:9000
 #EXTINF:-1 tvg-id="" tvg-name="试播4K" tvg-logo="" group-title="超高清",试播4K
 http://118.248.156.76:8889/udp/239.76.253.214:9000
 #EXTINF:-1 tvg-id="" tvg-name="上海欢笑剧场4K" tvg-logo="" group-title="超高清",上海欢笑剧场4K
 http://118.248.156.76:8889/udp/239.76.254.66:9000
-#EXTINF:-1 tvg-id="" tvg-name="CCTV16 4K" tvg-logo="" group-title="超高清",CCTV16 4K
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="" group-title="超高清",CCTV16
 http://118.248.156.76:8889/udp/239.76.246.230:1234
 #EXTINF:-1 tvg-id="" tvg-name="试播4K" tvg-logo="" group-title="超高清",试播4K
 http://118.248.156.76:8889/udp/239.76.246.214:1234
-#EXTINF:-1 tvg-id="" tvg-name="CCTV16 4K" tvg-logo="" group-title="超高清",CCTV16 4K
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="" group-title="超高清",CCTV16
 http://118.251.19.157:8188/udp/239.76.253.230:9000
-#EXTINF:-1 tvg-id="" tvg-name="CCTV16 4K" tvg-logo="" group-title="超高清",CCTV16 4K
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="" group-title="超高清",CCTV16
 http://118.251.19.157:8188/udp/239.76.254.200:9000
-#EXTINF:-1 tvg-id="" tvg-name="北京卫视4K" tvg-logo="" group-title="超高清",北京卫视4K
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="" group-title="超高清",北京卫视
 http://118.251.19.157:8188/udp/239.76.253.246:9000
 #EXTINF:-1 tvg-id="" tvg-name="试播4K" tvg-logo="" group-title="超高清",试播4K
 http://118.251.19.157:8188/udp/239.76.253.214:9000
 #EXTINF:-1 tvg-id="" tvg-name="上海欢笑剧场4K" tvg-logo="" group-title="超高清",上海欢笑剧场4K
 http://118.251.19.157:8188/udp/239.76.254.66:9000
-#EXTINF:-1 tvg-id="" tvg-name="CCTV16 4K" tvg-logo="" group-title="超高清",CCTV16 4K
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="" group-title="超高清",CCTV16
 http://118.251.19.157:8188/udp/239.76.246.230:1234
 #EXTINF:-1 tvg-id="" tvg-name="试播4K" tvg-logo="" group-title="超高清",试播4K
 http://118.251.19.157:8188/udp/239.76.246.214:1234
-#EXTINF:-1 tvg-id="" tvg-name="CCTV16 4K" tvg-logo="" group-title="超高清",CCTV16 4K
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="" group-title="超高清",CCTV16
 http://58.46.29.121:8188/udp/239.76.253.230:9000
-#EXTINF:-1 tvg-id="" tvg-name="CCTV16 4K" tvg-logo="" group-title="超高清",CCTV16 4K
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="" group-title="超高清",CCTV16
 http://58.46.29.121:8188/udp/239.76.254.200:9000
-#EXTINF:-1 tvg-id="" tvg-name="北京卫视4K" tvg-logo="" group-title="超高清",北京卫视4K
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="" group-title="超高清",北京卫视
 http://58.46.29.121:8188/udp/239.76.253.246:9000
 #EXTINF:-1 tvg-id="" tvg-name="试播4K" tvg-logo="" group-title="超高清",试播4K
 http://58.46.29.121:8188/udp/239.76.253.214:9000
 #EXTINF:-1 tvg-id="" tvg-name="上海欢笑剧场4K" tvg-logo="" group-title="超高清",上海欢笑剧场4K
 http://58.46.29.121:8188/udp/239.76.254.66:9000
-#EXTINF:-1 tvg-id="" tvg-name="CCTV16 4K" tvg-logo="" group-title="超高清",CCTV16 4K
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="" group-title="超高清",CCTV16
 http://58.46.29.121:8188/udp/239.76.246.230:1234
 #EXTINF:-1 tvg-id="" tvg-name="试播4K" tvg-logo="" group-title="超高清",试播4K
 http://58.46.29.121:8188/udp/239.76.246.214:1234
@@ -261,13 +261,13 @@ http://171.213.240.182:8188/udp/239.93.0.97:5140
 http://171.213.240.182:8188/udp/239.93.1.188:5140
 #EXTINF:-1 tvg-id="" tvg-name="亲子趣学4K" tvg-logo="" group-title="超高清",亲子趣学4K
 http://171.213.240.182:8188/udp/239.93.1.191:5140
-#EXTINF:-1 tvg-id="" tvg-name="CCTV16 4K" tvg-logo="" group-title="超高清",CCTV16 4K
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="" group-title="超高清",CCTV16
 http://59.174.163.151:4022/rtp/239.69.1.249:11136
 #EXTINF:-1 tvg-id="" tvg-name="上海欢笑剧场4K" tvg-logo="" group-title="超高清",上海欢笑剧场4K
 http://112.192.72.41:8484/rtp/239.0.0.201:5140
 #EXTINF:-1 tvg-id="" tvg-name="上海欢笑剧场4K" tvg-logo="" group-title="超高清",上海欢笑剧场4K
 http://112.192.73.50:8484/rtp/239.0.0.201:5140
-#EXTINF:-1 tvg-id="" tvg-name="北京卫视4K" tvg-logo="" group-title="超高清",北京卫视4K
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="" group-title="超高清",北京卫视
 http://60.4.28.14:8077/rtp/239.253.92.220:6229
 #EXTINF:-1 tvg-id="" tvg-name="广东4K" tvg-logo="" group-title="超高清",广东4K
 http://58.253.171.52:8188/udp/239.0.1.169:6030
@@ -305,25 +305,25 @@ http://123.118.55.97:8686/rtp/239.3.1.236:2000$北京联通11
 http://111.196.134.194:20000/rtp/239.3.1.236:2000$北京联通21
 #EXTINF:-1 tvg-id="" tvg-name="华数4K" tvg-logo="" group-title="超高清",华数4K
 http://114.254.36.150:8888/rtp/239.3.1.236:2000$北京联通31
-#EXTINF:-1 tvg-id="" tvg-name="CCTV16 4K" tvg-logo="" group-title="超高清",CCTV16 4K
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="" group-title="超高清",CCTV16
 http://1266.kshome1266.top:8701/rtp/233.18.204.114:5140
-#EXTINF:-1 tvg-id="" tvg-name="北京卫视4K" tvg-logo="" group-title="超高清",北京卫视4K
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="" group-title="超高清",北京卫视
 http://183.16.200.23:55555/rtp/239.77.0.2:5146
-#EXTINF:-1 tvg-id="" tvg-name="东方卫视4K" tvg-logo="" group-title="超高清",东方卫视4K
+#EXTINF:-1 tvg-id="东方卫视" tvg-name="东方卫视" tvg-logo="" group-title="超高清",东方卫视
 http://121.10.7.16:4000/rtp/239.77.0.59:5146
-#EXTINF:-1 tvg-id="" tvg-name="广东卫视4K" tvg-logo="" group-title="超高清",广东卫视4K
+#EXTINF:-1 tvg-id="广东卫视" tvg-name="广东卫视" tvg-logo="" group-title="超高清",广东卫视
 http://125.71.45.65:5140/rtp/239.94.0.114:5140
-#EXTINF:-1 tvg-id="" tvg-name="深圳卫视4K" tvg-logo="" group-title="超高清",深圳卫视4K
+#EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" tvg-logo="" group-title="超高清",深圳卫视
 http://183.16.200.23:55555/rtp/239.77.1.14:5146
-#EXTINF:-1 tvg-id="" tvg-name="湖南卫视4K" tvg-logo="" group-title="超高清",湖南卫视4K
+#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" tvg-logo="" group-title="超高清",湖南卫视
 http://1266.kshome1266.top:8701/rtp/233.18.204.227:5140
-#EXTINF:-1 tvg-id="" tvg-name="山东卫视4K" tvg-logo="" group-title="超高清",山东卫视4K
+#EXTINF:-1 tvg-id="山东卫视" tvg-name="山东卫视" tvg-logo="" group-title="超高清",山东卫视
 http://220.169.109.72:802/udp/239.76.254.230:9000
-#EXTINF:-1 tvg-id="" tvg-name="四川卫视4K" tvg-logo="" group-title="超高清",四川卫视4K
+#EXTINF:-1 tvg-id="四川卫视" tvg-name="四川卫视" tvg-logo="" group-title="超高清",四川卫视
 http://1266.kshome1266.top:8701/rtp/233.18.204.99:5140
-#EXTINF:-1 tvg-id="" tvg-name="浙江卫视4K" tvg-logo="" group-title="超高清",浙江卫视4K
+#EXTINF:-1 tvg-id="浙江卫视" tvg-name="浙江卫视" tvg-logo="" group-title="超高清",浙江卫视
 http://221.232.103.236:10001/rtp/239.69.2.35:11364
-#EXTINF:-1 tvg-id="" tvg-name="江苏卫视4K" tvg-logo="" group-title="超高清",江苏卫视4K
+#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" tvg-logo="" group-title="超高清",江苏卫视
 http://121.10.7.16:4000/rtp/239.77.0.57:5146
 #EXTINF:-1 tvg-id="" tvg-name="欢笑剧场4K" tvg-logo="" group-title="超高清",欢笑剧场4K
 http://220.169.109.72:802/udp/239.76.253.43:9000
@@ -349,13 +349,13 @@ http://220.169.109.72:802/udp/239.76.254.2:9000
 http://125.67.190.113:8100/rtp/239.93.4.19:7054
 #EXTINF:-1 tvg-id="" tvg-name="BESTV4K" tvg-logo="" group-title="超高清",BESTV4K
 http://125.67.190.113:8100/rtp/239.93.4.165:9978
-#EXTINF:-1 tvg-id="" tvg-name="CCTV16 4K" tvg-logo="" group-title="超高清",CCTV16 4K
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="" group-title="超高清",CCTV16
 http://slq888.cn:9999/udp/233.50.201.63:5140
 #EXTINF:-1 tvg-id="" tvg-name="华数4K" tvg-logo="" group-title="超高清",华数4K
 http://125.67.190.113:8100/rtp/239.93.4.252:8816
-#EXTINF:-1 tvg-id="" tvg-name="天津卫视4K" tvg-logo="" group-title="超高清",天津卫视4K
+#EXTINF:-1 tvg-id="天津卫视" tvg-name="天津卫视" tvg-logo="" group-title="超高清",天津卫视
 http://113.205.167.22:8003/udp/225.0.4.118:7980
-#EXTINF:-1 tvg-id="" tvg-name="江西卫视4K" tvg-logo="" group-title="超高清",江西卫视4K
+#EXTINF:-1 tvg-id="江西卫视" tvg-name="江西卫视" tvg-logo="" group-title="超高清",江西卫视
 http://wsc2007123.myds.me:30100/rtp/233.18.204.210:5140
 #EXTINF:-1 tvg-id="" tvg-name="百事通4K" tvg-logo="" group-title="超高清",百事通4K
 http://family-ph.vividnian.com:8188/rtp/233.50.200.182:5140
@@ -363,13 +363,13 @@ http://family-ph.vividnian.com:8188/rtp/233.50.200.182:5140
 http://125.67.190.113:8100/rtp/239.93.5.236:8094
 #EXTINF:-1 tvg-id="" tvg-name="睛彩绚影4K" tvg-logo="" group-title="超高清",睛彩绚影4K
 http://125.67.190.113:8100/rtp/239.93.4.248:8800
-#EXTINF:-1 tvg-id="" tvg-name="贵州卫视4K" tvg-logo="" group-title="超高清",贵州卫视4K
+#EXTINF:-1 tvg-id="贵州卫视" tvg-name="贵州卫视" tvg-logo="" group-title="超高清",贵州卫视
 http://113.205.167.22:8003/udp/225.0.4.114:7980
-#EXTINF:-1 tvg-id="" tvg-name="辽宁卫视4K" tvg-logo="" group-title="超高清",辽宁卫视4K
+#EXTINF:-1 tvg-id="辽宁卫视" tvg-name="辽宁卫视" tvg-logo="" group-title="超高清",辽宁卫视
 http://1266.kshome1266.top:8701/rtp/233.18.204.216:5140
-#EXTINF:-1 tvg-id="" tvg-name="重庆卫视4K" tvg-logo="" group-title="超高清",重庆卫视4K
+#EXTINF:-1 tvg-id="重庆卫视" tvg-name="重庆卫视" tvg-logo="" group-title="超高清",重庆卫视
 http://113.205.167.22:8003/udp/225.0.4.116:7980
-#EXTINF:-1 tvg-id="" tvg-name="东方卫视4K" tvg-logo="" group-title="超高清",东方卫视4K
+#EXTINF:-1 tvg-id="东方卫视" tvg-name="东方卫视" tvg-logo="" group-title="超高清",东方卫视
 https://bp-resource-dfl.bestv.cn/148/3/video.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="苏州4K" tvg-logo="" group-title="超高清",苏州4K
 https://tylive.kan0512.com/norecord/csztv4k_4k.m3u8
@@ -385,29 +385,27 @@ http://live-auth.51kandianshi.com/szgd/csztv4k_fhd.m3u8
 http://live-auth.51kandianshi.com/szgd/csztv4k_hd.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="苏州4K" tvg-logo="" group-title="超高清",苏州4K
 http://tylive.kan0512.com/norecord/csztv4k_fhd.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="苏州4K" tvg-logo="" group-title="超高清",苏州4K
-http://tylive.kan0512.com/norecord/csztv4k_hd.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="CCTV16 4K" tvg-logo="" group-title="超高清",CCTV16 4K
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="" group-title="超高清",CCTV16
 http://116.233.67.80:8899/rtp/233.18.204.114:5140
-#EXTINF:-1 tvg-id="" tvg-name="CCTV16 4K" tvg-logo="" group-title="超高清",CCTV16 4K
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="" group-title="超高清",CCTV16
 http://116.233.67.80:8899/rtp/233.18.204.215:5140
-#EXTINF:-1 tvg-id="" tvg-name="北京卫视4K" tvg-logo="" group-title="超高清",北京卫视4K
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="" group-title="超高清",北京卫视
 http://116.233.67.80:8899/rtp/233.18.204.209:5140
-#EXTINF:-1 tvg-id="" tvg-name="东方卫视4K" tvg-logo="" group-title="超高清",东方卫视4K
+#EXTINF:-1 tvg-id="东方卫视" tvg-name="东方卫视" tvg-logo="" group-title="超高清",东方卫视
 http://116.233.67.80:8899/rtp/233.18.204.224:5140
-#EXTINF:-1 tvg-id="" tvg-name="广东卫视4K" tvg-logo="" group-title="超高清",广东卫视4K
+#EXTINF:-1 tvg-id="广东卫视" tvg-name="广东卫视" tvg-logo="" group-title="超高清",广东卫视
 http://116.233.67.80:8899/rtp/233.18.204.218:5140
-#EXTINF:-1 tvg-id="" tvg-name="深圳卫视4K" tvg-logo="" group-title="超高清",深圳卫视4K
+#EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" tvg-logo="" group-title="超高清",深圳卫视
 http://116.233.67.80:8899/rtp/233.18.204.219:5140
-#EXTINF:-1 tvg-id="" tvg-name="湖南卫视4K" tvg-logo="" group-title="超高清",湖南卫视4K
+#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" tvg-logo="" group-title="超高清",湖南卫视
 http://116.233.67.80:8899/rtp/233.18.204.227:5140
-#EXTINF:-1 tvg-id="" tvg-name="山东卫视4K" tvg-logo="" group-title="超高清",山东卫视4K
+#EXTINF:-1 tvg-id="山东卫视" tvg-name="山东卫视" tvg-logo="" group-title="超高清",山东卫视
 http://116.233.67.80:8899/rtp/233.18.204.228:5140
-#EXTINF:-1 tvg-id="" tvg-name="四川卫视4K" tvg-logo="" group-title="超高清",四川卫视4K
+#EXTINF:-1 tvg-id="四川卫视" tvg-name="四川卫视" tvg-logo="" group-title="超高清",四川卫视
 http://116.233.67.80:8899/rtp/233.18.204.225:5140
-#EXTINF:-1 tvg-id="" tvg-name="浙江卫视4K" tvg-logo="" group-title="超高清",浙江卫视4K
+#EXTINF:-1 tvg-id="浙江卫视" tvg-name="浙江卫视" tvg-logo="" group-title="超高清",浙江卫视
 http://116.233.67.80:8899/rtp/233.18.204.229:5140
-#EXTINF:-1 tvg-id="" tvg-name="江苏卫视4K" tvg-logo="" group-title="超高清",江苏卫视4K
+#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" tvg-logo="" group-title="超高清",江苏卫视
 http://116.233.67.80:8899/rtp/233.18.204.226:5140
 #EXTINF:-1 tvg-id="" tvg-name="欢笑剧场4K" tvg-logo="" group-title="超高清",欢笑剧场4K
 http://116.233.67.80:8899/rtp/233.18.204.115:5140
@@ -415,25 +413,25 @@ http://116.233.67.80:8899/rtp/233.18.204.115:5140
 http://116.233.67.80:8899/rtp/233.18.204.205:5140
 #EXTINF:-1 tvg-id="" tvg-name="天翼4K" tvg-logo="" group-title="超高清",天翼4K
 http://116.233.67.80:8899/rtp/233.18.204.201:5140
-#EXTINF:-1 tvg-id="" tvg-name="四川卫视4K" tvg-logo="" group-title="超高清",四川卫视4K
+#EXTINF:-1 tvg-id="四川卫视" tvg-name="四川卫视" tvg-logo="" group-title="超高清",四川卫视
 http://116.233.67.80:8899/rtp/233.18.204.99:5140
-#EXTINF:-1 tvg-id="" tvg-name="广东卫视4K" tvg-logo="" group-title="超高清",广东卫视4K
+#EXTINF:-1 tvg-id="广东卫视" tvg-name="广东卫视" tvg-logo="" group-title="超高清",广东卫视
 http://61.145.188.90:60033/udp/239.77.0.65:5146
-#EXTINF:-1 tvg-id="" tvg-name="广东卫视4K" tvg-logo="" group-title="超高清",广东卫视4K
+#EXTINF:-1 tvg-id="广东卫视" tvg-name="广东卫视" tvg-logo="" group-title="超高清",广东卫视
 http://61.145.188.90:60033/udp/239.77.0.66:5146
-#EXTINF:-1 tvg-id="" tvg-name="深圳卫视4K" tvg-logo="" group-title="超高清",深圳卫视4K
+#EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" tvg-logo="" group-title="超高清",深圳卫视
 http://61.145.188.90:60033/udp/239.77.0.67:5146
-#EXTINF:-1 tvg-id="" tvg-name="湖南卫视4K" tvg-logo="" group-title="超高清",湖南卫视4K
+#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" tvg-logo="" group-title="超高清",湖南卫视
 http://61.145.188.90:60033/udp/239.77.0.56:5146
-#EXTINF:-1 tvg-id="" tvg-name="江苏卫视4K" tvg-logo="" group-title="超高清",江苏卫视4K
+#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" tvg-logo="" group-title="超高清",江苏卫视
 http://61.145.188.90:60033/udp/239.77.0.57:5146
-#EXTINF:-1 tvg-id="" tvg-name="浙江卫视4K" tvg-logo="" group-title="超高清",浙江卫视4K
+#EXTINF:-1 tvg-id="浙江卫视" tvg-name="浙江卫视" tvg-logo="" group-title="超高清",浙江卫视
 http://61.145.188.90:60033/udp/239.77.0.58:5146
-#EXTINF:-1 tvg-id="" tvg-name="东方卫视4K" tvg-logo="" group-title="超高清",东方卫视4K
+#EXTINF:-1 tvg-id="东方卫视" tvg-name="东方卫视" tvg-logo="" group-title="超高清",东方卫视
 http://61.145.188.90:60033/udp/239.77.0.59:5146
-#EXTINF:-1 tvg-id="" tvg-name="四川卫视4K" tvg-logo="" group-title="超高清",四川卫视4K
+#EXTINF:-1 tvg-id="四川卫视" tvg-name="四川卫视" tvg-logo="" group-title="超高清",四川卫视
 http://61.145.188.90:60033/udp/239.77.0.60:5146
-#EXTINF:-1 tvg-id="" tvg-name="山东卫视4K" tvg-logo="" group-title="超高清",山东卫视4K
+#EXTINF:-1 tvg-id="山东卫视" tvg-name="山东卫视" tvg-logo="" group-title="超高清",山东卫视
 http://61.145.188.90:60033/udp/239.77.0.61:5146
 #EXTINF:-1 tvg-id="" tvg-name="广东综艺4K" tvg-logo="" group-title="超高清",广东综艺4K
 http://61.145.188.90:60033/udp/239.77.0.252:5146
@@ -445,23 +443,23 @@ http://61.145.188.90:60033/udp/239.77.1.237:5146
 http://61.145.188.90:60033/udp/239.77.0.244:5146
 #EXTINF:-1 tvg-id="" tvg-name="南国都市4K" tvg-logo="" group-title="超高清",南国都市4K
 http://61.145.188.90:60033/udp/239.253.43.99:5146
-#EXTINF:-1 tvg-id="" tvg-name="广东卫视4K" tvg-logo="" group-title="超高清",广东卫视4K
+#EXTINF:-1 tvg-id="广东卫视" tvg-name="广东卫视" tvg-logo="" group-title="超高清",广东卫视
 http://61.145.188.90:50055/udp/239.77.0.65:5146
-#EXTINF:-1 tvg-id="" tvg-name="广东卫视4K" tvg-logo="" group-title="超高清",广东卫视4K
+#EXTINF:-1 tvg-id="广东卫视" tvg-name="广东卫视" tvg-logo="" group-title="超高清",广东卫视
 http://61.145.188.90:50055/udp/239.77.0.66:5146
-#EXTINF:-1 tvg-id="" tvg-name="深圳卫视4K" tvg-logo="" group-title="超高清",深圳卫视4K
+#EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" tvg-logo="" group-title="超高清",深圳卫视
 http://61.145.188.90:50055/udp/239.77.0.67:5146
-#EXTINF:-1 tvg-id="" tvg-name="湖南卫视4K" tvg-logo="" group-title="超高清",湖南卫视4K
+#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" tvg-logo="" group-title="超高清",湖南卫视
 http://61.145.188.90:50055/udp/239.77.0.56:5146
-#EXTINF:-1 tvg-id="" tvg-name="江苏卫视4K" tvg-logo="" group-title="超高清",江苏卫视4K
+#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" tvg-logo="" group-title="超高清",江苏卫视
 http://61.145.188.90:50055/udp/239.77.0.57:5146
-#EXTINF:-1 tvg-id="" tvg-name="浙江卫视4K" tvg-logo="" group-title="超高清",浙江卫视4K
+#EXTINF:-1 tvg-id="浙江卫视" tvg-name="浙江卫视" tvg-logo="" group-title="超高清",浙江卫视
 http://61.145.188.90:50055/udp/239.77.0.58:5146
-#EXTINF:-1 tvg-id="" tvg-name="东方卫视4K" tvg-logo="" group-title="超高清",东方卫视4K
+#EXTINF:-1 tvg-id="东方卫视" tvg-name="东方卫视" tvg-logo="" group-title="超高清",东方卫视
 http://61.145.188.90:50055/udp/239.77.0.59:5146
-#EXTINF:-1 tvg-id="" tvg-name="四川卫视4K" tvg-logo="" group-title="超高清",四川卫视4K
+#EXTINF:-1 tvg-id="四川卫视" tvg-name="四川卫视" tvg-logo="" group-title="超高清",四川卫视
 http://61.145.188.90:50055/udp/239.77.0.60:5146
-#EXTINF:-1 tvg-id="" tvg-name="山东卫视4K" tvg-logo="" group-title="超高清",山东卫视4K
+#EXTINF:-1 tvg-id="山东卫视" tvg-name="山东卫视" tvg-logo="" group-title="超高清",山东卫视
 http://61.145.188.90:50055/udp/239.77.0.61:5146
 #EXTINF:-1 tvg-id="" tvg-name="广东综艺4K" tvg-logo="" group-title="超高清",广东综艺4K
 http://61.145.188.90:50055/udp/239.77.0.252:5146
@@ -475,84 +473,82 @@ http://61.145.188.90:50055/udp/239.77.0.244:5146
 http://61.145.188.90:50055/udp/239.253.43.99:5146
 #EXTINF:-1 tvg-id="" tvg-name="真4K" tvg-logo="" group-title="超高清",真4K
 http://183.222.15.202:4321/rtp/239.11.0.122:5140
-#EXTINF:-1 tvg-id="" tvg-name="北京卫视4K" tvg-logo="" group-title="超高清",北京卫视4K
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="" group-title="超高清",北京卫视
 http://124.165.232.26:8084/rtp/226.0.2.155:9172
-#EXTINF:-1 tvg-id="" tvg-name="深圳卫视4K" tvg-logo="" group-title="超高清",深圳卫视4K
+#EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" tvg-logo="" group-title="超高清",深圳卫视
 http://124.165.232.26:8084/rtp/226.0.1.244:2119
-#EXTINF:-1 tvg-id="" tvg-name="广东卫视4K" tvg-logo="" group-title="超高清",广东卫视4K
+#EXTINF:-1 tvg-id="广东卫视" tvg-name="广东卫视" tvg-logo="" group-title="超高清",广东卫视
 http://124.165.232.26:8084/rtp/226.0.1.245:2120
-#EXTINF:-1 tvg-id="" tvg-name="东方卫视4K" tvg-logo="" group-title="超高清",东方卫视4K
+#EXTINF:-1 tvg-id="东方卫视" tvg-name="东方卫视" tvg-logo="" group-title="超高清",东方卫视
 http://124.165.232.26:8084/rtp/226.0.1.248:2121
-#EXTINF:-1 tvg-id="" tvg-name="江苏卫视4K" tvg-logo="" group-title="超高清",江苏卫视4K
+#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" tvg-logo="" group-title="超高清",江苏卫视
 http://124.165.232.26:8084/rtp/226.0.1.249:2122
-#EXTINF:-1 tvg-id="" tvg-name="浙江卫视4K" tvg-logo="" group-title="超高清",浙江卫视4K
+#EXTINF:-1 tvg-id="浙江卫视" tvg-name="浙江卫视" tvg-logo="" group-title="超高清",浙江卫视
 http://124.165.232.26:8084/rtp/226.0.1.247:2123
-#EXTINF:-1 tvg-id="" tvg-name="山东卫视4K" tvg-logo="" group-title="超高清",山东卫视4K
+#EXTINF:-1 tvg-id="山东卫视" tvg-name="山东卫视" tvg-logo="" group-title="超高清",山东卫视
 http://124.165.232.26:8084/rtp/226.0.1.251:2124
-#EXTINF:-1 tvg-id="" tvg-name="湖南卫视4K" tvg-logo="" group-title="超高清",湖南卫视4K
+#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" tvg-logo="" group-title="超高清",湖南卫视
 http://124.165.232.26:8084/rtp/226.0.1.246:2125
-#EXTINF:-1 tvg-id="" tvg-name="四川卫视4K" tvg-logo="" group-title="超高清",四川卫视4K
+#EXTINF:-1 tvg-id="四川卫视" tvg-name="四川卫视" tvg-logo="" group-title="超高清",四川卫视
 http://124.165.232.26:8084/rtp/226.0.1.250:2126
-#EXTINF:-1 tvg-id="" tvg-name="北京卫视4K" tvg-logo="" group-title="超高清",北京卫视4K
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="" group-title="超高清",北京卫视
 http://124.165.232.26:8083/rtp/226.0.2.155:9172
-#EXTINF:-1 tvg-id="" tvg-name="深圳卫视4K" tvg-logo="" group-title="超高清",深圳卫视4K
+#EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" tvg-logo="" group-title="超高清",深圳卫视
 http://124.165.232.26:8083/rtp/226.0.1.244:2119
-#EXTINF:-1 tvg-id="" tvg-name="广东卫视4K" tvg-logo="" group-title="超高清",广东卫视4K
+#EXTINF:-1 tvg-id="广东卫视" tvg-name="广东卫视" tvg-logo="" group-title="超高清",广东卫视
 http://124.165.232.26:8083/rtp/226.0.1.245:2120
-#EXTINF:-1 tvg-id="" tvg-name="东方卫视4K" tvg-logo="" group-title="超高清",东方卫视4K
+#EXTINF:-1 tvg-id="东方卫视" tvg-name="东方卫视" tvg-logo="" group-title="超高清",东方卫视
 http://124.165.232.26:8083/rtp/226.0.1.248:2121
-#EXTINF:-1 tvg-id="" tvg-name="江苏卫视4K" tvg-logo="" group-title="超高清",江苏卫视4K
+#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" tvg-logo="" group-title="超高清",江苏卫视
 http://124.165.232.26:8083/rtp/226.0.1.249:2122
-#EXTINF:-1 tvg-id="" tvg-name="浙江卫视4K" tvg-logo="" group-title="超高清",浙江卫视4K
+#EXTINF:-1 tvg-id="浙江卫视" tvg-name="浙江卫视" tvg-logo="" group-title="超高清",浙江卫视
 http://124.165.232.26:8083/rtp/226.0.1.247:2123
-#EXTINF:-1 tvg-id="" tvg-name="山东卫视4K" tvg-logo="" group-title="超高清",山东卫视4K
+#EXTINF:-1 tvg-id="山东卫视" tvg-name="山东卫视" tvg-logo="" group-title="超高清",山东卫视
 http://124.165.232.26:8083/rtp/226.0.1.251:2124
-#EXTINF:-1 tvg-id="" tvg-name="湖南卫视4K" tvg-logo="" group-title="超高清",湖南卫视4K
+#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" tvg-logo="" group-title="超高清",湖南卫视
 http://124.165.232.26:8083/rtp/226.0.1.246:2125
-#EXTINF:-1 tvg-id="" tvg-name="四川卫视4K" tvg-logo="" group-title="超高清",四川卫视4K
+#EXTINF:-1 tvg-id="四川卫视" tvg-name="四川卫视" tvg-logo="" group-title="超高清",四川卫视
 http://124.165.232.26:8083/rtp/226.0.1.250:2126
-#EXTINF:-1 tvg-id="" tvg-name="CCTV16 4K" tvg-logo="" group-title="超高清",CCTV16 4K
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="" group-title="超高清",CCTV16
 http://106.111.244.12:58099/rtp/239.49.0.109:8000
-#EXTINF:-1 tvg-id="" tvg-name="北京卫视4K" tvg-logo="" group-title="超高清",北京卫视4K
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="" group-title="超高清",北京卫视
 http://106.111.244.12:58099/rtp/239.49.0.253:8000
-#EXTINF:-1 tvg-id="" tvg-name="北京卫视4K" tvg-logo="" group-title="超高清",北京卫视4K
+#EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="" group-title="超高清",北京卫视
 http://106.111.244.12:58099/rtp/239.49.0.42:8000
-#EXTINF:-1 tvg-id="" tvg-name="东方卫视4K" tvg-logo="" group-title="超高清",东方卫视4K
+#EXTINF:-1 tvg-id="东方卫视" tvg-name="东方卫视" tvg-logo="" group-title="超高清",东方卫视
 http://106.111.244.12:58099/rtp/239.49.1.70:8000
-#EXTINF:-1 tvg-id="" tvg-name="东方卫视4K" tvg-logo="" group-title="超高清",东方卫视4K
+#EXTINF:-1 tvg-id="东方卫视" tvg-name="东方卫视" tvg-logo="" group-title="超高清",东方卫视
 http://106.111.244.12:58099/rtp/239.49.8.38:8000
-#EXTINF:-1 tvg-id="" tvg-name="广东卫视4K" tvg-logo="" group-title="超高清",广东卫视4K
+#EXTINF:-1 tvg-id="广东卫视" tvg-name="广东卫视" tvg-logo="" group-title="超高清",广东卫视
 http://106.111.244.12:58099/rtp/239.49.1.26:8000
-#EXTINF:-1 tvg-id="" tvg-name="广东卫视4K" tvg-logo="" group-title="超高清",广东卫视4K
+#EXTINF:-1 tvg-id="广东卫视" tvg-name="广东卫视" tvg-logo="" group-title="超高清",广东卫视
 http://106.111.244.12:58099/rtp/239.49.1.24:8000
-#EXTINF:-1 tvg-id="" tvg-name="湖南卫视4K" tvg-logo="" group-title="超高清",湖南卫视4K
+#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" tvg-logo="" group-title="超高清",湖南卫视
 http://106.111.244.12:58099/rtp/239.49.1.68:8000
 #EXTINF:-1 tvg-id="" tvg-name="欢笑剧场4K" tvg-logo="" group-title="超高清",欢笑剧场4K
 http://106.111.244.12:58099/rtp/239.49.8.106:8000
-#EXTINF:-1 tvg-id="" tvg-name="江苏卫视4K" tvg-logo="" group-title="超高清",江苏卫视4K
+#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" tvg-logo="" group-title="超高清",江苏卫视
 http://106.111.244.12:58099/rtp/239.49.1.61:8000
-#EXTINF:-1 tvg-id="" tvg-name="江苏卫视4K" tvg-logo="" group-title="超高清",江苏卫视4K
+#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" tvg-logo="" group-title="超高清",江苏卫视
 http://106.111.244.12:58099/rtp/239.49.8.82:8000
-#EXTINF:-1 tvg-id="" tvg-name="江苏卫视4K" tvg-logo="" group-title="超高清",江苏卫视4K
+#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" tvg-logo="" group-title="超高清",江苏卫视
 http://106.111.244.12:58099/rtp/239.49.1.62:8000
-#EXTINF:-1 tvg-id="" tvg-name="山东卫视4K" tvg-logo="" group-title="超高清",山东卫视4K
+#EXTINF:-1 tvg-id="山东卫视" tvg-name="山东卫视" tvg-logo="" group-title="超高清",山东卫视
 http://106.111.244.12:58099/rtp/239.49.1.72:8000
-#EXTINF:-1 tvg-id="" tvg-name="深圳卫视4K" tvg-logo="" group-title="超高清",深圳卫视4K
+#EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" tvg-logo="" group-title="超高清",深圳卫视
 http://106.111.244.12:58099/rtp/239.49.1.28:8000
-#EXTINF:-1 tvg-id="" tvg-name="深圳卫视4K" tvg-logo="" group-title="超高清",深圳卫视4K
+#EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" tvg-logo="" group-title="超高清",深圳卫视
 http://106.111.244.12:58099/rtp/239.49.1.27:8000
-#EXTINF:-1 tvg-id="" tvg-name="四川卫视4K" tvg-logo="" group-title="超高清",四川卫视4K
+#EXTINF:-1 tvg-id="四川卫视" tvg-name="四川卫视" tvg-logo="" group-title="超高清",四川卫视
 http://106.111.244.12:58099/rtp/239.49.1.66:8000
-#EXTINF:-1 tvg-id="" tvg-name="浙江卫视4K" tvg-logo="" group-title="超高清",浙江卫视4K
+#EXTINF:-1 tvg-id="浙江卫视" tvg-name="浙江卫视" tvg-logo="" group-title="超高清",浙江卫视
 http://106.111.244.12:58099/rtp/239.49.1.64:8000
 #EXTINF:-1 tvg-id="" tvg-name="华数爱上4K" tvg-logo="" group-title="超高清",华数爱上4K
 http://123.117.173.7:8118/rtp/239.3.1.236:2000
 #EXTINF:-1 tvg-id="" tvg-name="北京IPTV4K" tvg-logo="" group-title="超高清",北京IPTV4K
 http://123.117.173.7:8118/rtp/239.3.1.249:8001
-#EXTINF:-1 tvg-id="" tvg-name="北京纪实科教8K" tvg-logo="" group-title="超高清",北京纪实科教8K
+#EXTINF:-1 tvg-id="北京纪实科教" tvg-name="北京纪实科教" tvg-logo="" group-title="超高清",北京纪实科教
 http://120.244.127.232:6666/rtp/228.1.1.217:8002
-#EXTINF:-1 group-title="央视",央视
-#EXTGRP:央视
 #EXTINF:-1 tvg-id="CCTV1" tvg-name="CCTV1" tvg-logo="" group-title="央视",CCTV1
 http://129.204.52.87:1800/relay/ysp-cctv1.m3u8
 #EXTINF:-1 tvg-id="CCTV1" tvg-name="CCTV1" tvg-logo="" group-title="央视",CCTV1
@@ -4557,8 +4553,6 @@ http://60.30.67.45:8834/rtp/225.1.2.52:5002
 http://60.30.67.44:8834/rtp/225.1.2.52:5002
 #EXTINF:-1 tvg-id="CCTV17" tvg-name="CCTV17" tvg-logo="" group-title="央视",CCTV17
 http://123.117.173.7:8118/rtp/239.3.1.151:8144
-#EXTINF:-1 group-title="央视数字",央视数字
-#EXTGRP:央视数字
 #EXTINF:-1 tvg-id="" tvg-name="CCTV世界地理" tvg-logo="" group-title="央视数字",CCTV世界地理
 http://106.116.241.206:9999/rtp/239.254.201.226:7254
 #EXTINF:-1 tvg-id="" tvg-name="CCTV世界地理" tvg-logo="" group-title="央视数字",CCTV世界地理
@@ -4708,13 +4702,11 @@ http://183.11.239.36:808/hls/21/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="CCTV兵器科技" tvg-logo="" group-title="央视数字",CCTV兵器科技
 http://120.87.4.10:80/PLTV/88888973/224/3221226613/10000100000000060000000001611737_0.smil/01.m3u8?fmt=ts2hls,123,01.m3u8,0,8592,0,0&accountinfo=7P9/PZjGeZIv+PttGdhw9SUy2v3weVxkOFl4CStfwsm3BmTwjyEukLKuM5iU1lse4wigO5zsTlzxqf0h3HCPCwWZ1F4+6A1eDkDeh5XZlpvpn23wIF+ldb6dnBPa8zHj,END&GuardEncType=2&tenantId=8601
 #EXTINF:-1 tvg-id="" tvg-name="CCTV兵器科技" tvg-logo="" group-title="央视数字",CCTV兵器科技
-http://113.195.172.192:1808/hls/237/index.m3u8
+http://sagrad.org:8181/3m1080p/gfjs.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="CCTV兵器科技" tvg-logo="" group-title="央视数字",CCTV兵器科技
 http://47.97.252.137:8088/daili/gfjs.m3u8?line=0
 #EXTINF:-1 tvg-id="" tvg-name="CCTV兵器科技" tvg-logo="" group-title="央视数字",CCTV兵器科技
-http://173.208.212.130:8181/1080p/gfjs.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="CCTV兵器科技" tvg-logo="" group-title="央视数字",CCTV兵器科技
-http://sagrad.org:8181/3m1080p/gfjs.m3u8
+http://113.195.172.192:1808/hls/237/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="CCTV兵器科技" tvg-logo="" group-title="央视数字",CCTV兵器科技
 http://116.233.67.80:8899/rtp/233.18.204.178:5140
 #EXTINF:-1 tvg-id="" tvg-name="CCTV兵器科技" tvg-logo="" group-title="央视数字",CCTV兵器科技
@@ -4752,9 +4744,13 @@ http://204.12.221.218:8181/3m1080p/wsjk.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="CCTV卫生健康" tvg-logo="" group-title="央视数字",CCTV卫生健康
 http://47.97.252.137:8088/daili/wsjk.m3u8?line=0
 #EXTINF:-1 tvg-id="" tvg-name="CCTV卫生健康" tvg-logo="" group-title="央视数字",CCTV卫生健康
+http://173.208.212.130:8181/1080p/wsjk.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="CCTV卫生健康" tvg-logo="" group-title="央视数字",CCTV卫生健康
 http://sagrad.org:8181/3m1080p/wsjk.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="CCTV卫生健康" tvg-logo="" group-title="央视数字",CCTV卫生健康
-http://173.208.212.130:8181/1080p/wsjk.m3u8
+http://121.199.48.54/live1/jsbv2b.m3u8?id=wsjk&usign=FW9rmI3xMikxHxFuRXWoNA
+#EXTINF:-1 tvg-id="" tvg-name="CCTV卫生健康" tvg-logo="" group-title="央视数字",CCTV卫生健康
+http://121.199.48.54/live1/jsbv1.m3u8?id=wsjk&usign=FW9rmI3xMikxHxFuRXWoNA
 #EXTINF:-1 tvg-id="" tvg-name="CCTV发现之旅" tvg-logo="" group-title="央视数字",CCTV发现之旅
 http://129.204.52.87:1800/624878970
 #EXTINF:-1 tvg-id="" tvg-name="CCTV发现之旅" tvg-logo="" group-title="央视数字",CCTV发现之旅
@@ -4794,17 +4790,15 @@ http://mg.cttv.vip/624878970
 #EXTINF:-1 tvg-id="" tvg-name="CCTV发现之旅" tvg-logo="" group-title="央视数字",CCTV发现之旅
 https://iptv.raind.fun/624878970
 #EXTINF:-1 tvg-id="" tvg-name="CCTV发现之旅" tvg-logo="" group-title="央视数字",CCTV发现之旅
-http://82.157.146.229:8900/play/624878970
-#EXTINF:-1 tvg-id="" tvg-name="CCTV发现之旅" tvg-logo="" group-title="央视数字",CCTV发现之旅
-http://8.137.121.66:20241/624878970
-#EXTINF:-1 tvg-id="" tvg-name="CCTV发现之旅" tvg-logo="" group-title="央视数字",CCTV发现之旅
-http://113.98.11.46:3000/624878970
-#EXTINF:-1 tvg-id="" tvg-name="CCTV发现之旅" tvg-logo="" group-title="央视数字",CCTV发现之旅
 http://117.146.74.202:1234/624878970
 #EXTINF:-1 tvg-id="" tvg-name="CCTV发现之旅" tvg-logo="" group-title="央视数字",CCTV发现之旅
-http://47.103.64.145:8014/624878970
-#EXTINF:-1 tvg-id="" tvg-name="CCTV发现之旅" tvg-logo="" group-title="央视数字",CCTV发现之旅
 http://mg.cttv.vip/migu.php?pid=624878970
+#EXTINF:-1 tvg-id="" tvg-name="CCTV发现之旅" tvg-logo="" group-title="央视数字",CCTV发现之旅
+http://121.29.157.210:7788/624878970
+#EXTINF:-1 tvg-id="" tvg-name="CCTV发现之旅" tvg-logo="" group-title="央视数字",CCTV发现之旅
+http://114.228.118.207:7788/624878970
+#EXTINF:-1 tvg-id="" tvg-name="CCTV发现之旅" tvg-logo="" group-title="央视数字",CCTV发现之旅
+http://116.52.173.117:1234/624878970
 #EXTINF:-1 tvg-id="" tvg-name="CCTV国学" tvg-logo="" group-title="央视数字",CCTV国学
 http://111.226.232.28:10010/rtp/239.254.200.107:6255
 #EXTINF:-1 tvg-id="天元围棋" tvg-name="天元围棋" tvg-logo="" group-title="央视数字",天元围棋
@@ -4906,6 +4900,12 @@ http://120.87.4.25:80/PLTV/88888973/224/3221226611/10000100000000060000000001611
 #EXTINF:-1 tvg-id="" tvg-name="CCTV央视台球" tvg-logo="" group-title="央视数字",CCTV央视台球
 http://113.195.172.192:1808/hls/156/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="CCTV央视台球" tvg-logo="" group-title="央视数字",CCTV央视台球
+http://116.2.173.233:4010/rtp/232.0.0.60:1234
+#EXTINF:-1 tvg-id="" tvg-name="CCTV央视台球" tvg-logo="" group-title="央视数字",CCTV央视台球
+http://124.112.189.42:4022/rtp/238.1.79.59:4608
+#EXTINF:-1 tvg-id="" tvg-name="CCTV央视台球" tvg-logo="" group-title="央视数字",CCTV央视台球
+http://121.199.48.54/live1/jsbv2b.m3u8?id=ystq&usign=FW9rmI3xMikxHxFuRXWoNA
+#EXTINF:-1 tvg-id="" tvg-name="CCTV央视台球" tvg-logo="" group-title="央视数字",CCTV央视台球
 http://116.233.67.80:8899/rtp/233.18.204.177:5140
 #EXTINF:-1 tvg-id="" tvg-name="CCTV央视台球" tvg-logo="" group-title="央视数字",CCTV央视台球
 http://61.145.188.90:60033/udp/239.253.43.11:5146
@@ -4963,6 +4963,12 @@ http://183.11.239.36:808/hls/97/index.m3u8
 http://47.97.252.137:8088/daili/ysjp.m3u8?line=0
 #EXTINF:-1 tvg-id="" tvg-name="CCTV央视文化精品" tvg-logo="" group-title="央视数字",CCTV央视文化精品
 https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/708832.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="CCTV央视文化精品" tvg-logo="" group-title="央视数字",CCTV央视文化精品
+http://124.112.189.42:4022/rtp/238.1.79.54:4568
+#EXTINF:-1 tvg-id="" tvg-name="CCTV央视文化精品" tvg-logo="" group-title="央视数字",CCTV央视文化精品
+http://121.199.48.54/live1/jsbv2b.m3u8?id=ysjp&usign=FW9rmI3xMikxHxFuRXWoNA
+#EXTINF:-1 tvg-id="" tvg-name="CCTV央视文化精品" tvg-logo="" group-title="央视数字",CCTV央视文化精品
+http://121.199.48.54/live1/jsbv1.m3u8?id=ysjp&usign=FW9rmI3xMikxHxFuRXWoNA
 #EXTINF:-1 tvg-id="" tvg-name="CCTV央视文化精品" tvg-logo="" group-title="央视数字",CCTV央视文化精品
 http://60.30.67.45:8834/rtp/225.1.2.177:5002
 #EXTINF:-1 tvg-id="" tvg-name="CCTV央视文化精品" tvg-logo="" group-title="央视数字",CCTV央视文化精品
@@ -5027,6 +5033,14 @@ http://183.11.239.36:808/hls/12/index.m3u8
 http://120.87.4.9:80/PLTV/88888973/224/3221226621/10000100000000060000000001611740_0.smil/01.m3u8?fmt=ts2hls,123,01.m3u8,0,8594,0,0&accountinfo=7P9/PZjGeZIv+PttGdhw9SUy2v3weVxkOFl4CStfwsm3BmTwjyEukLKuM5iU1lsegXac2olihp5h9uXg+plyIgWZ1F4+6A1eDkDeh5XZlpvpn23wIF+ldb6dnBPa8zHj,END&GuardEncType=2&tenantId=8601
 #EXTINF:-1 tvg-id="" tvg-name="CCTV女性时尚" tvg-logo="" group-title="央视数字",CCTV女性时尚
 http://47.97.252.137:8088/daili/nxss.m3u8?line=0
+#EXTINF:-1 tvg-id="" tvg-name="CCTV女性时尚" tvg-logo="" group-title="央视数字",CCTV女性时尚
+http://116.2.173.233:4010/rtp/232.0.0.51:1234
+#EXTINF:-1 tvg-id="" tvg-name="CCTV女性时尚" tvg-logo="" group-title="央视数字",CCTV女性时尚
+http://124.112.189.42:4022/rtp/238.1.79.55:4576
+#EXTINF:-1 tvg-id="" tvg-name="CCTV女性时尚" tvg-logo="" group-title="央视数字",CCTV女性时尚
+http://121.199.48.54/live1/jsbv2b.m3u8?id=nxss&usign=FW9rmI3xMikxHxFuRXWoNA
+#EXTINF:-1 tvg-id="" tvg-name="CCTV女性时尚" tvg-logo="" group-title="央视数字",CCTV女性时尚
+http://121.199.48.54/live1/jsbv1.m3u8?id=nxss&usign=FW9rmI3xMikxHxFuRXWoNA
 #EXTINF:-1 tvg-id="" tvg-name="CCTV女性时尚" tvg-logo="" group-title="央视数字",CCTV女性时尚
 http://116.233.67.80:8899/rtp/233.18.204.180:5140
 #EXTINF:-1 tvg-id="" tvg-name="CCTV女性时尚" tvg-logo="" group-title="央视数字",CCTV女性时尚
@@ -5108,8 +5122,6 @@ https://iptv.raind.fun/relay/ysp-cctvhjjc.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="CCTV怀旧剧场" tvg-logo="" group-title="央视数字",CCTV怀旧剧场
 http://120.87.4.10:80/PLTV/88888973/224/3221226614/10000100000000060000000001611743_0.smil/01.m3u8?fmt=ts2hls,123,01.m3u8,0,8594,0,0&accountinfo=7P9/PZjGeZIv+PttGdhw9SUy2v3weVxkOFl4CStfwsm3BmTwjyEukLKuM5iU1lseRsvjjgIIgvmluBgQ+rNdBQWZ1F4+6A1eDkDeh5XZlpvpn23wIF+ldb6dnBPa8zHj,END&GuardEncType=2&tenantId=8601
 #EXTINF:-1 tvg-id="" tvg-name="CCTV怀旧剧场" tvg-logo="" group-title="央视数字",CCTV怀旧剧场
-http://113.195.172.192:1808/hls/154/index.m3u8
-#EXTINF:-1 tvg-id="" tvg-name="CCTV怀旧剧场" tvg-logo="" group-title="央视数字",CCTV怀旧剧场
 http://47.97.252.137:8088/daili/hjjc.m3u8?line=0
 #EXTINF:-1 tvg-id="" tvg-name="CCTV怀旧剧场" tvg-logo="" group-title="央视数字",CCTV怀旧剧场
 http://116.233.67.80:8899/rtp/233.18.204.182:5140
@@ -5190,11 +5202,17 @@ http://121.199.48.54/live1/jsbv2b.m3u8?id=dszn&usign=iAC6PpvqWaMuHJ-udIHnjw
 #EXTINF:-1 tvg-id="" tvg-name="CCTV电视指南" tvg-logo="" group-title="央视数字",CCTV电视指南
 http://120.87.4.9:80/PLTV/88888973/224/3221226624/10000100000000060000000001611738_0.smil/01.m3u8?fmt=ts2hls,123,01.m3u8,0,8594,0,0&accountinfo=7P9/PZjGeZIv+PttGdhw9SUy2v3weVxkOFl4CStfwsm3BmTwjyEukLKuM5iU1lsegUUNsOxmR5XCfxzH0g9STQWZ1F4+6A1eDkDeh5XZlpvpn23wIF+ldb6dnBPa8zHj,END&GuardEncType=2&tenantId=8601
 #EXTINF:-1 tvg-id="" tvg-name="CCTV电视指南" tvg-logo="" group-title="央视数字",CCTV电视指南
-http://47.97.252.137:8088/daili/dszn.m3u8?line=0
+http://173.208.212.130:8181/1080p/dszn.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="CCTV电视指南" tvg-logo="" group-title="央视数字",CCTV电视指南
 http://sagrad.org:8181/3m1080p/dszn.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="CCTV电视指南" tvg-logo="" group-title="央视数字",CCTV电视指南
-http://173.208.212.130:8181/1080p/dszn.m3u8
+http://47.97.252.137:8088/daili/dszn.m3u8?line=0
+#EXTINF:-1 tvg-id="" tvg-name="CCTV电视指南" tvg-logo="" group-title="央视数字",CCTV电视指南
+http://124.112.189.42:4022/rtp/238.1.79.53:4560
+#EXTINF:-1 tvg-id="" tvg-name="CCTV电视指南" tvg-logo="" group-title="央视数字",CCTV电视指南
+http://121.199.48.54/live1/jsbv2b.m3u8?id=dszn&usign=FW9rmI3xMikxHxFuRXWoNA
+#EXTINF:-1 tvg-id="" tvg-name="CCTV电视指南" tvg-logo="" group-title="央视数字",CCTV电视指南
+http://121.199.48.54/live1/jsbv1.m3u8?id=dszn&usign=FW9rmI3xMikxHxFuRXWoNA
 #EXTINF:-1 tvg-id="" tvg-name="CCTV电视指南" tvg-logo="" group-title="央视数字",CCTV电视指南
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dszn
 #EXTINF:-1 tvg-id="" tvg-name="CCTV电视指南" tvg-logo="" group-title="央视数字",CCTV电视指南
@@ -5346,7 +5364,7 @@ http://121.29.157.210:7788/884121956
 #EXTINF:-1 tvg-id="" tvg-name="CCTV老故事" tvg-logo="" group-title="央视数字",CCTV老故事
 http://116.52.173.117:1234/884121956
 #EXTINF:-1 tvg-id="" tvg-name="CCTV老故事" tvg-logo="" group-title="央视数字",CCTV老故事
-http://114.228.118.207:7788/884121956
+http://42.94.209.181:7788/884121956
 #EXTINF:-1 tvg-id="" tvg-name="CCTV风云剧场" tvg-logo="" group-title="央视数字",CCTV风云剧场
 http://36.49.50.4:8800/rtp/239.37.0.114:5540
 #EXTINF:-1 tvg-id="" tvg-name="CCTV风云剧场" tvg-logo="" group-title="央视数字",CCTV风云剧场
@@ -5416,9 +5434,9 @@ https://iptv.raind.fun/relay/ysp-cctvfyjc.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="CCTV风云剧场" tvg-logo="" group-title="央视数字",CCTV风云剧场
 http://120.87.4.26:80/PLTV/88888973/224/3221226620/10000100000000060000000001611762_0.smil/01.m3u8?fmt=ts2hls,383,01.m3u8,0,8597,0,0&accountinfo=7P9/PZjGeZIv+PttGdhw9SUy2v3weVxkOFl4CStfwsm3BmTwjyEukLKuM5iU1lse5k7p803glrlGfvNp9+X4YAWZ1F4+6A1eDkDeh5XZlpvpn23wIF+ldb6dnBPa8zHj,END&GuardEncType=2&tenantId=8601
 #EXTINF:-1 tvg-id="" tvg-name="CCTV风云剧场" tvg-logo="" group-title="央视数字",CCTV风云剧场
-http://47.97.252.137:8088/daili/fyjc.m3u8?line=0
+http://sagrad.org:8181/3m1080p/fyjc.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="CCTV风云剧场" tvg-logo="" group-title="央视数字",CCTV风云剧场
-http://113.195.172.192:1808/hls/153/index.m3u8
+http://47.97.252.137:8088/daili/fyjc.m3u8?line=0
 #EXTINF:-1 tvg-id="" tvg-name="CCTV风云剧场" tvg-logo="" group-title="央视数字",CCTV风云剧场
 http://116.233.67.80:8899/rtp/233.18.204.183:5140
 #EXTINF:-1 tvg-id="" tvg-name="CCTV风云剧场" tvg-logo="" group-title="央视数字",CCTV风云剧场
@@ -5580,9 +5598,9 @@ http://121.199.48.54/live1/jsbv2b.m3u8?id=fyyy&usign=iAC6PpvqWaMuHJ-udIHnjw
 #EXTINF:-1 tvg-id="" tvg-name="CCTV风云音乐" tvg-logo="" group-title="央视数字",CCTV风云音乐
 http://120.87.4.25:80/PLTV/88888973/224/3221226627/10000100000000060000000001611773_0.smil/01.m3u8?fmt=ts2hls,363,01.m3u8,0,8592,0,0&accountinfo=7P9/PZjGeZIv+PttGdhw9SUy2v3weVxkOFl4CStfwsm3BmTwjyEukLKuM5iU1lse6lEpV6NoGj7n+cYEvVfw3wWZ1F4+6A1eDkDeh5XZlpvpn23wIF+ldb6dnBPa8zHj,END&GuardEncType=2&tenantId=8601
 #EXTINF:-1 tvg-id="" tvg-name="CCTV风云音乐" tvg-logo="" group-title="央视数字",CCTV风云音乐
-http://47.97.252.137:8088/daili/fyyy.m3u8?line=0
-#EXTINF:-1 tvg-id="" tvg-name="CCTV风云音乐" tvg-logo="" group-title="央视数字",CCTV风云音乐
 http://113.195.172.192:1808/hls/152/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="CCTV风云音乐" tvg-logo="" group-title="央视数字",CCTV风云音乐
+http://47.97.252.137:8088/daili/fyyy.m3u8?line=0
 #EXTINF:-1 tvg-id="" tvg-name="CCTV风云音乐" tvg-logo="" group-title="央视数字",CCTV风云音乐
 http://173.208.212.130:8181/1080p/fyyy.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="CCTV风云音乐" tvg-logo="" group-title="央视数字",CCTV风云音乐
@@ -5667,6 +5685,12 @@ http://113.195.172.192:1808/hls/235/index.m3u8
 http://47.97.252.137:8088/daili/gefwq.m3u8?line=0
 #EXTINF:-1 tvg-id="" tvg-name="CCTV高尔夫网球" tvg-logo="" group-title="央视数字",CCTV高尔夫网球
 http://173.208.212.130:8181/1080p/gefwq.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="CCTV高尔夫网球" tvg-logo="" group-title="央视数字",CCTV高尔夫网球
+http://124.112.189.42:4022/rtp/238.1.79.58:4600
+#EXTINF:-1 tvg-id="" tvg-name="CCTV高尔夫网球" tvg-logo="" group-title="央视数字",CCTV高尔夫网球
+http://121.199.48.54/live1/jsbv2b.m3u8?id=gefwq&usign=FW9rmI3xMikxHxFuRXWoNA
+#EXTINF:-1 tvg-id="" tvg-name="CCTV高尔夫网球" tvg-logo="" group-title="央视数字",CCTV高尔夫网球
+http://121.199.48.54/live1/jsbv1.m3u8?id=gefwq&usign=FW9rmI3xMikxHxFuRXWoNA
 #EXTINF:-1 tvg-id="" tvg-name="CCTV高尔夫网球" tvg-logo="" group-title="央视数字",CCTV高尔夫网球
 http://116.233.67.80:8899/rtp/233.18.204.181:5140
 #EXTINF:-1 tvg-id="" tvg-name="CCTV高尔夫网球" tvg-logo="" group-title="央视数字",CCTV高尔夫网球
@@ -5759,8 +5783,6 @@ http://42.237.212.187:4022/rtp/225.1.4.196:1311
 http://183.16.200.23:55555/rtp/239.77.0.226:5146
 #EXTINF:-1 tvg-id="" tvg-name="种养新影老故事" tvg-logo="" group-title="央视数字",种养新影老故事
 http://60.223.72.254:8005/rtp/226.0.2.112:8808
-#EXTINF:-1 group-title="卫视",卫视
-#EXTGRP:卫视
 #EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="" group-title="卫视",北京卫视
 http://129.204.52.87:1800/relay/ysp-bjws.m3u8
 #EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="" group-title="卫视",北京卫视
@@ -12123,30 +12145,76 @@ http://60.30.67.45:8834/rtp/225.1.1.35:5002
 http://60.30.67.44:8834/rtp/225.1.1.35:5002
 #EXTINF:-1 tvg-id="新疆卫视" tvg-name="新疆卫视" tvg-logo="" group-title="卫视",新疆卫视
 http://123.117.173.7:8118/rtp/239.3.1.48:8160
-#EXTINF:-1 group-title="河南",河南
-#EXTGRP:河南
+#EXTINF:-1 tvg-id="" tvg-name="文物宝库" tvg-logo="" group-title="河南",文物宝库
+http://129.204.52.87:1800/hntv-155
+#EXTINF:-1 tvg-id="" tvg-name="文物宝库" tvg-logo="" group-title="河南",文物宝库
+http://39.77.159.206:4002/rtp/239.253.254.141:8000$山东联通11
+#EXTINF:-1 tvg-id="" tvg-name="文物宝库" tvg-logo="" group-title="河南",文物宝库
+http://118.248.156.76:8889/udp/239.76.252.180:9000$湖南电信11
+#EXTINF:-1 tvg-id="" tvg-name="文物宝库" tvg-logo="" group-title="河南",文物宝库
+http://171.119.204.48:6000/rtp/226.0.2.110:8792$山西联通11
+#EXTINF:-1 tvg-id="" tvg-name="文物宝库" tvg-logo="" group-title="河南",文物宝库
+http://118.248.156.76:8889/udp/239.76.245.180:1234$湖南电信12
+#EXTINF:-1 tvg-id="" tvg-name="文物宝库" tvg-logo="" group-title="河南",文物宝库
+http://112.225.12.74:22222/udp/239.253.254.141:8000
 #EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://129.204.52.87:1800/hntv-154
+https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=41543190cdf375f1c73207222bb96542&wsTime=1769313549
 #EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://125.126.84.254:7788/961930369
+http://175.24.134.198:1234/961930369
 #EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://106.5.175.170:5678/961930369
+http://222.89.19.132:808/hls/24/index.m3u8
+#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
+http://121.199.48.54/live1/jsbv1.m3u8?id=hezj&usign=iAC6PpvqWaMuHJ-udIHnjw
+#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
+http://dassby.qqff.top:99/live/梨园/index.m3u8
+#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
+https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=41543190cdf375f1c73207222bb96542&wsTime=1769313549
+#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
+https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=2a8dab8e687eb2e3e47df48d9944c316&wsTime=1793689457
+#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
+https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=c1201d7260d09f53fca988c9646c8279&wsTime=1796349827
+#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
+https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=d6f25d0de74f6cff0122b5a872d1d122&wsTime=1796385859
+#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
+https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=f9aefb663dd43ea3185886efe9f94c8b&wsTime=1796346204
+#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
+http://mg.cttv.vip/961930369
+#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
+http://xch819.cn:7788/961930369
+#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
+https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=880d152991722ff8f00fecf2feb47aaf&wsTime=1796904244
+#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
+http://82.157.146.229:8900/play/961930369
+#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
+http://39.77.159.206:4002/rtp/239.253.254.139:8000
+#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
+https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=beea93c53008b61fc73178a3144ad2ae&wsTime=1796810627
 #EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
 http://8.137.121.66:20241/961930369
 #EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://39.77.159.206:4002/rtp/239.253.254.139:8000$山东联通11
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://118.248.156.76:8889/udp/239.76.252.179:9000$湖南电信11
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://171.119.204.48:6000/rtp/226.0.2.115:8832$山西联通11
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://118.248.156.76:8889/udp/239.76.245.179:1234$湖南电信12
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://27.223.169.45:4004/udp/239.253.254.139:8000
-#EXTINF:-1 tvg-id="" tvg-name="梨园频道" tvg-logo="" group-title="河南",梨园频道
-http://106.111.244.12:58099/rtp/239.49.8.193:8000
-#EXTINF:-1 tvg-id="" tvg-name="梨园频道" tvg-logo="" group-title="河南",梨园频道
-http://106.111.244.12:58099/rtp/239.49.8.193:8000
+http://106.59.3.189:55555/rtp/239.200.200.101:8048
+#EXTINF:-1 tvg-id="" tvg-name="武术世界" tvg-logo="" group-title="河南",武术世界
+http://129.204.52.87:1800/hntv-156
+#EXTINF:-1 tvg-id="" tvg-name="武术世界" tvg-logo="" group-title="河南",武术世界
+http://129.204.52.87:1800/hntv-156
+#EXTINF:-1 tvg-id="" tvg-name="武术世界" tvg-logo="" group-title="河南",武术世界
+http://125.126.84.254:7788/958475359
+#EXTINF:-1 tvg-id="" tvg-name="武术世界" tvg-logo="" group-title="河南",武术世界
+http://106.5.175.170:5678/958475359
+#EXTINF:-1 tvg-id="" tvg-name="武术世界" tvg-logo="" group-title="河南",武术世界
+http://8.137.121.66:20241/958475359
+#EXTINF:-1 tvg-id="" tvg-name="武术世界" tvg-logo="" group-title="河南",武术世界
+http://mg.cttv.vip/migu.php?pid=958475359
+#EXTINF:-1 tvg-id="" tvg-name="武术世界" tvg-logo="" group-title="河南",武术世界
+http://39.77.159.206:4002/rtp/239.253.254.140:8000$山东联通11
+#EXTINF:-1 tvg-id="" tvg-name="武术世界" tvg-logo="" group-title="河南",武术世界
+http://118.248.156.76:8889/udp/239.76.252.181:9000$湖南电信11
+#EXTINF:-1 tvg-id="" tvg-name="武术世界" tvg-logo="" group-title="河南",武术世界
+http://171.119.204.48:6000/rtp/226.0.2.97:8688$山西联通11
+#EXTINF:-1 tvg-id="" tvg-name="武术世界" tvg-logo="" group-title="河南",武术世界
+http://118.248.156.76:8889/udp/239.76.245.181:1234$湖南电信12
+#EXTINF:-1 tvg-id="" tvg-name="武术世界" tvg-logo="" group-title="河南",武术世界
+http://112.225.12.74:22222/udp/239.253.254.140:8000
 #EXTINF:-1 tvg-id="" tvg-name="河南IPTV导视" tvg-logo="" group-title="河南",河南IPTV导视
 http://42.237.212.187:4022/rtp/225.1.4.194:1244
 #EXTINF:-1 tvg-id="" tvg-name="河南中华功夫" tvg-logo="" group-title="河南",河南中华功夫
@@ -12158,28 +12226,24 @@ http://42.237.212.187:4022/rtp/225.1.4.101:1130
 #EXTINF:-1 tvg-id="" tvg-name="河南乡村" tvg-logo="" group-title="河南",河南乡村
 http://129.204.52.87:1800/hntv-152
 #EXTINF:-1 tvg-id="" tvg-name="河南乡村" tvg-logo="" group-title="河南",河南乡村
-http://1.192.242.60:8188/rtp/239.16.20.195:11950
-#EXTINF:-1 tvg-id="" tvg-name="河南乡村" tvg-logo="" group-title="河南",河南乡村
-http://171.8.138.91:8800/rtp/239.16.20.195:11950
-#EXTINF:-1 tvg-id="" tvg-name="河南乡村" tvg-logo="" group-title="河南",河南乡村
-http://42.237.212.187:4022/rtp/225.1.4.120:1149
-#EXTINF:-1 tvg-id="" tvg-name="河南乡村" tvg-logo="" group-title="河南",河南乡村
 http://www.siyao.xin:4000/rtp/225.1.4.120:1149
-#EXTINF:-1 tvg-id="" tvg-name="河南健康河南融媒" tvg-logo="" group-title="河南",河南健康河南融媒
-http://1.192.242.60:8188/rtp/239.16.20.52:10520
-#EXTINF:-1 tvg-id="" tvg-name="河南健康河南融媒" tvg-logo="" group-title="河南",河南健康河南融媒
-http://171.8.138.91:8800/rtp/239.16.20.52:10520
+#EXTINF:-1 tvg-id="" tvg-name="河南乡村频道" tvg-logo="" group-title="河南",河南乡村频道
+http://1.192.242.60:8188/rtp/239.16.20.195:11950
+#EXTINF:-1 tvg-id="" tvg-name="河南乡村频道" tvg-logo="" group-title="河南",河南乡村频道
+http://171.8.138.91:8800/rtp/239.16.20.195:11950
+#EXTINF:-1 tvg-id="" tvg-name="河南乡村频道" tvg-logo="" group-title="河南",河南乡村频道
+http://42.237.212.187:4022/rtp/225.1.4.120:1149
 #EXTINF:-1 tvg-id="" tvg-name="河南公共" tvg-logo="" group-title="河南",河南公共
 http://129.204.52.87:1800/hntv-151
 #EXTINF:-1 tvg-id="" tvg-name="河南公共" tvg-logo="" group-title="河南",河南公共
-http://42.237.212.187:4022/rtp/225.1.4.58:1087
-#EXTINF:-1 tvg-id="" tvg-name="河南公共" tvg-logo="" group-title="河南",河南公共
 http://www.siyao.xin:4000/rtp/225.1.4.58:1087
-#EXTINF:-1 tvg-id="" tvg-name="河南戏曲" tvg-logo="" group-title="河南",河南戏曲
+#EXTINF:-1 tvg-id="" tvg-name="河南公共频道" tvg-logo="" group-title="河南",河南公共频道
+http://42.237.212.187:4022/rtp/225.1.4.58:1087
+#EXTINF:-1 tvg-id="" tvg-name="河南戏曲频道" tvg-logo="" group-title="河南",河南戏曲频道
 http://1.192.242.60:8188/rtp/239.16.20.171:11710
-#EXTINF:-1 tvg-id="" tvg-name="河南戏曲" tvg-logo="" group-title="河南",河南戏曲
+#EXTINF:-1 tvg-id="" tvg-name="河南戏曲频道" tvg-logo="" group-title="河南",河南戏曲频道
 http://171.8.138.91:8800/rtp/239.16.20.171:11710
-#EXTINF:-1 tvg-id="" tvg-name="河南戏曲" tvg-logo="" group-title="河南",河南戏曲
+#EXTINF:-1 tvg-id="" tvg-name="河南戏曲频道" tvg-logo="" group-title="河南",河南戏曲频道
 http://42.237.212.187:4022/rtp/225.1.4.99:1128
 #EXTINF:-1 tvg-id="" tvg-name="河南收藏天下" tvg-logo="" group-title="河南",河南收藏天下
 http://1.192.242.60:8188/rtp/239.16.10.149:2000
@@ -12187,8 +12251,6 @@ http://1.192.242.60:8188/rtp/239.16.10.149:2000
 http://171.8.138.91:8800/rtp/239.16.10.149:2000
 #EXTINF:-1 tvg-id="" tvg-name="河南收藏天下" tvg-logo="" group-title="河南",河南收藏天下
 http://42.237.212.187:4022/rtp/225.1.4.100:1129
-#EXTINF:-1 tvg-id="" tvg-name="河南文物宝库" tvg-logo="" group-title="河南",河南文物宝库
-http://129.204.52.87:1800/hntv-155
 #EXTINF:-1 tvg-id="" tvg-name="河南文物宝库" tvg-logo="" group-title="河南",河南文物宝库
 http://106.116.241.206:9999/rtp/239.254.201.227:7230
 #EXTINF:-1 tvg-id="" tvg-name="河南文物宝库" tvg-logo="" group-title="河南",河南文物宝库
@@ -12224,23 +12286,9 @@ http://117.12.151.30:4022/rtp/225.1.2.105:5002
 #EXTINF:-1 tvg-id="" tvg-name="河南文物宝库" tvg-logo="" group-title="河南",河南文物宝库
 http://39.77.159.206:4002/rtp/239.253.254.141:8000
 #EXTINF:-1 tvg-id="" tvg-name="河南文物宝库" tvg-logo="" group-title="河南",河南文物宝库
-http://39.77.159.206:4002/rtp/239.253.254.141:8000$山东联通11
-#EXTINF:-1 tvg-id="" tvg-name="河南文物宝库" tvg-logo="" group-title="河南",河南文物宝库
-http://118.248.156.76:8889/udp/239.76.252.180:9000$湖南电信11
-#EXTINF:-1 tvg-id="" tvg-name="河南文物宝库" tvg-logo="" group-title="河南",河南文物宝库
-http://171.119.204.48:6000/rtp/226.0.2.110:8792$山西联通11
-#EXTINF:-1 tvg-id="" tvg-name="河南文物宝库" tvg-logo="" group-title="河南",河南文物宝库
-http://118.248.156.76:8889/udp/239.76.245.180:1234$湖南电信12
-#EXTINF:-1 tvg-id="" tvg-name="河南文物宝库" tvg-logo="" group-title="河南",河南文物宝库
-http://112.225.12.74:22222/udp/239.253.254.141:8000
-#EXTINF:-1 tvg-id="" tvg-name="河南文物宝库" tvg-logo="" group-title="河南",河南文物宝库
 http://124.165.232.26:8084/rtp/226.0.2.110:8792
 #EXTINF:-1 tvg-id="" tvg-name="河南文物宝库" tvg-logo="" group-title="河南",河南文物宝库
 http://124.165.232.26:8083/rtp/226.0.2.110:8792
-#EXTINF:-1 tvg-id="" tvg-name="河南文物宝库" tvg-logo="" group-title="河南",河南文物宝库
-http://106.111.244.12:58099/rtp/239.49.0.209:8000
-#EXTINF:-1 tvg-id="" tvg-name="河南文物宝库" tvg-logo="" group-title="河南",河南文物宝库
-http://106.111.244.12:58099/rtp/239.49.0.209:8000
 #EXTINF:-1 tvg-id="" tvg-name="河南文物宝库" tvg-logo="" group-title="河南",河南文物宝库
 http://60.30.67.45:8834/rtp/225.1.2.105:5002
 #EXTINF:-1 tvg-id="" tvg-name="河南文物宝库" tvg-logo="" group-title="河南",河南文物宝库
@@ -12248,109 +12296,61 @@ http://60.30.67.44:8834/rtp/225.1.2.105:5002
 #EXTINF:-1 tvg-id="" tvg-name="河南新闻" tvg-logo="" group-title="河南",河南新闻
 http://129.204.52.87:1800/hntv-149
 #EXTINF:-1 tvg-id="" tvg-name="河南新闻" tvg-logo="" group-title="河南",河南新闻
-http://1.192.242.60:8188/rtp/239.16.20.168:11680
-#EXTINF:-1 tvg-id="" tvg-name="河南新闻" tvg-logo="" group-title="河南",河南新闻
-http://171.8.138.91:8800/rtp/239.16.20.168:11680
-#EXTINF:-1 tvg-id="" tvg-name="河南新闻" tvg-logo="" group-title="河南",河南新闻
-http://42.237.212.187:4022/rtp/225.1.4.56:1085
-#EXTINF:-1 tvg-id="" tvg-name="河南新闻" tvg-logo="" group-title="河南",河南新闻
 http://www.siyao.xin:4000/rtp/225.1.4.56:1085
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://36.49.50.4:8800/rtp/239.37.0.228:5540
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://106.116.241.206:9999/rtp/239.254.201.231:7228
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://180.213.170.24:8188/rtp/239.5.1.148:5000
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://27.154.99.172:3386/rtp/239.61.3.19:9634
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://106.59.3.189:55555/rtp/239.200.200.101:8048
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://118.248.156.76:8889/udp/239.76.252.179:9000
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://118.248.156.76:8889/udp/239.76.245.179:1234
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://118.251.19.157:8188/udp/239.76.252.179:9000
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://118.251.19.157:8188/udp/239.76.245.179:1234
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://58.46.29.121:8188/udp/239.76.252.179:9000
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://58.46.29.121:8188/udp/239.76.245.179:1234
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://202.107.163.231:5555/udp/238.125.4.103:5140
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://220.176.218.17:9000/udp/239.252.220.179:5140
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://59.174.163.151:4022/rtp/239.69.1.33:9838
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://1.58.65.143:4000/rtp/229.58.190.152:5000
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://171.119.204.48:6000/rtp/226.0.2.115:8832
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://60.4.28.14:8077/rtp/239.253.93.133:6441
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://117.12.151.30:4022/rtp/225.1.2.104:5002
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://39.77.159.206:4002/rtp/239.253.254.139:8000
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=41543190cdf375f1c73207222bb96542&wsTime=1769313549
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://175.24.134.198:1234/961930369
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://222.89.19.132:808/hls/24/index.m3u8
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://121.199.48.54/live1/jsbv1.m3u8?id=hezj&usign=iAC6PpvqWaMuHJ-udIHnjw
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://dassby.qqff.top:99/live/梨园/index.m3u8
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=41543190cdf375f1c73207222bb96542&wsTime=1769313549
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=2a8dab8e687eb2e3e47df48d9944c316&wsTime=1793689457
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=c1201d7260d09f53fca988c9646c8279&wsTime=1796349827
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=d6f25d0de74f6cff0122b5a872d1d122&wsTime=1796385859
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=f9aefb663dd43ea3185886efe9f94c8b&wsTime=1796346204
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://mg.cttv.vip/961930369
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://xch819.cn:7788/961930369
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=b33b0db32383e47def821a14990b17de&wsTime=1796803402
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://117.146.74.202:1234/961930369
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://82.157.146.229:8900/play/961930369
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://47.103.64.145:8014/961930369
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://106.59.3.189:55555/rtp/239.200.200.101:8048
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
-http://39.77.159.206:4002/rtp/239.253.254.139:8000
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
+#EXTINF:-1 tvg-id="" tvg-name="河南新闻频道" tvg-logo="" group-title="河南",河南新闻频道
+http://1.192.242.60:8188/rtp/239.16.20.168:11680
+#EXTINF:-1 tvg-id="" tvg-name="河南新闻频道" tvg-logo="" group-title="河南",河南新闻频道
+http://171.8.138.91:8800/rtp/239.16.20.168:11680
+#EXTINF:-1 tvg-id="" tvg-name="河南新闻频道" tvg-logo="" group-title="河南",河南新闻频道
+http://42.237.212.187:4022/rtp/225.1.4.56:1085
+#EXTINF:-1 tvg-id="" tvg-name="河南梨园" tvg-logo="" group-title="河南",河南梨园
 http://1.94.31.214/php/hntv.php?id=hnly
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
+#EXTINF:-1 tvg-id="" tvg-name="河南梨园频道" tvg-logo="" group-title="河南",河南梨园频道
+http://36.49.50.4:8800/rtp/239.37.0.228:5540
+#EXTINF:-1 tvg-id="" tvg-name="河南梨园频道" tvg-logo="" group-title="河南",河南梨园频道
+http://106.116.241.206:9999/rtp/239.254.201.231:7228
+#EXTINF:-1 tvg-id="" tvg-name="河南梨园频道" tvg-logo="" group-title="河南",河南梨园频道
+http://180.213.170.24:8188/rtp/239.5.1.148:5000
+#EXTINF:-1 tvg-id="" tvg-name="河南梨园频道" tvg-logo="" group-title="河南",河南梨园频道
+http://27.154.99.172:3386/rtp/239.61.3.19:9634
+#EXTINF:-1 tvg-id="" tvg-name="河南梨园频道" tvg-logo="" group-title="河南",河南梨园频道
+http://106.59.3.189:55555/rtp/239.200.200.101:8048
+#EXTINF:-1 tvg-id="" tvg-name="河南梨园频道" tvg-logo="" group-title="河南",河南梨园频道
+http://118.248.156.76:8889/udp/239.76.252.179:9000
+#EXTINF:-1 tvg-id="" tvg-name="河南梨园频道" tvg-logo="" group-title="河南",河南梨园频道
+http://118.248.156.76:8889/udp/239.76.245.179:1234
+#EXTINF:-1 tvg-id="" tvg-name="河南梨园频道" tvg-logo="" group-title="河南",河南梨园频道
+http://118.251.19.157:8188/udp/239.76.252.179:9000
+#EXTINF:-1 tvg-id="" tvg-name="河南梨园频道" tvg-logo="" group-title="河南",河南梨园频道
+http://118.251.19.157:8188/udp/239.76.245.179:1234
+#EXTINF:-1 tvg-id="" tvg-name="河南梨园频道" tvg-logo="" group-title="河南",河南梨园频道
+http://58.46.29.121:8188/udp/239.76.252.179:9000
+#EXTINF:-1 tvg-id="" tvg-name="河南梨园频道" tvg-logo="" group-title="河南",河南梨园频道
+http://58.46.29.121:8188/udp/239.76.245.179:1234
+#EXTINF:-1 tvg-id="" tvg-name="河南梨园频道" tvg-logo="" group-title="河南",河南梨园频道
+http://202.107.163.231:5555/udp/238.125.4.103:5140
+#EXTINF:-1 tvg-id="" tvg-name="河南梨园频道" tvg-logo="" group-title="河南",河南梨园频道
+http://220.176.218.17:9000/udp/239.252.220.179:5140
+#EXTINF:-1 tvg-id="" tvg-name="河南梨园频道" tvg-logo="" group-title="河南",河南梨园频道
+http://59.174.163.151:4022/rtp/239.69.1.33:9838
+#EXTINF:-1 tvg-id="" tvg-name="河南梨园频道" tvg-logo="" group-title="河南",河南梨园频道
+http://1.58.65.143:4000/rtp/229.58.190.152:5000
+#EXTINF:-1 tvg-id="" tvg-name="河南梨园频道" tvg-logo="" group-title="河南",河南梨园频道
+http://171.119.204.48:6000/rtp/226.0.2.115:8832
+#EXTINF:-1 tvg-id="" tvg-name="河南梨园频道" tvg-logo="" group-title="河南",河南梨园频道
+http://60.4.28.14:8077/rtp/239.253.93.133:6441
+#EXTINF:-1 tvg-id="" tvg-name="河南梨园频道" tvg-logo="" group-title="河南",河南梨园频道
+http://117.12.151.30:4022/rtp/225.1.2.104:5002
+#EXTINF:-1 tvg-id="" tvg-name="河南梨园频道" tvg-logo="" group-title="河南",河南梨园频道
+http://39.77.159.206:4002/rtp/239.253.254.139:8000
+#EXTINF:-1 tvg-id="" tvg-name="河南梨园频道" tvg-logo="" group-title="河南",河南梨园频道
 http://124.165.232.26:8084/rtp/226.0.2.115:8832
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
+#EXTINF:-1 tvg-id="" tvg-name="河南梨园频道" tvg-logo="" group-title="河南",河南梨园频道
 http://124.165.232.26:8083/rtp/226.0.2.115:8832
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
+#EXTINF:-1 tvg-id="" tvg-name="河南梨园频道" tvg-logo="" group-title="河南",河南梨园频道
 http://60.30.67.45:8834/rtp/225.1.2.104:5002
-#EXTINF:-1 tvg-id="梨园" tvg-name="梨园" tvg-logo="" group-title="河南",梨园
+#EXTINF:-1 tvg-id="" tvg-name="河南梨园频道" tvg-logo="" group-title="河南",河南梨园频道
 http://60.30.67.44:8834/rtp/225.1.2.104:5002
-#EXTINF:-1 tvg-id="" tvg-name="河南武术世界" tvg-logo="" group-title="河南",河南武术世界
-http://129.204.52.87:1800/hntv-156
-#EXTINF:-1 tvg-id="" tvg-name="河南武术世界" tvg-logo="" group-title="河南",河南武术世界
-http://129.204.52.87:1800/hntv-156
-#EXTINF:-1 tvg-id="" tvg-name="河南武术世界" tvg-logo="" group-title="河南",河南武术世界
-http://125.126.84.254:7788/958475359
-#EXTINF:-1 tvg-id="" tvg-name="河南武术世界" tvg-logo="" group-title="河南",河南武术世界
-http://106.5.175.170:5678/958475359
-#EXTINF:-1 tvg-id="" tvg-name="河南武术世界" tvg-logo="" group-title="河南",河南武术世界
-http://8.137.121.66:20241/958475359
-#EXTINF:-1 tvg-id="" tvg-name="河南武术世界" tvg-logo="" group-title="河南",河南武术世界
-http://mg.cttv.vip/migu.php?pid=958475359
 #EXTINF:-1 tvg-id="" tvg-name="河南武术世界" tvg-logo="" group-title="河南",河南武术世界
 http://106.116.241.206:9999/rtp/239.254.201.224:7229
 #EXTINF:-1 tvg-id="" tvg-name="河南武术世界" tvg-logo="" group-title="河南",河南武术世界
@@ -12386,35 +12386,15 @@ http://117.12.151.30:4022/rtp/225.1.2.129:5002
 #EXTINF:-1 tvg-id="" tvg-name="河南武术世界" tvg-logo="" group-title="河南",河南武术世界
 http://39.77.159.206:4002/rtp/239.253.254.140:8000
 #EXTINF:-1 tvg-id="" tvg-name="河南武术世界" tvg-logo="" group-title="河南",河南武术世界
-http://39.77.159.206:4002/rtp/239.253.254.140:8000$山东联通11
-#EXTINF:-1 tvg-id="" tvg-name="河南武术世界" tvg-logo="" group-title="河南",河南武术世界
-http://118.248.156.76:8889/udp/239.76.252.181:9000$湖南电信11
-#EXTINF:-1 tvg-id="" tvg-name="河南武术世界" tvg-logo="" group-title="河南",河南武术世界
-http://171.119.204.48:6000/rtp/226.0.2.97:8688$山西联通11
-#EXTINF:-1 tvg-id="" tvg-name="河南武术世界" tvg-logo="" group-title="河南",河南武术世界
-http://118.248.156.76:8889/udp/239.76.245.181:1234$湖南电信12
-#EXTINF:-1 tvg-id="" tvg-name="河南武术世界" tvg-logo="" group-title="河南",河南武术世界
-http://112.225.12.74:22222/udp/239.253.254.140:8000
-#EXTINF:-1 tvg-id="" tvg-name="河南武术世界" tvg-logo="" group-title="河南",河南武术世界
 http://124.165.232.26:8084/rtp/226.0.2.97:8688
 #EXTINF:-1 tvg-id="" tvg-name="河南武术世界" tvg-logo="" group-title="河南",河南武术世界
 http://124.165.232.26:8083/rtp/226.0.2.97:8688
-#EXTINF:-1 tvg-id="" tvg-name="河南武术世界" tvg-logo="" group-title="河南",河南武术世界
-http://106.111.244.12:58099/rtp/239.49.0.205:8000
-#EXTINF:-1 tvg-id="" tvg-name="河南武术世界" tvg-logo="" group-title="河南",河南武术世界
-http://106.111.244.12:58099/rtp/239.49.0.205:8000
 #EXTINF:-1 tvg-id="" tvg-name="河南武术世界" tvg-logo="" group-title="河南",河南武术世界
 http://60.30.67.45:8834/rtp/225.1.2.129:5002
 #EXTINF:-1 tvg-id="" tvg-name="河南武术世界" tvg-logo="" group-title="河南",河南武术世界
 http://60.30.67.44:8834/rtp/225.1.2.129:5002
 #EXTINF:-1 tvg-id="" tvg-name="河南民生" tvg-logo="" group-title="河南",河南民生
 http://129.204.52.87:1800/hntv-146
-#EXTINF:-1 tvg-id="" tvg-name="河南民生" tvg-logo="" group-title="河南",河南民生
-http://1.192.242.60:8188/rtp/239.16.20.165:11650
-#EXTINF:-1 tvg-id="" tvg-name="河南民生" tvg-logo="" group-title="河南",河南民生
-http://171.8.138.91:8800/rtp/239.16.20.165:11650
-#EXTINF:-1 tvg-id="" tvg-name="河南民生" tvg-logo="" group-title="河南",河南民生
-http://42.237.212.187:4022/rtp/225.1.4.53:1082
 #EXTINF:-1 tvg-id="" tvg-name="河南民生" tvg-logo="" group-title="河南",河南民生
 http://www.siyao.xin:4000/rtp/225.1.4.53:1082
 #EXTINF:-1 tvg-id="" tvg-name="河南民生" tvg-logo="" group-title="河南",河南民生
@@ -12424,29 +12404,37 @@ http://121.199.48.54/live1/hatv.m3u8?id=hatv3&usign=iAC6PpvqWaMuHJ-udIHnjw
 #EXTINF:-1 tvg-id="" tvg-name="河南民生" tvg-logo="" group-title="河南",河南民生
 http://123.207.224.130:123/henan/henan.php?id=hnms
 #EXTINF:-1 tvg-id="" tvg-name="河南民生" tvg-logo="" group-title="河南",河南民生
-http://222.89.19.83:808/hls/18/index.m3u8
+http://222.89.19.16:808/hls/18/index.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="河南民生" tvg-logo="" group-title="河南",河南民生
-http://tvcdn.stream3.hndt.com/tv/65bef28a017e10009c49d5f900000000_transios/playlist.m3u8?wsSecret=1a1cd26bb5611ca0c421df9b7394af3a&wsTime=1796731434
+http://tvcdn.stream3.hndt.com/tv/65bef28a017e10009c49d5f900000000_transios/playlist.m3u8?wsSecret=b97940c05fd561c8514f014ba6ae7772&wsTime=1796814241
+#EXTINF:-1 tvg-id="" tvg-name="河南民生" tvg-logo="" group-title="河南",河南民生
+http://121.199.48.54/live1/hatv.m3u8?id=hatv3&usign=FW9rmI3xMikxHxFuRXWoNA
+#EXTINF:-1 tvg-id="" tvg-name="河南民生频道" tvg-logo="" group-title="河南",河南民生频道
+http://1.192.242.60:8188/rtp/239.16.20.165:11650
+#EXTINF:-1 tvg-id="" tvg-name="河南民生频道" tvg-logo="" group-title="河南",河南民生频道
+http://171.8.138.91:8800/rtp/239.16.20.165:11650
+#EXTINF:-1 tvg-id="" tvg-name="河南民生频道" tvg-logo="" group-title="河南",河南民生频道
+http://42.237.212.187:4022/rtp/225.1.4.53:1082
 #EXTINF:-1 tvg-id="" tvg-name="河南法制" tvg-logo="" group-title="河南",河南法制
 http://www.siyao.xin:4000/rtp/225.1.4.54:1083
 #EXTINF:-1 tvg-id="" tvg-name="河南法治" tvg-logo="" group-title="河南",河南法治
 http://129.204.52.87:1800/hntv-147
-#EXTINF:-1 tvg-id="" tvg-name="河南法治" tvg-logo="" group-title="河南",河南法治
+#EXTINF:-1 tvg-id="" tvg-name="河南法治频道" tvg-logo="" group-title="河南",河南法治频道
 http://1.192.242.60:8188/rtp/239.16.10.122:2000
-#EXTINF:-1 tvg-id="" tvg-name="河南法治" tvg-logo="" group-title="河南",河南法治
+#EXTINF:-1 tvg-id="" tvg-name="河南法治频道" tvg-logo="" group-title="河南",河南法治频道
 http://171.8.138.91:8800/rtp/239.16.10.122:2000
-#EXTINF:-1 tvg-id="" tvg-name="河南法治" tvg-logo="" group-title="河南",河南法治
+#EXTINF:-1 tvg-id="" tvg-name="河南法治频道" tvg-logo="" group-title="河南",河南法治频道
 http://42.237.212.187:4022/rtp/225.1.4.54:1083
 #EXTINF:-1 tvg-id="" tvg-name="河南电视剧" tvg-logo="" group-title="河南",河南电视剧
 http://129.204.52.87:1800/hntv-148
 #EXTINF:-1 tvg-id="" tvg-name="河南电视剧" tvg-logo="" group-title="河南",河南电视剧
-http://1.192.242.60:8188/rtp/239.16.20.167:11670
-#EXTINF:-1 tvg-id="" tvg-name="河南电视剧" tvg-logo="" group-title="河南",河南电视剧
-http://171.8.138.91:8800/rtp/239.16.20.167:11670
-#EXTINF:-1 tvg-id="" tvg-name="河南电视剧" tvg-logo="" group-title="河南",河南电视剧
-http://42.237.212.187:4022/rtp/225.1.4.55:1084
-#EXTINF:-1 tvg-id="" tvg-name="河南电视剧" tvg-logo="" group-title="河南",河南电视剧
 http://www.siyao.xin:4000/rtp/225.1.4.55:1084
+#EXTINF:-1 tvg-id="" tvg-name="河南电视剧频道" tvg-logo="" group-title="河南",河南电视剧频道
+http://1.192.242.60:8188/rtp/239.16.20.167:11670
+#EXTINF:-1 tvg-id="" tvg-name="河南电视剧频道" tvg-logo="" group-title="河南",河南电视剧频道
+http://171.8.138.91:8800/rtp/239.16.20.167:11670
+#EXTINF:-1 tvg-id="" tvg-name="河南电视剧频道" tvg-logo="" group-title="河南",河南电视剧频道
+http://42.237.212.187:4022/rtp/225.1.4.55:1084
 #EXTINF:-1 tvg-id="" tvg-name="河南睛彩中原" tvg-logo="" group-title="河南",河南睛彩中原
 http://1.192.242.60:8188/rtp/239.16.20.122:11220
 #EXTINF:-1 tvg-id="" tvg-name="河南睛彩中原" tvg-logo="" group-title="河南",河南睛彩中原
@@ -12468,12 +12456,6 @@ http://171.8.138.91:8800/rtp/239.16.20.197:11970
 #EXTINF:-1 tvg-id="" tvg-name="河南都市" tvg-logo="" group-title="河南",河南都市
 http://129.204.52.87:1800/hntv-141
 #EXTINF:-1 tvg-id="" tvg-name="河南都市" tvg-logo="" group-title="河南",河南都市
-http://1.192.242.60:8188/rtp/239.16.20.164:11640
-#EXTINF:-1 tvg-id="" tvg-name="河南都市" tvg-logo="" group-title="河南",河南都市
-http://171.8.138.91:8800/rtp/239.16.20.164:11640
-#EXTINF:-1 tvg-id="" tvg-name="河南都市" tvg-logo="" group-title="河南",河南都市
-http://42.237.212.187:4022/rtp/225.1.4.52:1081
-#EXTINF:-1 tvg-id="" tvg-name="河南都市" tvg-logo="" group-title="河南",河南都市
 http://www.siyao.xin:4000/rtp/225.1.4.52:1081
 #EXTINF:-1 tvg-id="" tvg-name="河南都市" tvg-logo="" group-title="河南",河南都市
 http://222.89.19.132:808/hls/17/index.m3u8
@@ -12488,9 +12470,17 @@ http://123.207.224.130:123/henan/henan.php?id=hnds
 #EXTINF:-1 tvg-id="" tvg-name="河南都市" tvg-logo="" group-title="河南",河南都市
 http://1.94.31.214/php/hntv.php?id=hnds
 #EXTINF:-1 tvg-id="" tvg-name="河南都市" tvg-logo="" group-title="河南",河南都市
-http://tvcdn.stream3.hndt.com/tv/65c3fbc5017e1000fde13faa00000000_transios/playlist.m3u8?wsSecret=04abb940235e58fb3780f3aeceadc1de&wsTime=1796731434
-#EXTINF:-1 group-title="CHC",CHC
-#EXTGRP:CHC
+http://222.89.19.16:808/hls/17/index.m3u8
+#EXTINF:-1 tvg-id="" tvg-name="河南都市" tvg-logo="" group-title="河南",河南都市
+http://tvcdn.stream3.hndt.com/tv/65c3fbc5017e1000fde13faa00000000_transios/playlist.m3u8?wsSecret=d04f51bd05ce1d1278aa6d467b19e3cf&wsTime=1796814241
+#EXTINF:-1 tvg-id="" tvg-name="河南都市" tvg-logo="" group-title="河南",河南都市
+http://121.199.48.54/live1/hatv.m3u8?id=hatv2&usign=FW9rmI3xMikxHxFuRXWoNA
+#EXTINF:-1 tvg-id="" tvg-name="河南都市频道" tvg-logo="" group-title="河南",河南都市频道
+http://1.192.242.60:8188/rtp/239.16.20.164:11640
+#EXTINF:-1 tvg-id="" tvg-name="河南都市频道" tvg-logo="" group-title="河南",河南都市频道
+http://171.8.138.91:8800/rtp/239.16.20.164:11640
+#EXTINF:-1 tvg-id="" tvg-name="河南都市频道" tvg-logo="" group-title="河南",河南都市频道
+http://42.237.212.187:4022/rtp/225.1.4.52:1081
 #EXTINF:-1 tvg-id="" tvg-name="CHC电影" tvg-logo="" group-title="CHC",CHC电影
 http://171.119.204.48:6000/rtp/226.0.2.93:8004
 #EXTINF:-1 tvg-id="" tvg-name="CHC电影" tvg-logo="" group-title="CHC",CHC电影
@@ -12692,7 +12682,7 @@ http://xch819.cn:7788/952383261
 #EXTINF:-1 tvg-id="CHC影迷电影" tvg-name="CHC影迷电影" tvg-logo="" group-title="CHC",CHC影迷电影
 https://iptv.raind.fun/952383261
 #EXTINF:-1 tvg-id="CHC影迷电影" tvg-name="CHC影迷电影" tvg-logo="" group-title="CHC",CHC影迷电影
-http://114.228.118.207:7788/952383261
+http://121.29.157.210:7788/952383261
 #EXTINF:-1 tvg-id="CHC影迷电影" tvg-name="CHC影迷电影" tvg-logo="" group-title="CHC",CHC影迷电影
 http://116.233.67.80:8899/rtp/233.18.204.175:5140
 #EXTINF:-1 tvg-id="CHC影迷电影" tvg-name="CHC影迷电影" tvg-logo="" group-title="CHC",CHC影迷电影
@@ -12703,8 +12693,6 @@ http://60.30.67.44:8834/rtp/225.1.1.214:5002
 http://59.174.163.151:4022/rtp/239.69.1.241:11088
 #EXTINF:-1 tvg-id="CHC动作电影" tvg-name="CHC动作电影" tvg-logo="" group-title="CHC",CHC动作电影
 http://59.174.163.151:4022/rtp/239.69.1.242:11094
-#EXTINF:-1 group-title="广播",广播
-#EXTGRP:广播
 #EXTINF:-1 tvg-id="" tvg-name="BBS佛教广播" tvg-logo="" group-title="广播",BBS佛教广播
 http://bbstv.clouducs.com:1935/bbstv-live/livestream/chunklist_w1403706733.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="FMHMOVIES" tvg-logo="" group-title="广播",FMHMOVIES
@@ -12865,8 +12853,6 @@ http://bbstv.clouducs.com:1935/bbstv-live/livestream/chunklist_w1403706733.m3u8
 http://180.213.170.24:8188/rtp/239.5.0.121:5000
 #EXTINF:-1 tvg-id="" tvg-name="音乐调频广播" tvg-logo="" group-title="广播",音乐调频广播
 http://family-ph.vividnian.com:8188/udp/233.50.201.82:5140
-#EXTINF:-1 group-title="IPTV",IPTV
-#EXTGRP:IPTV
 #EXTINF:-1 tvg-id="" tvg-name="IPTV1" tvg-logo="" group-title="IPTV",IPTV1
 http://106.59.3.189:55555/udp/239.200.200.81:1234
 #EXTINF:-1 tvg-id="" tvg-name="IPTV10解密" tvg-logo="" group-title="IPTV",IPTV10解密
@@ -13369,8 +13355,6 @@ http://114.252.230.44:4022/rtp/239.3.1.70:4120
 http://112.109.206.234:9999/rtp/239.255.40.67:8208
 #EXTINF:-1 tvg-id="" tvg-name="IPTV魅力时尚" tvg-logo="" group-title="IPTV",IPTV魅力时尚
 http://183.16.200.23:55555/rtp/239.77.1.88:5146
-#EXTINF:-1 group-title="iHOT",iHOT
-#EXTGRP:iHOT
 #EXTINF:-1 tvg-id="" tvg-name="IHOT爱体育" tvg-logo="" group-title="iHOT",IHOT爱体育
 http://171.213.222.148:4022/udp/239.93.42.19:5140
 #EXTINF:-1 tvg-id="" tvg-name="IHOT爱体育" tvg-logo="" group-title="iHOT",IHOT爱体育
@@ -13489,8 +13473,6 @@ http://171.213.240.174:8188/udp/239.93.42.11:5140
 http://171.213.240.182:8188/udp/239.93.42.11:5140
 #EXTINF:-1 tvg-id="" tvg-name="IHOT爱院线" tvg-logo="" group-title="iHOT",IHOT爱院线
 http://www.893224162.xyz:8188/udp/239.94.1.132:5140
-#EXTINF:-1 group-title="BesTV",BesTV
-#EXTGRP:BesTV
 #EXTINF:-1 tvg-id="" tvg-name="BESTV" tvg-logo="" group-title="BesTV",BESTV
 http://gslbserv.itv.cmvideo.cn:80/1.m3u8?channel-id=bestzb&Contentid=5000000001000002898&livemode=1&stbId=yu&mode=1&$4M
 #EXTINF:-1 tvg-id="" tvg-name="BESTV" tvg-logo="" group-title="BesTV",BESTV
@@ -13609,8 +13591,6 @@ http://171.213.222.148:4022/udp/239.93.0.146:5140
 http://171.213.240.174:8188/udp/239.93.0.146:5140
 #EXTINF:-1 tvg-id="" tvg-name="百视通青春动漫" tvg-logo="" group-title="BesTV",百视通青春动漫
 http://171.213.240.182:8188/udp/239.93.0.146:5140
-#EXTINF:-1 group-title="华数",华数
-#EXTGRP:华数
 #EXTINF:-1 tvg-id="" tvg-name="HUASHU" tvg-logo="" group-title="华数",HUASHU
 http://125.67.190.113:8100/rtp/239.93.5.246:8106
 #EXTINF:-1 tvg-id="" tvg-name="华数4K电影" tvg-logo="" group-title="华数",华数4K电影
@@ -13955,8 +13935,6 @@ http://111.196.134.194:20000/rtp/239.3.1.196:9012$北京联通21
 http://114.254.36.150:8888/rtp/239.3.1.196:9012$北京联通31
 #EXTINF:-1 tvg-id="" tvg-name="华数魅力时尚" tvg-logo="" group-title="华数",华数魅力时尚
 http://123.117.173.7:8118/rtp/239.3.1.196:9012
-#EXTINF:-1 group-title="NewTV",NewTV
-#EXTGRP:NewTV
 #EXTINF:-1 tvg-id="" tvg-name="NEWTV" tvg-logo="" group-title="NewTV",NEWTV
 https://1409502578.rsc.cdn77.org/live/stream-1/chunklist.m3u8
 #EXTINF:-1 tvg-id="" tvg-name="NEWTV东北热剧" tvg-logo="" group-title="NewTV",NEWTV东北热剧
@@ -14123,18 +14101,31 @@ http://gslbserv.itv.cmvideo.cn:80/1.m3u8?channel-id=FifastbLive&Contentid=500000
 http://gslbserv.itv.cmvideo.cn:80/1.m3u8?channel-id=FifastbLive&Contentid=6497762188035533951&livemode=1&stbId=yu&mode=1&$4M
 #EXTINF:-1 tvg-id="" tvg-name="NEWTV黑莓动画" tvg-logo="" group-title="NewTV",NEWTV黑莓动画
 http://gslbserv.itv.cmvideo.cn:80/1.m3u8?channel-id=FifastbLive&Contentid=1000000004000021734&livemode=1&stbId=yu&mode=1&$4M
-#updated: 2026-12-10 15:42
-#ysp0|2026-12-10 15:42|4K|在线
-#ysp1|2026-12-10 15:42|1080|在线
-#ysp2|2026-12-10 15:42|-|离线
-#ysp3|2026-12-10 15:42|1080|在线
-#jsnzkpg|2026-12-10 15:42|4K|在线
-#iptvz|2026-12-09 18:07|1080|在线
-#kakaxi|2026-12-10 09:00|1080|在线
-#zzf520|2026-12-04 10:41|1080|在线
-#vbskycn|2026-12-10 12:11|4K|在线
-#CCSH|2026-12-09 12:23|4K|在线
-#TianmuTNT|2026-12-10 13:52|1080|在线
-#YueChan|2026-12-09 19:32|1080|在线
-#cs3306|2026-12-10 03:41|4K|在线
-#jn950|2026-12-10 15:14|4K|在线
+#EXTINF:-1 tvg-id="" tvg-name="ysp0|2026-12-10 16:53|4K|在线" tvg-logo="" group-title="20261210  16:53",
+
+#EXTINF:-1 tvg-id="" tvg-name="ysp1|2026-12-10 16:53|1080|在线" tvg-logo="" group-title="20261210  16:53",
+
+#EXTINF:-1 tvg-id="" tvg-name="ysp2|2026-12-10 16:53|-|离线" tvg-logo="" group-title="20261210  16:53",
+
+#EXTINF:-1 tvg-id="" tvg-name="ysp3|2026-12-10 16:53|1080|在线" tvg-logo="" group-title="20261210  16:53",
+
+#EXTINF:-1 tvg-id="" tvg-name="jsnzkpg|2026-12-10 16:53|4K|在线" tvg-logo="" group-title="20261210  16:53",
+
+#EXTINF:-1 tvg-id="" tvg-name="iptvz|2026-12-09 18:07|1080|在线" tvg-logo="" group-title="20261210  16:53",
+
+#EXTINF:-1 tvg-id="" tvg-name="kakaxi|2026-12-10 09:00|1080|在线" tvg-logo="" group-title="20261210  16:53",
+
+#EXTINF:-1 tvg-id="" tvg-name="zzf520|2026-12-04 10:41|1080|在线" tvg-logo="" group-title="20261210  16:53",
+
+#EXTINF:-1 tvg-id="" tvg-name="vbskycn|2026-12-10 12:11|4K|在线" tvg-logo="" group-title="20261210  16:53",
+
+#EXTINF:-1 tvg-id="" tvg-name="CCSH|2026-12-10 16:38|4K|在线" tvg-logo="" group-title="20261210  16:53",
+
+#EXTINF:-1 tvg-id="" tvg-name="TianmuTNT|2026-12-10 13:52|1080|在线" tvg-logo="" group-title="20261210  16:53",
+
+#EXTINF:-1 tvg-id="" tvg-name="YueChan|2026-12-09 19:32|1080|在线" tvg-logo="" group-title="20261210  16:53",
+
+#EXTINF:-1 tvg-id="" tvg-name="cs3306|2026-12-10 03:41|4K|在线" tvg-logo="" group-title="20261210  16:53",
+
+#EXTINF:-1 tvg-id="" tvg-name="jn950|2026-12-10 15:14|4K|在线" tvg-logo="" group-title="20261210  16:53",
+
