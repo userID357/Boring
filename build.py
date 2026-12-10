@@ -114,7 +114,9 @@ def base_norm(raw):
 
     s = re.sub(r"^(CCTV16)奥林匹克(4K|8K)?$", r"\1\2", s)
 
-    if re.search(r"^(梨园|武术世界|文物宝库)$", s):
+    # 河南组归一：裸名保持；带河南的保留"频道/卫视"原字，不剥尾巴
+    HENAN_BARE = {"梨园", "武术世界", "文物宝库"}
+    if s in HENAN_BARE:
         return s
     if "河南" in s:
         s = re.sub(r"^河南广播电视台", "河南", s)
@@ -162,14 +164,16 @@ def norm_name(raw):
 
 def epg_match_key(name):
     s = norm_name(name)
-    if s.startswith("CCTV4K") or s.startswith("CCTV8K"):
-        return s
-    s = re.sub(r"\s*(4K|8K)$", "", s)
-    s = s.replace(" ", "")
-    s = re.sub(r"(4K|8K)$", "", s)
+    # 超高清：CCTV4K/CCTV8K 保留，其它去 4K/8K 尾 + 去空格
+    if not (s.startswith("CCTV4K") or s.startswith("CCTV8K")):
+        s = re.sub(r"\s*(4K|8K)$", "", s)
+        s = s.replace(" ", "")
+        s = re.sub(r"(4K|8K)$", "", s)
+    # 央视数字：CCTV风云剧场 -> 风云剧场（保护 CCTV+数字 不剥）
     if s.startswith("CCTV") and not re.match(r"CCTV\d", s):
         s = s[4:]
     return s
+
 
 def detect_q(name, url):
     s = (name + " " + url).upper()
@@ -360,14 +364,14 @@ def fetch_epg_index(urls, timeout=20):
                 entry = {"id": cid, "display": clean[0], "names": clean}
                 for nm in clean:
                     for key in {
-                        epg_match_key(nm),
+                        epg_match_key(nm).upper(),
                         norm_name(nm).upper(),
                         nm.strip().upper(),
                         re.sub(r"[\s\-—_]", "", nm).upper(),
                         re.sub(r"(频道|台|高清|标清|HD)$", "", nm.strip()).upper(),
                     }:
                         if key:
-                            index[key] = entry   # 后写覆盖先写
+                            index.setdefault(key, entry)   # 后写覆盖先写
         except Exception:
             continue
     return index
