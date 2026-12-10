@@ -395,10 +395,6 @@ def display_name_for(ch):
         if k in EPG_INDEX:
             return EPG_INDEX[k]["display"], EPG_INDEX[k]["id"]
     return fallback, ""
-    HENAN_HUACHENG_BARE = {"梨园", "武术世界", "文物宝库"}
-    HENAN_OWN_BARE = {"国学", "睛彩中原", "移动戏曲", "乡村频道","中华功夫", "收藏天下", "移动电视",
-    }
-    HENAN_BARE = HENAN_HUACHENG_BARE | HENAN_OWN_BARE
 
 def classify(ch):
     raw = ch["raw_name"]
@@ -565,6 +561,10 @@ def main():
 
     buckets = {g: [] for g in GROUP_ORDER}
     for ch in channels:
+      HENAN_HUACHENG_BARE = {"梨园", "武术世界", "文物宝库"}
+      HENAN_OWN_BARE = {"国学", "睛彩中原", "移动戏曲", "乡村频道","中华功夫", "收藏天下", "移动电视",
+      }
+      HENAN_BARE = HENAN_HUACHENG_BARE | HENAN_OWN_BARE
         g = classify(ch)
         if g:
             buckets[g].append(ch)
