@@ -1,4 +1,4 @@
 https://github.com/suzukua/epg/raw/hidden/t.xml
 https://github.com/kuke31/xmlgz/raw/main/all.xml
-http://epg.51zmt.top:8000/
-e.xml
+http://epg.51zmt.top:8000/e.xml
+https://github.com/kakaxi-1/IPTV/raw/main/epg.xml
