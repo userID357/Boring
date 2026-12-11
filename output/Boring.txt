@@ -7059,7 +7059,7 @@ NEWTV青春动漫,http://gslbserv.itv.cmvideo.cn:80/1.m3u8?channel-id=FifastbLiv
 NEWTV黑莓动画,http://gslbserv.itv.cmvideo.cn:80/1.m3u8?channel-id=FifastbLive&Contentid=6497762188035533951&livemode=1&stbId=yu&mode=1&$4M
 NEWTV黑莓动画,http://gslbserv.itv.cmvideo.cn:80/1.m3u8?channel-id=FifastbLive&Contentid=1000000004000021734&livemode=1&stbId=yu&mode=1&$4M
 
-2026-12-11 06:26,#genre#
+2026-12-11 08:29,#genre#
 ysp0|2026-12-11 06:26|4K|在线,
 ysp1|2026-12-11 06:26|1080|在线,
 ysp2|2026-12-11 06:26|-|离线,
