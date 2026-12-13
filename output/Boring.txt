@@ -6773,16 +6773,16 @@ NEWTV青春动漫,http://gslbserv.itv.cmvideo.cn:80/1.m3u8?channel-id=FifastbLiv
 NEWTV黑莓动画,http://gslbserv.itv.cmvideo.cn:80/1.m3u8?channel-id=FifastbLive&Contentid=6497762188035533951&livemode=1&stbId=yu&mode=1&$4M
 NEWTV黑莓动画,http://gslbserv.itv.cmvideo.cn:80/1.m3u8?channel-id=FifastbLive&Contentid=1000000004000021734&livemode=1&stbId=yu&mode=1&$4M
 
-2026-12-13 16:15,#genre#
-ysp0|2026-12-13 16:15|4K|在线,
+2026-12-13 16:47,#genre#
+ysp0|2026-12-13 16:47|4K|在线,
 ysp1|2026-12-13 03:00|-|离线,
 ysp2|2026-12-11 10:53|-|离线,
-jsnzkpg|2026-12-13 16:15|4K|在线,
+jsnzkpg|2026-12-13 16:47|4K|在线,
 iptvz|2026-12-12 22:48|1080|在线,
 kakaxi|2026-12-13 06:33|1080|在线,
 zzf520|2026-12-04 10:41|1080|在线,
 vbskycn|2026-12-13 12:15|4K|在线,
-CCSH|2026-12-12 18:20|4K|在线,
+CCSH|2026-12-13 16:16|4K|在线,
 TianmuTNT|2026-12-13 04:58|1080|在线,
 YueChan|2026-12-09 19:32|1080|在线,
 cs3306|2026-12-13 03:38|4K|在线,
