@@ -140,13 +140,21 @@ for line in (ROOT / "sources.txt").read_text(encoding="utf-8").splitlines():
         continue
     src_list.append({"alias": p[0].strip(), "url": p[1].strip()})
 
+print("DEBUG src_file_exists", (ROOT / "sources.txt").exists())
+print("DEBUG src_list", len(src_list), [s["alias"] for s in src_list[:5]])
+if not src_list:
+    print("DEBUG !! sources.txt 空或分隔符不是真TAB，检查根目录下 sources.txt")
+
 # ---------- 拉订阅合并频道 ----------
 raw_channels = []
 for s in src_list:
     try:
         text = fetch(s["url"]).decode("utf-8", "ignore")
-    except Exception:
+        print("DEBUG fetch OK", s["alias"], "len=", len(text), "head=", repr(text[:60]))
+    except Exception as e:
+        print("DEBUG fetch FAIL", s["alias"], repr(e))
         continue
+
     pending = None
     for ln in text.splitlines():
         ln = ln.strip()
@@ -172,6 +180,12 @@ for s in src_list:
         if url.startswith("http") or url.startswith("rtmp"):
             raw_channels.append({"src": s["alias"], "tag": tag, "url": url})
 
+print("DEBUG raw", len(raw_channels))
+if raw_channels:
+    r = raw_channels[0]
+    print("DEBUG sample", r["src"], repr(r["tag"]), repr(r["url"][:60]), "->", repr(norm_name(r["tag"])))
+else:
+    print("DEBUG !! raw=0：订阅拉到了但没切出 http/rtmp 行，检查 m3u/txt 格式")
 # ---------- 过滤归一分组 ----------
 items = []
 for r in raw_channels:
@@ -186,6 +200,10 @@ for r in raw_channels:
     items.append({"src": r["src"], "tag": r["tag"], "ch": ch, "url": r["url"], "grp": grp})
 
 stamp = bj()
+
+print("DEBUG kept", len(items), "white_hit", len([i for i in items]), "name_blk_size", len(name_blk))
+if raw_channels and not items:
+    print("DEBUG !! raw有但kept=0：全被 黑名单/链接黑名单/白名单未命中 干掉，看 o.txt 第3列归一名")
 
 # ---------- o.txt（带归一名列，方便排查） ----------
 o = [f"# 原始合并 o.txt  {stamp}  源={len(src_list)} 频道行={len(raw_channels)}"]
