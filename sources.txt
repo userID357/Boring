@@ -1,7 +1,7 @@
-xymm(ysp) http://129.204.52.87:1800/
-iptvz https://github.com/q1017673817/iptvz/raw/main/zubo_all.txt
-jsnzkpg https://iptv.445569.xyz/live.m3u
-jn950 https://github.com/jn950/live/raw/main/tv/pllive.txt
-CCSH https://github.com/CCSH/IPTV/raw/main/live.txt
-vbskycn https://github.com/vbskycn/iptv/raw/master/tv/iptv4.txt
-cs3306 https://github.com/cs3306/IPTV-Sources/raw/main/data/output/iptv_collection.m3u
+xymm(ysp)<TAB>http://129.204.52.87:1800/
+iptvz<TAB>https://github.com/q1017673817/iptvz/raw/main/zubo_all.txt
+jsnzkpg<TAB>https://iptv.445569.xyz/live.m3u
+jn950<TAB>https://github.com/jn950/live/raw/main/tv/pllive.txt
+CCSH<TAB>https://github.com/CCSH/IPTV/raw/main/live.txt
+vbskycn<TAB>https://github.com/vbskycn/iptv/raw/master/tv/iptv4.txt
+cs3306<TAB>https://github.com/cs3306/IPTV-Sources/raw/main/data/output/iptv_collection.m3u
