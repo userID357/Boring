@@ -79,23 +79,18 @@ for k, v in epg_auto.items():
 def norm_name(s):
     s = s.strip()
     ck = clean(s)
-    # 1 EPG 原样
     if s in epg_auto:
         return epg_auto[s]
-    # 2 EPG 清洗
     if ck in epg_clean:
         return epg_clean[ck]
-    # 3 normalize.txt 字面替换（文件基本空）
     for a, b in norm:
         if a in s:
             s = s.replace(a, b)
     ck2 = clean(s)
-    # 4 回查 EPG
     if s in epg_auto:
         return epg_auto[s]
     if ck2 in epg_clean:
         return epg_clean[ck2]
-    # 5 手动 alias.json 最后兜底
     if s in alias:
         return alias[s]
     if ck2 in clean_alias_map:
@@ -117,10 +112,8 @@ def link_bad(u):
         return True
     if re.search(r'(720|640|480|360)[p_i]*\b', u):
         return True
-    # IPv6 字面量：http://[::1]/ 、https://[2400:...]:80/x
     if '[' in u and ']' in u and re.search(r'\[[0-9a-f:.]+\]', u):
         return True
-    # 裸 IPv6 主机（没方括号但含多个冒号且像 IPv6）
     if re.search(r'://[0-9a-f]*:[0-9a-f]*:[0-9a-f:]', u):
         return True
     return False
@@ -137,7 +130,7 @@ def src_status(url):
     state[url] = {"hash": h, "t": bj()}
     return "未知" if prev is None else "在线"
 
-# ---------- 订阅清单 ----------
+# ---------- 订阅清单（根 sources.txt，真 TAB 分隔） ----------
 src_list = []
 for line in (ROOT / "sources.txt").read_text(encoding="utf-8").splitlines():
     if not line.strip() or line.startswith("#"):
@@ -179,16 +172,11 @@ for s in src_list:
         if url.startswith("http") or url.startswith("rtmp"):
             raw_channels.append({"src": s["alias"], "tag": tag, "url": url})
 
-print("DEBUG raw", len(raw_channels))
-for r in raw_channels[:5]:
-    print("  ", r["src"], repr(r["tag"]), repr(r["url"][:60]), "->", repr(norm_name(r["tag"])))
-
-
 # ---------- 过滤归一分组 ----------
 items = []
 for r in raw_channels:
     ch = norm_name(r["tag"])
-    if ch in name_blk or any(b in ch for b in name_blk):
+    if any(b in ch for b in name_blk):
         continue
     if link_bad(r["url"]):
         continue
@@ -199,24 +187,24 @@ for r in raw_channels:
 
 stamp = bj()
 
-# ---------- o.txt 原始合并 ----------
+# ---------- o.txt（带归一名列，方便排查） ----------
 o = [f"# 原始合并 o.txt  {stamp}  源={len(src_list)} 频道行={len(raw_channels)}"]
 for r in raw_channels:
-    o.append(f"{r['src']}\t{r['tag']}\t{r['url']}")
+    o.append(f"{r['src']}\t{r['tag']}\t{norm_name(r['tag'])}\t{r['url']}")
 (OUT / "o.txt").write_text("\n".join(o), encoding="utf-8")
 
 # ---------- Boring.txt 重排+状态区 ----------
-go   = L("group_order.txt")
-uh   = L("uhdt_order.txt")
-sat  = L("satellite_order.txt")
-hn   = L("henan_order.txt")
+go  = L("group_order.txt")
+uh  = L("uhdt_order.txt")
+sat = L("satellite_order.txt")
+hn  = L("henan_order.txt")
 
 def sort_key(it):
     g = go.index(it["grp"]) if it["grp"] in go else 99
     c = it["ch"]
-    if   it["grp"] == "超高清": s = uh.index(c)   if c in uh   else 99
-    elif it["grp"] == "卫视":   s = sat.index(c)  if c in sat  else 99
-    elif it["grp"] == "河南":   s = hn.index(c)   if c in hn   else 99
+    if   it["grp"] == "超高清": s = uh.index(c)  if c in uh  else 99
+    elif it["grp"] == "卫视":   s = sat.index(c) if c in sat else 99
+    elif it["grp"] == "河南":   s = hn.index(c)  if c in hn  else 99
     else: s = 0
     return (g, s, c)
 
