@@ -117,6 +117,12 @@ def link_bad(u):
         return True
     if re.search(r'(720|640|480|360)[p_i]*\b', u):
         return True
+    # IPv6 字面量：http://[::1]/ 、https://[2400:...]:80/x
+    if '[' in u and ']' in u and re.search(r'\[[0-9a-f:.]+\]', u):
+        return True
+    # 裸 IPv6 主机（没方括号但含多个冒号且像 IPv6）
+    if re.search(r'://[0-9a-f]*:[0-9a-f]*:[0-9a-f:]', u):
+        return True
     return False
 
 # ---------- 状态（只管 sources 订阅） ----------
