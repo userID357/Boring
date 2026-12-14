@@ -130,15 +130,21 @@ def src_status(url):
     state[url] = {"hash": h, "t": bj()}
     return "未知" if prev is None else "在线"
 
-# ---------- 订阅清单（根 sources.txt，真 TAB 分隔） ----------
+# ---------- 订阅清单（根 sources.txt） ----------
 src_list = []
 for line in (ROOT / "sources.txt").read_text(encoding="utf-8").splitlines():
     if not line.strip() or line.startswith("#"):
         continue
-    p = line.split("\t")
-    if len(p) < 2:
+    # 兼容：真TAB / 多个空格 / 全角空格 分隔，取“第一段”和“最后一段(http开头)”
+    parts = re.split(r'[\t\u3000]+|\s{1,}', line.strip(), maxsplit=1)
+    if len(parts) < 2:
         continue
-    src_list.append({"alias": p[0].strip(), "url": p[1].strip()})
+    alias = parts[0].strip()
+    url = parts[1].strip()
+    if not url.lower().startswith(("http", "rtmp")):
+        continue
+    src_list.append({"alias": alias, "url": url})
+
 
 print("DEBUG src_file_exists", (ROOT / "sources.txt").exists())
 print("DEBUG src_list", len(src_list), [s["alias"] for s in src_list[:5]])
