@@ -179,6 +179,11 @@ for s in src_list:
         if url.startswith("http") or url.startswith("rtmp"):
             raw_channels.append({"src": s["alias"], "tag": tag, "url": url})
 
+print("DEBUG raw", len(raw_channels))
+for r in raw_channels[:5]:
+    print("  ", r["src"], repr(r["tag"]), repr(r["url"][:60]), "->", repr(norm_name(r["tag"])))
+
+
 # ---------- 过滤归一分组 ----------
 items = []
 for r in raw_channels:
