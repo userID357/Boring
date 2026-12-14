@@ -41,8 +41,14 @@ def clean(s):
 alias = json.loads((ROOT / "alias.json").read_text(encoding="utf-8")) if (ROOT / "alias.json").exists() else {}
 norm = []
 for x in L("normalize.txt"):
+    if "=>" not in x:
+        continue
     a, b = x.split("=>", 1)
     norm.append((a.strip(), b.strip()))
+
+clean_alias_map = {}
+for k, v in alias.items():
+    clean_alias_map.setdefault(clean(k), v)
 
 # ---------- EPG 自动层（先查） ----------
 epg_auto = {}
@@ -51,7 +57,7 @@ for ux in L("epg_sources.txt"):
         continue
     try:
         raw = fetch(ux, 10)
-        if raw[:1] == b'\xef\xbb\xbf':
+        if raw[:3] == b'\xef\xbb\xbf':
             raw = raw[3:]
         root = ET.fromstring(raw.decode("utf-8", "ignore"))
         for ch in root.findall("channel"):
@@ -70,10 +76,6 @@ epg_clean = {}
 for k, v in epg_auto.items():
     epg_clean.setdefault(clean(k), v)
 
-clean_alias_map = {}
-for k, v in alias.items():
-    clean_alias_map.setdefault(clean(k), v)
-
 def norm_name(s):
     s = s.strip()
     ck = clean(s)
@@ -83,17 +85,17 @@ def norm_name(s):
     # 2 EPG 清洗
     if ck in epg_clean:
         return epg_clean[ck]
-    # 3 normalize 替换
+    # 3 normalize.txt 字面替换（文件基本空）
     for a, b in norm:
         if a in s:
             s = s.replace(a, b)
     ck2 = clean(s)
-    # 4 替换后回查 EPG
+    # 4 回查 EPG
     if s in epg_auto:
         return epg_auto[s]
     if ck2 in epg_clean:
         return epg_clean[ck2]
-    # 5 手动 alias 最后兜底
+    # 5 手动 alias.json 最后兜底
     if s in alias:
         return alias[s]
     if ck2 in clean_alias_map:
@@ -175,7 +177,9 @@ for s in src_list:
 items = []
 for r in raw_channels:
     ch = norm_name(r["tag"])
-    if ch in name_blk or link_bad(r["url"]):
+    if ch in name_blk or any(b in ch for b in name_blk):
+        continue
+    if link_bad(r["url"]):
         continue
     grp = white.get(ch)
     if not grp:
@@ -195,7 +199,6 @@ go   = L("group_order.txt")
 uh   = L("uhdt_order.txt")
 sat  = L("satellite_order.txt")
 hn   = L("henan_order.txt")
-iptv = L("iptv_order.txt")
 
 def sort_key(it):
     g = go.index(it["grp"]) if it["grp"] in go else 99
@@ -203,7 +206,6 @@ def sort_key(it):
     if   it["grp"] == "超高清": s = uh.index(c)   if c in uh   else 99
     elif it["grp"] == "卫视":   s = sat.index(c)  if c in sat  else 99
     elif it["grp"] == "河南":   s = hn.index(c)   if c in hn   else 99
-    elif it["grp"] == "IPTV":   s = iptv.index(c) if c in iptv else 99
     else: s = 0
     return (g, s, c)
 
