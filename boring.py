@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import re, json, gzip, hashlib, urllib.request, urllib.error
+import re, json, gzip, hashlib, urllib.request, urllib.error, urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -77,7 +77,9 @@ for k, v in epg_auto.items():
     epg_clean.setdefault(clean(k), v)
 
 def norm_name(s):
-    s = s.strip()
+    if isinstance(s, list):
+        s = s[0] if s else ""
+    s = str(s).strip()
     ck = clean(s)
     if s in epg_auto:
         return epg_auto[s]
@@ -92,14 +94,15 @@ def norm_name(s):
     if ck2 in epg_clean:
         return epg_clean[ck2]
     if s in alias:
-        return alias[s]
+        v = alias[s]
+        return v[0] if isinstance(v, list) and v else v
     if ck2 in clean_alias_map:
-        return clean_alias_map[ck2]
+        v = clean_alias_map[ck2]
+        return v[0] if isinstance(v, list) and v else v
     return s
 
 name_blk = set(L("channel_name_blacklist.txt"))
 link_blk = [x.lower() for x in L("link_blacklist.txt")]
-
 white = {}
 for line in L("channel_name_whitelist.txt"):
     if "\t" not in line:
@@ -122,12 +125,35 @@ def link_bad(u):
         return True
     return False
 
-# ---------- 状态：能开=在线 / 开不了=离线；第2列=该源更新时间 ----------
+# ---------- 状态：能开=在线 / 开不了=离线 ----------
 state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
 
 def is_gh(u):
     u = u.lower()
-    return "github" in u or "raw.githubusercontent" in u
+    return "raw.githubusercontent" in u or ("github" in u and "api.github" not in u)
+
+def gh_file_push_time(url):
+    m = re.match(
+        r'https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/(?:refs/heads/[^/]+/)?(.+)',
+        url
+    )
+    if not m:
+        return ""
+    owner, repo, path = m.group(1), m.group(2), m.group(3)
+    api = (f"https://api.github.com/repos/{owner}/{repo}/commits"
+           f"?path={urllib.parse.quote(path)}&per_page=1")
+    try:
+        req = urllib.request.Request(api, headers={
+            "User-Agent": "Mozilla/5.0",
+            "Accept": "application/vnd.github+json"
+        })
+        with urllib.request.urlopen(req, timeout=6) as r:
+            data = json.loads(r.read().decode("utf-8", "ignore"))
+        if isinstance(data, list) and data:
+            return data[0]["commit"]["committer"]["date"][:31]
+    except Exception:
+        return ""
+    return ""
 
 def src_status(url):
     try:
@@ -135,15 +161,29 @@ def src_status(url):
             "User-Agent": "Mozilla/5.0", "Accept-Encoding": "identity"})
         with urllib.request.urlopen(req, timeout=6) as r:
             if r.status != 200:
-                return "离线", state.get(url, {}).get("up", "")
-            r.read(1)
-            up = (r.headers.get("Last-Modified") or "").strip()
-            if not up:
-                up = state.get(url, {}).get("up", "")
-            state[url] = {"t": bj(), "up": up[:31]}
-            return "在线", up[:31]
+                return "离线", state.get(url, {}).get("up_t", "")
+            body = r.read()
     except Exception:
-        return "离线", state.get(url, {}).get("up", "")
+        return "离线", state.get(url, {}).get("up_t", "")
+
+    prev = state.get(url, {})
+    old_hash = prev.get("hash", "")
+    old_up   = prev.get("up_t", "")
+
+    if is_gh(url):
+        up_t = gh_file_push_time(url) or old_up
+        state[url] = {"t": bj(), "hash": "", "up_t": up_t}
+        return "在线", up_t
+
+    h = hashlib.md5(body).hexdigest()
+    if not old_hash:
+        up_t = bj()
+    elif h != old_hash:
+        up_t = bj()
+    else:
+        up_t = old_up
+    state[url] = {"t": bj(), "hash": h, "up_t": up_t}
+    return "在线", up_t
 
 # ---------- 订阅清单（空格/TAB/全角空格都认） ----------
 src_list = []
@@ -201,13 +241,14 @@ if raw_channels:
     r0 = raw_channels[0]
     print("DEBUG sample", r0["src"], repr(r0["tag"]), repr(r0["url"][:60]), "->", repr(norm_name(r0["tag"])))
 
-# ---------- 过滤归一分组 ----------
+# ---------- 过滤归一分组（只有频道链接完全一样才去重） ----------
 items = []
+seen_url = set()
 drop_link = 0
 drop_white = 0
+drop_dup = 0
 for r in raw_channels:
     ch = norm_name(r["tag"])
-    # alias.json 里值误写成 list 的兜底：必须在 white.get 之前拍成字符串
     if isinstance(ch, list):
         ch = ch[0] if ch else ""
     ch = str(ch)
@@ -216,8 +257,12 @@ for r in raw_channels:
     if link_bad(r["url"]):
         drop_link += 1
         continue
+    # 只按完整 URL 去重；https://A/udp/239.1.1.1:5000 和 https://B/udp/1@239.1.1.1:5000 都留
+    if r["url"] in seen_url:
+        drop_dup += 1
+        continue
+    seen_url.add(r["url"])
     grp = white.get(ch)
-    # 白名单值误写成 list 的兜底
     if isinstance(grp, list):
         grp = grp[0] if grp else None
     if not grp:
@@ -225,8 +270,8 @@ for r in raw_channels:
         continue
     items.append({"src": r["src"], "tag": r["tag"], "ch": ch, "url": r["url"], "grp": grp})
 
-
-print("DEBUG kept", len(items), "drop_link", drop_link, "drop_white", drop_white, "name_blk", len(name_blk))
+print("DEBUG kept", len(items), "drop_link", drop_link,
+      "drop_white", drop_white, "drop_dup", drop_dup, "name_blk", len(name_blk))
 if raw_channels and not items:
     print("DEBUG !! raw有但kept=0：看 o.txt 第3列归一名 vs 白名单键，或 link_blacklist 误杀")
 
@@ -244,20 +289,14 @@ uh  = L("uhdt_order.txt")
 sat = L("satellite_order.txt")
 hn  = L("henan_order.txt")
 
-def cctv_num(c):
-    m = re.match(r'^CCTV(\d+)', c)
-    return int(m.group(1)) if m else 999
-
 def sort_key(it):
     g = go.index(it["grp"]) if it["grp"] in go else 99
     c = it["ch"]
     if   it["grp"] == "超高清": s = uh.index(c)  if c in uh  else 99
-    elif it["grp"] == "央视":   s = cctv_num(c)
     elif it["grp"] == "卫视":   s = sat.index(c) if c in sat else 99
     elif it["grp"] == "河南":   s = hn.index(c)  if c in hn  else 99
     else: s = 0
     return (g, s, c)
-
 
 items.sort(key=sort_key)
 
@@ -270,10 +309,10 @@ for it in items:
     b.append(f"{it['ch']},{it['url']}")
 
 b.append("")
-b.append(f"{stamp},#genre#")
+b.append("源状态,#genre#")
 for s in src_list:
-    st, up = src_status(s["url"])
-    b.append(f"{s['alias']}|{up}|{st}|")
+    st, up_t = src_status(s["url"])
+    b.append(f"{s['alias']} {st} 源更新:{up_t or '-'},dummy://status")
 (OUT / "Boring.txt").write_text("\n".join(b), encoding="utf-8")
 
 STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
