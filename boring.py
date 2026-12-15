@@ -244,14 +244,20 @@ uh  = L("uhdt_order.txt")
 sat = L("satellite_order.txt")
 hn  = L("henan_order.txt")
 
+def cctv_num(c):
+    m = re.match(r'^CCTV(\d+)', c)
+    return int(m.group(1)) if m else 999
+
 def sort_key(it):
     g = go.index(it["grp"]) if it["grp"] in go else 99
     c = it["ch"]
     if   it["grp"] == "超高清": s = uh.index(c)  if c in uh  else 99
+    elif it["grp"] == "央视":   s = cctv_num(c)
     elif it["grp"] == "卫视":   s = sat.index(c) if c in sat else 99
     elif it["grp"] == "河南":   s = hn.index(c)  if c in hn  else 99
     else: s = 0
     return (g, s, c)
+
 
 items.sort(key=sort_key)
 
