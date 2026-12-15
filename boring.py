@@ -200,10 +200,18 @@ for r in raw_channels:
         continue
     if link_bad(r["url"]):
         continue
-    grp = white.get(ch)
-    if not grp:
-        continue
-    items.append({"src": r["src"], "tag": r["tag"], "ch": ch, "url": r["url"], "grp": grp})
+
+    for k in white.keys():
+        if not isinstance(k, str):
+            print(f"DEBUG bad key: {k} type={type(k)}")
+
+    # 防御 white 键异常，确保 ch 是字符串
+    try:
+        grp = white.get(str(ch))
+    except TypeError:
+        grp = None
+# 如果 white 本身有列表键，上面仍可能崩，需清理 white
+
 
 stamp = bj()
 
