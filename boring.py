@@ -50,7 +50,7 @@ clean_alias_map = {}
 for k, v in alias.items():
     clean_alias_map.setdefault(clean(k), v)
 
-# ---------- EPG 自动层（先查） ----------
+# ---------- EPG 自动层 ----------
 epg_auto = {}
 for ux in L("epg_sources.txt"):
     if not ux.lower().startswith("http"):
@@ -104,7 +104,7 @@ for line in L("channel_name_whitelist.txt"):
     if "\t" not in line:
         continue
     c, g = line.split("\t", 1)
-    white[norm_name(c)] = g.strip()
+    white[norm_name(c.strip())] = g.strip()
 
 def link_bad(u):
     u = u.lower()
@@ -118,38 +118,45 @@ def link_bad(u):
         return True
     return False
 
-# ---------- 状态（只管 sources 订阅） ----------
+# ---------- 状态：能开=在线 / 开不了=离线；第2列=该源更新时间 ----------
 state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
+
+def is_gh(u):
+    u = u.lower()
+    return "github" in u or "raw.githubusercontent" in u
 
 def src_status(url):
     try:
-        h = hashlib.md5(fetch(url, 6)).hexdigest()
+        req = urllib.request.Request(url, headers={
+            "User-Agent": "Mozilla/5.0", "Accept-Encoding": "identity"})
+        with urllib.request.urlopen(req, timeout=6) as r:
+            if r.status != 200:
+                return "离线", state.get(url, {}).get("up", "")
+            r.read(1)
+            up = (r.headers.get("Last-Modified") or "").strip()
+            if not up:
+                up = state.get(url, {}).get("up", "")
+            state[url] = {"t": bj(), "up": up[:31]}
+            return "在线", up[:31]
     except Exception:
-        return "离线"
-    prev = state.get(url)
-    state[url] = {"hash": h, "t": bj()}
-    return "未知" if prev is None else "在线"
+        return "离线", state.get(url, {}).get("up", "")
 
-# ---------- 订阅清单（根 sources.txt） ----------
+# ---------- 订阅清单（空格/TAB/全角空格都认） ----------
 src_list = []
 for line in (ROOT / "sources.txt").read_text(encoding="utf-8").splitlines():
     if not line.strip() or line.startswith("#"):
         continue
-    # 兼容：真TAB / 多个空格 / 全角空格 分隔，取“第一段”和“最后一段(http开头)”
-    parts = re.split(r'[\t\u3000]+|\s{1,}', line.strip(), maxsplit=1)
+    parts = re.split(r'[\t\u3000]+|\s+', line.strip(), maxsplit=1)
     if len(parts) < 2:
         continue
-    alias = parts[0].strip()
+    alias_name = parts[0].strip()
     url = parts[1].strip()
     if not url.lower().startswith(("http", "rtmp")):
         continue
-    src_list.append({"alias": alias, "url": url})
-
+    src_list.append({"alias": alias_name, "url": url})
 
 print("DEBUG src_file_exists", (ROOT / "sources.txt").exists())
 print("DEBUG src_list", len(src_list), [s["alias"] for s in src_list[:5]])
-if not src_list:
-    print("DEBUG !! sources.txt 空或分隔符不是真TAB，检查根目录下 sources.txt")
 
 # ---------- 拉订阅合并频道 ----------
 raw_channels = []
@@ -160,7 +167,6 @@ for s in src_list:
     except Exception as e:
         print("DEBUG fetch FAIL", s["alias"], repr(e))
         continue
-
     pending = None
     for ln in text.splitlines():
         ln = ln.strip()
@@ -188,38 +194,33 @@ for s in src_list:
 
 print("DEBUG raw", len(raw_channels))
 if raw_channels:
-    r = raw_channels[0]
-    print("DEBUG sample", r["src"], repr(r["tag"]), repr(r["url"][:60]), "->", repr(norm_name(r["tag"])))
-else:
-    print("DEBUG !! raw=0：订阅拉到了但没切出 http/rtmp 行，检查 m3u/txt 格式")
+    r0 = raw_channels[0]
+    print("DEBUG sample", r0["src"], repr(r0["tag"]), repr(r0["url"][:60]), "->", repr(norm_name(r0["tag"])))
+
 # ---------- 过滤归一分组 ----------
 items = []
+drop_link = 0
+drop_white = 0
 for r in raw_channels:
     ch = norm_name(r["tag"])
     if any(b in ch for b in name_blk):
         continue
     if link_bad(r["url"]):
+        drop_link += 1
         continue
+    grp = white.get(ch)
+    if not grp:
+        drop_white += 1
+        continue
+    items.append({"src": r["src"], "tag": r["tag"], "ch": ch, "url": r["url"], "grp": grp})
 
-    for k in white.keys():
-        if not isinstance(k, str):
-            print(f"DEBUG bad key: {k} type={type(k)}")
-
-    # 防御 white 键异常，确保 ch 是字符串
-    try:
-        grp = white.get(str(ch))
-    except TypeError:
-        grp = None
-# 如果 white 本身有列表键，上面仍可能崩，需清理 white
-
+print("DEBUG kept", len(items), "drop_link", drop_link, "drop_white", drop_white, "name_blk", len(name_blk))
+if raw_channels and not items:
+    print("DEBUG !! raw有但kept=0：看 o.txt 第3列归一名 vs 白名单键，或 link_blacklist 误杀")
 
 stamp = bj()
 
-print("DEBUG kept", len(items), "white_hit", len([i for i in items]), "name_blk_size", len(name_blk))
-if raw_channels and not items:
-    print("DEBUG !! raw有但kept=0：全被 黑名单/链接黑名单/白名单未命中 干掉，看 o.txt 第3列归一名")
-
-# ---------- o.txt（带归一名列，方便排查） ----------
+# ---------- o.txt（带归一名列） ----------
 o = [f"# 原始合并 o.txt  {stamp}  源={len(src_list)} 频道行={len(raw_channels)}"]
 for r in raw_channels:
     o.append(f"{r['src']}\t{r['tag']}\t{norm_name(r['tag'])}\t{r['url']}")
@@ -253,7 +254,8 @@ for it in items:
 b.append("")
 b.append(f"{stamp},#genre#")
 for s in src_list:
-    b.append(f"{s['alias']}|{bj()}|{src_status(s['url'])}|")
+    st, up = src_status(s["url"])
+    b.append(f"{s['alias']}|{up}|{st}|")
 (OUT / "Boring.txt").write_text("\n".join(b), encoding="utf-8")
 
 STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
