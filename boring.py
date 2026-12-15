@@ -99,12 +99,16 @@ def norm_name(s):
 
 name_blk = set(L("channel_name_blacklist.txt"))
 link_blk = [x.lower() for x in L("link_blacklist.txt")]
+
 white = {}
 for line in L("channel_name_whitelist.txt"):
     if "\t" not in line:
         continue
     c, g = line.split("\t", 1)
-    white[norm_name(c.strip())] = g.strip()
+    k = norm_name(c.strip())
+    if isinstance(k, list):
+        k = k[0] if k else ""
+    white[str(k)] = g.strip()
 
 def link_bad(u):
     u = u.lower()
@@ -203,19 +207,24 @@ drop_link = 0
 drop_white = 0
 for r in raw_channels:
     ch = norm_name(r["tag"])
+    # alias.json 里值误写成 list 的兜底：必须在 white.get 之前拍成字符串
+    if isinstance(ch, list):
+        ch = ch[0] if ch else ""
+    ch = str(ch)
     if any(b in ch for b in name_blk):
         continue
     if link_bad(r["url"]):
         drop_link += 1
         continue
     grp = white.get(ch)
-if isinstance(ch, list):
-    # 若 ch 是列表，取第一个元素或遍历匹配（按实际业务）
-    ch = ch[0] if ch else ""
-    grp = white.get(ch)
-# 或者若 white 的值可能是列表：
-  grp = white.get(ch)
-  if isinstance(grp, list): grp = grp[0]
+    # 白名单值误写成 list 的兜底
+    if isinstance(grp, list):
+        grp = grp[0] if grp else None
+    if not grp:
+        drop_white += 1
+        continue
+    items.append({"src": r["src"], "tag": r["tag"], "ch": ch, "url": r["url"], "grp": grp})
+
 
 print("DEBUG kept", len(items), "drop_link", drop_link, "drop_white", drop_white, "name_blk", len(name_blk))
 if raw_channels and not items:
