@@ -158,32 +158,42 @@ def is_gh(u):
     return "raw.githubusercontent" in u or ("github" in u and "api.github" not in u)
 
 def gh_file_push_time(url):
+    url = url.strip().split('?')[0].split('#')[0]
     m = re.match(
         r'https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/(?:refs/heads/([^/]+)/)?(.+)',
-        url
+        url, re.I
     )
     if not m:
-        return ""
+        print("DEBUG gh_no_match", url[:80]); return ""
     owner, repo, branch, path = m.group(1), m.group(2), m.group(3), m.group(4)
-    api = (f"https://api.github.com/repos/{owner}/{repo}/commits"
-           f"?path={urllib.parse.quote(path)}&per_page=1")
-    if branch:
-        api += f"&sha={urllib.parse.quote(branch)}"
-    headers = {
-        "User-Agent": "Mozilla/5.0",
-        "Accept": "application/vnd.github+json",
-    }
+    headers = {"User-Agent": "Mozilla/5.0", "Accept": "application/vnd.github+json"}
     if GH_TOKEN:
         headers["Authorization"] = f"Bearer {GH_TOKEN}"
-    try:
-        req = urllib.request.Request(api, headers=headers)
-        with urllib.request.urlopen(req, timeout=8, context=SSL_CTX) as r:
-            data = json.loads(r.read().decode("utf-8", "ignore"))
-        if isinstance(data, list) and data:
-            return data[0]["commit"]["committer"]["date"][:31]
-    except Exception as e:
-        print("DEBUG gh_api_fail", owner, repo, path[:50], repr(e))
-    return ""
+    def _ask(api):
+        try:
+            req = urllib.request.Request(api, headers=headers)
+            with urllib.request.urlopen(req, timeout=8, context=SSL_CTX) as r:
+                d = json.loads(r.read().decode("utf-8", "ignore"))
+            if isinstance(d, list) and d:
+                return d[0]["commit"]["committer"]["date"][:31]
+        except Exception as e:
+            print("DEBUG gh_api_fail", owner, repo, path[:40], repr(e))
+        return ""
+    api = f"https://api.github.com/repos/{owner}/{repo}/commits?path={urllib.parse.quote(path)}&per_page=1"
+    if branch:
+        api += f"&sha={urllib.parse.quote(branch)}"
+    t = _ask(api)
+    if t:
+        return t
+    # 兜底：raw 第3段当分支重试
+    parts = url.split('/')
+    if len(parts) >= 6:
+        maybe = parts[5]
+        if maybe and maybe != 'refs':
+            api2 = (f"https://api.github.com/repos/{owner}/{repo}/commits"
+                    f"?path={urllib.parse.quote(path)}&sha={urllib.parse.quote(maybe)}&per_page=1")
+            t = _ask(api2)
+    return t
 
 def src_status(url):
     try:
