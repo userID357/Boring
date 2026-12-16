@@ -57,19 +57,19 @@ def clean(s):
 
 # ---------- 手写规则 ----------
 alias = json.loads((ROOT / "alias.json").read_text(encoding="utf-8")) if (ROOT / "alias.json").exists() else {}
-norm = []
-for x in L("normalize.txt"):
-    if "=>" not in x:
-        continue
-    a, b = x.split("=>", 1)
-    norm.append((a.strip(), b.strip()))
+
+EPG_DEAD = set(x.strip() for x in L("epg_dead_alias.txt"))
 
 clean_alias_map = {}
-for k, v in alias.items():
-    clean_alias_map.setdefault(clean(k), v)
+for std, aliases in alias.items():
+    ck_std = clean(std)
+    clean_alias_map.setdefault(ck_std, std)      # 标准名自身也能命中
+    for a in aliases:
+        clean_alias_map.setdefault(clean(a), std)  # 别名 → 标准名
 
 # ---------- EPG 自动层（仅用于归一查表，不输出 epg 文件） ----------
 epg_auto = {}
+epg_suspect = []
 for ux in L("epg_sources.txt"):
     if not ux.lower().startswith("http"):
         continue
@@ -78,17 +78,38 @@ for ux in L("epg_sources.txt"):
         if raw[:3] == b'\xef\xbb\xbf':
             raw = raw[3:]
         root = ET.fromstring(raw.decode("utf-8", "ignore"))
-        for ch in root.findall("channel"):
-            cid = (ch.get("id") or "").strip()
-            if not cid:
-                continue
-            epg_auto[cid] = cid
-            for dn in ch.findall("display-name"):
-                nm = (dn.text or "").strip()
-                if nm:
-                    epg_auto[nm] = cid
     except Exception:
-        pass
+        continue
+    for ch in root.findall("channel"):
+        cid = (ch.get("id") or "").strip()
+        if not cid:
+            continue
+        # 纯数字 id 不塞中文名映射（候选导出，不硬拦）
+        names = [(dn.text or "").strip() for dn in ch.findall("display-name")]
+        names = [n for n in names if n and n not in EPG_DEAD]
+        if re.fullmatch(r'\d+', cid):
+            for n in names:
+                if not re.fullmatch(r'\d+', n):
+                    epg_suspect.append(("数字id", n, cid))
+            continue
+        # 同一 cid 多中文名 → 候选冲突
+        cn = [n for n in names if re.search(r'[\u4e00-\u9fa5]', n)]
+        if len(cn) > 1:
+            epg_suspect.append(("多中文名", cid, cn))
+        epg_auto.setdefault(cid, cid)
+        for nm in names:
+            if nm in EPG_DEAD:
+                continue
+            epg_auto.setdefault(nm, cid)
+
+# 导出脏候选到文件，方便你下次往 epg_dead_alias.txt 里抄
+_sus_lines = ["# EPG 可疑映射（脚本生成，人工确认后抄进 rules/epg_dead_alias.txt）",
+              f"# 生成时间 {bj()}", ""]
+for row in epg_suspect:
+    _sus_lines.append(" | ".join(map(str, row)))
+(OUT / "epg_suspect.txt").write_text("\n".join(_sus_lines), encoding="utf-8")
+print("DEBUG epg_suspect", len(epg_suspect), "-> output/epg_suspect.txt")
+print("DEBUG epg_dead_loaded", len(EPG_DEAD), sorted(EPG_DEAD)[:10])
 
 epg_clean = {}
 for k, v in epg_auto.items():
@@ -105,18 +126,10 @@ def norm_name(s):
         return _first(epg_auto[s])
     if ck in epg_clean:
         return _first(epg_clean[ck])
-    for a, b in norm:
-        if a in s:
-            s = s.replace(a, b)
-    ck2 = clean(s)
-    if s in epg_auto:
-        return _first(epg_auto[s])
-    if ck2 in epg_clean:
-        return _first(epg_clean[ck2])
-    if s in alias:
-        return _first(alias[s])
-    if ck2 in clean_alias_map:
-        return _first(clean_alias_map[ck2])
+    if s in alias:                    # 源 tag 正好是标准名
+        return s
+    if ck in clean_alias_map:         # 源 tag 是别名 → 反查标准名
+        return clean_alias_map[ck]
     return s
 
 white = {}
