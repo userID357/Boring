@@ -1,4 +1,4 @@
-# Boring 重新分组  20261216-09:42
+# Boring 重新分组  20261216-14:26
 超高清,#genre#
 CCTV4K,http://129.204.52.87:1800/relay/ysp-cctv4k.m3u8
 CCTV4K,http://113.103.53.17:8686/udp/239.77.0.194:5146
@@ -603,6 +603,7 @@ CCTV12,http://kkk.888.3116598.xyz/api.php?n=tttt&id=0RllDc&tk=FgM0vQMejxvG
 CCTV12,http://kkk.888.3116598.xyz/api.php?n=tttt&id=6Hpvtu&tk=FgM0vQMejxvG
 CCTV12,http://kkk.888.3116598.xyz/api.php?n=tttt&id=yc8lZU&tk=FgM0vQMejxvG
 CCTV12,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv12hd
+CCTV12,http://124.165.251.82:85/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV13,http://129.204.52.87:1800/relay/ysp-cctv13.m3u8
 CCTV13,http://129.204.52.87:1800/608807423
 CCTV13,http://42.92.117.151:8231/udp/239.255.29.28:8231
@@ -1036,6 +1037,7 @@ CCTV16,http://173.208.212.130:8181/1080p/cctv16.m3u8
 CCTV16,http://173.208.212.130:8181/1080p/cctv16hd.m3u8
 CCTV16,http://198.204.228.26/live/cctv16hd.m3u8
 CCTV16,http://38.75.136.137:98/gslb/dsdqca/chcjtyyhd.m3u8?auth=test20251009
+CCTV16,http://gmxw.7766.org:808/hls/169/index.m3u8
 CCTV17,http://129.204.52.87:1800/relay/ysp-cctv17.m3u8
 CCTV17,http://129.204.52.87:1800/673168256
 CCTV17,http://42.92.117.151:8231/udp/239.255.30.96:8231
@@ -1373,6 +1375,7 @@ CCTV3,http://38.75.136.137:98/gslb/dsdqca/cctv3hd.m3u8?auth=test20251009
 CCTV3,http://38.75.136.137:98/gslb/dsdqbv/cctv3hd.m3u8?auth=test20251009
 CCTV3,http://kkk.888.3116598.xyz/api.php?n=tttt&id=dFegbT&tk=FgM0vQMejxvG
 CCTV3,http://kkk.888.3116598.xyz/api.php?n=tttt&id=kBy2n1&tk=FgM0vQMejxvG
+CCTV3,http://gmxw.7766.org:808/hls/91/index.m3u8
 CCTV4,http://129.204.52.87:1800/relay/ysp-cctv4.m3u8
 CCTV4,http://129.204.52.87:1800/631780421
 CCTV4,http://42.92.117.151:8231/udp/239.255.30.83:8231
@@ -1731,7 +1734,6 @@ CCTV5+,http://38.75.136.137:98/gslb/dsdqpub/cctv5p.m3u8?auth=testpub
 CCTV5+,http://114.228.118.207:7788/641886773
 CCTV5+,http://120.76.248.139/live/bfgd/4200000246.m3u8
 CCTV5+,http://116.237.170.51:7788/641886773
-CCTV5+,http://223.78.65.165:9901/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV6,http://129.204.52.87:1800/relay/ysp-cctv6.m3u8
 CCTV6,http://129.204.52.87:1800/624878396
 CCTV6,http://42.92.117.151:8231/udp/239.255.29.14:8231
@@ -2065,6 +2067,8 @@ CCTV8,http://kkk.888.3116598.xyz/api.php?n=tttt&id=RaUW6p&tk=FgM0vQMejxvG
 CCTV8,http://kkk.888.3116598.xyz/api.php?n=tttt&id=SAvka7&tk=FgM0vQMejxvG
 CCTV8,http://kkk.888.3116598.xyz/api.php?n=tttt&id=7aJTX8&tk=FgM0vQMejxvG
 CCTV8,http://kkk.888.3116598.xyz/api.php?n=tttt&id=c7lPNA&tk=FgM0vQMejxvG
+CCTV8,http://gmxw.7766.org:808/hls/96/index.m3u8
+CCTV8,http://124.165.251.82:85/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV8,http://69.30.245.50/live/cctv8.m3u8
 CCTV9,http://129.204.52.87:1800/relay/ysp-cctv9.m3u8
 CCTV9,http://129.204.52.87:1800/673168140
@@ -3054,7 +3058,6 @@ CHC家庭影院,http://175.24.134.198:1234/644368373
 山西卫视,https://iptv.catvod.com/catvod.php?id=sxiws
 山西卫视,http://120.76.248.139/live/bfgd/4200000109.m3u8
 山西卫视,http://m3u8.channel.wsrtv.com.cn/cms/videos/nmip-media/channellive/channel7/playlist.m3u8
-山西卫视,http://119.39.9.8:9901/tsfile/live/0118_1.m3u8
 辽宁卫视,http://129.204.52.87:1800/relay/ysp-lnws.m3u8
 辽宁卫视,http://129.204.52.87:1800/630291707
 辽宁卫视,http://42.92.117.151:8231/udp/239.255.30.69:8231
@@ -3612,9 +3615,9 @@ CHC家庭影院,http://175.24.134.198:1234/644368373
 浙江卫视,http://kkk.888.3116598.xyz/api.php?n=tttt&id=ER7NWB&tk=FgM0vQMejxvG
 浙江卫视,http://kkk.888.3116598.xyz/api.php?n=tttt&id=OkLY1P&tk=FgM0vQMejxvG
 浙江卫视,http://kkk.888.3116598.xyz/api.php?n=tttt&id=Wp4Edj&tk=FgM0vQMejxvG
+浙江卫视,http://ali-m-l.cztv.com:80/channels/lantian/channel001/1080p.m3u8
 浙江卫视,http://ali-m-l.cztv.com/channels/lantian/channel01/1080p.m3u8
 浙江卫视,https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8?
-浙江卫视,http://ali-m-l.cztv.com:80/channels/lantian/channel001/1080p.m3u8
 浙江卫视,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=zjwshd
 安徽卫视,http://129.204.52.87:1800/relay/ysp-ahws.m3u8
 安徽卫视,http://129.204.52.87:1800/proxy/anhui-ahwssx.m3u8
@@ -3832,7 +3835,6 @@ CHC家庭影院,http://175.24.134.198:1234/644368373
 江西卫视,https://iptv.catvod.com/catvod.php?id=jxws
 江西卫视,http://116.237.170.51:7788/783847495
 江西卫视,http://110.72.84.64:808/hls/41/index.m3u8
-江西卫视,http://112.27.5.218:9901/tsfile/live/faacts/0138_1.m3u8?key=txiptv&playlive=1&authid=0
 江西卫视,http://107.150.60.122/live/jxwshd.m3u8
 山东卫视,http://129.204.52.87:1800/relay/ysp-sdws.m3u8
 山东卫视,http://129.204.52.87:1800/iqilu-sdtv
@@ -5158,7 +5160,6 @@ CHC家庭影院,http://175.24.134.198:1234/644368373
 西藏卫视,http://58.56.162.102:4466/newlive/live/hls/45/live.m3u8
 西藏卫视,http://183.11.239.36:808/hls/64/index.m3u8
 西藏卫视,http://218.13.170.98:9901/tsfile/live/0111_1.m3u8
-西藏卫视,http://112.27.5.218:9901/tsfile/live/0111_1.m3u8?key=txiptv&playlive=1&authid=0
 宁夏卫视,http://129.204.52.87:1800/relay/ysp-nxws.m3u8
 宁夏卫视,http://129.204.52.87:1800/738910535
 宁夏卫视,https://hls.nxhhy.cn/live/nxws1M.m3u8
@@ -5450,8 +5451,8 @@ CHC家庭影院,http://175.24.134.198:1234/644368373
 武术世界,http://mg.cttv.vip/migu.php?pid=958475359
 文物宝库,http://129.204.52.87:1800/hntv-155
 移动电视,http://116.2.162.142:4010/rtp/232.0.0.165:1234
-20261216-09:42 ,#genre#
-xymm(ysp) 在线 20261216-09:42,dummy://status
+20261216-14:26 ,#genre#
+xymm(ysp) 在线 20261216-14:26,dummy://status
 iptvz 在线 -,dummy://status
 jsnzkpg 离线 20261215-21:37,dummy://status
 jn950 在线 -,dummy://status

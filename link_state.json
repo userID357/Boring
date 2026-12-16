@@ -1,11 +1,11 @@
 {
   "http://129.204.52.87:1800/": {
-    "t": "20261216-09:42",
-    "hash": "db6303a1d4242dc094cb20cd8607cf9e",
-    "up_t": "20261216-09:42"
+    "t": "20261216-14:26",
+    "hash": "17cce0d8ac84a166df8484355dd9540f",
+    "up_t": "20261216-14:26"
   },
   "https://github.com/q1017673817/iptvz/raw/main/zubo_all.txt": {
-    "t": "20261216-09:42",
+    "t": "20261216-14:26",
     "hash": "",
     "up_t": ""
   },
@@ -15,22 +15,22 @@
     "up_t": "20261215-21:37"
   },
   "https://github.com/jn950/live/raw/main/tv/pllive.txt": {
-    "t": "20261216-09:42",
+    "t": "20261216-14:26",
     "hash": "",
     "up_t": ""
   },
   "https://github.com/CCSH/IPTV/raw/main/live.txt": {
-    "t": "20261216-09:42",
+    "t": "20261216-14:26",
     "hash": "",
     "up_t": ""
   },
   "https://github.com/vbskycn/iptv/raw/master/tv/iptv4.txt": {
-    "t": "20261216-09:42",
+    "t": "20261216-14:26",
     "hash": "",
     "up_t": ""
   },
   "https://github.com/cs3306/IPTV-Sources/raw/main/data/output/iptv_collection.m3u": {
-    "t": "20261216-09:42",
+    "t": "20261216-14:26",
     "hash": "",
     "up_t": ""
   }
