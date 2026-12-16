@@ -76,47 +76,41 @@ epg_clean = {}
 for k, v in epg_auto.items():
     epg_clean.setdefault(clean(k), v)
 
+def _first(x):
+    return x[0] if isinstance(x, list) and x else x
+
 def norm_name(s):
-    if isinstance(s, list):
-        s = s[0] if s else ""
+    s = _first(s)
     s = str(s).strip()
     ck = clean(s)
     if s in epg_auto:
-        return epg_auto[s]
+        return _first(epg_auto[s])
     if ck in epg_clean:
-        return epg_clean[ck]
+        return _first(epg_clean[ck])
     for a, b in norm:
         if a in s:
             s = s.replace(a, b)
     ck2 = clean(s)
     if s in epg_auto:
-        return epg_auto[s]
+        return _first(epg_auto[s])
     if ck2 in epg_clean:
-        return epg_clean[ck2]
+        return _first(epg_clean[ck2])
     if s in alias:
-        v = alias[s]
-        return v[0] if isinstance(v, list) and v else v
+        return _first(alias[s])
     if ck2 in clean_alias_map:
-        v = clean_alias_map[ck2]
-        return v[0] if isinstance(v, list) and v else v
+        return _first(clean_alias_map[ck2])
     return s
 
-name_blk = set(L("channel_name_blacklist.txt"))
-link_blk = [x.lower() for x in L("link_blacklist.txt")]
 white = {}
 for line in L("channel_name_whitelist.txt"):
     if "\t" not in line:
         continue
     c, g = line.split("\t", 1)
     k = norm_name(c.strip())
-    if isinstance(k, list):
-        k = k[0] if k else ""
-    white[str(k)] = g.strip()
+    white[str(k)] = _first(g.strip())
 
 def link_bad(u):
     u = u.lower()
-    if any(b in u for b in link_blk):
-        return True
     if re.search(r'(720|640|480|360)[p_i]*\b', u):
         return True
     if '[' in u and ']' in u and re.search(r'\[[0-9a-f:.]+\]', u):
@@ -125,7 +119,7 @@ def link_bad(u):
         return True
     return False
 
-# ---------- 状态：能开=在线 / 开不了=离线 ----------
+# ---------- 状态 ----------
 state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
 
 def is_gh(u):
@@ -241,7 +235,7 @@ if raw_channels:
     r0 = raw_channels[0]
     print("DEBUG sample", r0["src"], repr(r0["tag"]), repr(r0["url"][:60]), "->", repr(norm_name(r0["tag"])))
 
-# ---------- 过滤归一分组（只有频道链接完全一样才去重） ----------
+# ---------- 过滤归一分组（白名单唯一收件；完整URL去重） ----------
 items = []
 seen_url = set()
 drop_link = 0
@@ -249,41 +243,34 @@ drop_white = 0
 drop_dup = 0
 for r in raw_channels:
     ch = norm_name(r["tag"])
-    if isinstance(ch, list):
-        ch = ch[0] if ch else ""
-    ch = str(ch)
-    if any(b in ch for b in name_blk):
-        continue
+    ch = str(_first(ch))
     if link_bad(r["url"]):
         drop_link += 1
         continue
-    # 只按完整 URL 去重；https://A/udp/239.1.1.1:5000 和 https://B/udp/1@239.1.1.1:5000 都留
     if r["url"] in seen_url:
         drop_dup += 1
         continue
     seen_url.add(r["url"])
     grp = white.get(ch)
-    if isinstance(grp, list):
-        grp = grp[0] if grp else None
     if not grp:
         drop_white += 1
         continue
-    items.append({"src": r["src"], "tag": r["tag"], "ch": ch, "url": r["url"], "grp": grp})
+    items.append({"src": r["src"], "tag": r["tag"], "ch": ch, "url": r["url"], "grp": _first(grp)})
 
 print("DEBUG kept", len(items), "drop_link", drop_link,
-      "drop_white", drop_white, "drop_dup", drop_dup, "name_blk", len(name_blk))
+      "drop_white", drop_white, "drop_dup", drop_dup)
 if raw_channels and not items:
-    print("DEBUG !! raw有但kept=0：看 o.txt 第3列归一名 vs 白名单键，或 link_blacklist 误杀")
+    print("DEBUG !! raw有但kept=0：看 o.txt 第3列归一名 vs 白名单键，或 link_bad 误杀")
 
 stamp = bj()
 
-# ---------- o.txt（带归一名列） ----------
+# ---------- o.txt ----------
 o = [f"# 原始合并 o.txt  {stamp}  源={len(src_list)} 频道行={len(raw_channels)}"]
 for r in raw_channels:
     o.append(f"{r['src']}\t{r['tag']}\t{norm_name(r['tag'])}\t{r['url']}")
 (OUT / "o.txt").write_text("\n".join(o), encoding="utf-8")
 
-# ---------- Boring.txt 重排+状态区 ----------
+# ---------- Boring.txt ----------
 go  = L("group_order.txt")
 uh  = L("uhdt_order.txt")
 sat = L("satellite_order.txt")
@@ -308,11 +295,11 @@ for it in items:
         cur = it["grp"]
     b.append(f"{it['ch']},{it['url']}")
 
-b.append("")
-b.append("源状态,#genre#")
+# 状态区：单组、无空行、组头=跑批时间+空格（防与频道组头重名）、行内无前缀字
+b.append(f"{stamp} ,#genre#")
 for s in src_list:
     st, up_t = src_status(s["url"])
-    b.append(f"{s['alias']} {st} 源更新:{up_t or '-'},dummy://status")
+    b.append(f"{s['alias']} {st} {up_t or '-'},dummy://status")
 (OUT / "Boring.txt").write_text("\n".join(b), encoding="utf-8")
 
 STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
