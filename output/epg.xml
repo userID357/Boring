@@ -2685,6 +2685,9 @@
   <channel id="CHC影迷电影">
     <display-name lang="zh">CHC影迷电影</display-name>
   </channel>
+  <channel id="东方卫视">
+    <display-name lang="zh">东方卫视</display-name>
+  </channel>
   <channel id="云南卫视">
     <display-name lang="zh">云南卫视</display-name>
   </channel>
@@ -2840,6 +2843,9 @@
   </channel>
   <channel id="30">
     <display-name lang="zh">北京卫视</display-name>
+  </channel>
+  <channel id="31">
+    <display-name lang="zh">东方卫视</display-name>
   </channel>
   <channel id="32">
     <display-name lang="zh">安徽卫视</display-name>
@@ -25739,6 +25745,1430 @@
   </programme>
   <programme channel="CHC影迷电影" start="20261217232100 +0800" stop="20261218000000 +0800">
     <title lang="zh">天堂门票</title>
+  </programme>
+  <programme channel="东方卫视" start="20261210000000 +0800" stop="20261210000100 +0800">
+    <title lang="zh">神雕侠侣(6)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210000100 +0800" stop="20261210004700 +0800">
+    <title lang="zh">神雕侠侣(7)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210004700 +0800" stop="20261210005000 +0800">
+    <title lang="zh">《兰香如故》明日精彩看点</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210005000 +0800" stop="20261210013600 +0800">
+    <title lang="zh">神雕侠侣(8)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210013600 +0800" stop="20261210022100 +0800">
+    <title lang="zh">神雕侠侣(9)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210022100 +0800" stop="20261210030500 +0800">
+    <title lang="zh">神雕侠侣(10)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210030500 +0800" stop="20261210030900 +0800">
+    <title lang="zh">《兰香如故》明日精彩看点</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210030900 +0800" stop="20261210035400 +0800">
+    <title lang="zh">神雕侠侣(11)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210035400 +0800" stop="20261210044000 +0800">
+    <title lang="zh">神雕侠侣(12)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210044000 +0800" stop="20261210052300 +0800">
+    <title lang="zh">神雕侠侣(13)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210052300 +0800" stop="20261210052600 +0800">
+    <title lang="zh">《兰香如故》明日精彩看点</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210052600 +0800" stop="20261210061000 +0800">
+    <title lang="zh">神雕侠侣(14)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210061000 +0800" stop="20261210065400 +0800">
+    <title lang="zh">神雕侠侣(15)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210065400 +0800" stop="20261210070000 +0800">
+    <title lang="zh">探宝上博因AI而生第二季(3)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210070000 +0800" stop="20261210070100 +0800">
+    <title lang="zh">中华人民共和国国歌</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210070100 +0800" stop="20261210085900 +0800">
+    <title lang="zh">看东方</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210085900 +0800" stop="20261210090100 +0800">
+    <title lang="zh">天气预报</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210090100 +0800" stop="20261210093300 +0800">
+    <title lang="zh">都挺好(34)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210093300 +0800" stop="20261210101500 +0800">
+    <title lang="zh">都挺好(35)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210101500 +0800" stop="20261210105700 +0800">
+    <title lang="zh">都挺好(36)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210105700 +0800" stop="20261210113900 +0800">
+    <title lang="zh">都挺好(37)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210113900 +0800" stop="20261210120000 +0800">
+    <title lang="zh">都挺好(38)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210120000 +0800" stop="20261210122600 +0800">
+    <title lang="zh">午间30分</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210122600 +0800" stop="20261210123000 +0800">
+    <title lang="zh">天气预报</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210123000 +0800" stop="20261210124200 +0800">
+    <title lang="zh">ShanghaiEye</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210124200 +0800" stop="20261210132200 +0800">
+    <title lang="zh">爱情悠悠药草香(1)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210132200 +0800" stop="20261210140100 +0800">
+    <title lang="zh">爱情悠悠药草香(2)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210140100 +0800" stop="20261210144200 +0800">
+    <title lang="zh">爱情悠悠药草香(3)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210144200 +0800" stop="20261210152100 +0800">
+    <title lang="zh">爱情悠悠药草香(4)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210152100 +0800" stop="20261210160200 +0800">
+    <title lang="zh">爱情悠悠药草香(5)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210160200 +0800" stop="20261210164100 +0800">
+    <title lang="zh">爱情悠悠药草香(6)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210164100 +0800" stop="20261210170100 +0800">
+    <title lang="zh">爱情悠悠药草香(7)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210170100 +0800" stop="20261210170400 +0800">
+    <title lang="zh">《兰香如故》明日精彩看点</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210170400 +0800" stop="20261210170700 +0800">
+    <title lang="zh">MV：听谁在唱歌</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210170700 +0800" stop="20261210173300 +0800">
+    <title lang="zh">东方新娱乐</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210173300 +0800" stop="20261210180000 +0800">
+    <title lang="zh">名医话养生(68)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210180000 +0800" stop="20261210185700 +0800">
+    <title lang="zh">东方新闻</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210185700 +0800" stop="20261210190000 +0800">
+    <title lang="zh">天气预报</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210190000 +0800" stop="20261210193100 +0800">
+    <title lang="zh">转播中央台新闻联播</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210193100 +0800" stop="20261210201500 +0800">
+    <title lang="zh">兰香如故(12)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210201500 +0800" stop="20261210205700 +0800">
+    <title lang="zh">兰香如故(13)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210205700 +0800" stop="20261210210300 +0800">
+    <title lang="zh">《兰香如故》明日精彩看点</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210210300 +0800" stop="20261210210700 +0800">
+    <title lang="zh">东方看大剧</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210210700 +0800" stop="20261210212000 +0800">
+    <title lang="zh">叮!苏河湾来信(9)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210212000 +0800" stop="20261210215900 +0800">
+    <title lang="zh">今晚</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210215900 +0800" stop="20261210220100 +0800">
+    <title lang="zh">天气预报</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210220100 +0800" stop="20261210232100 +0800">
+    <title lang="zh">梦想改造家第十三季(11)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210232100 +0800" stop="20261210234800 +0800">
+    <title lang="zh">1/7(1152)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261210234800 +0800" stop="20261211003600 +0800">
+    <title lang="zh">神雕侠侣(16)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211003600 +0800" stop="20261211011800 +0800">
+    <title lang="zh">神雕侠侣(17)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211011800 +0800" stop="20261211020300 +0800">
+    <title lang="zh">神雕侠侣(18)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211020300 +0800" stop="20261211020600 +0800">
+    <title lang="zh">《兰香如故》明日精彩看点</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211020600 +0800" stop="20261211025000 +0800">
+    <title lang="zh">神雕侠侣(19)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211025000 +0800" stop="20261211033400 +0800">
+    <title lang="zh">神雕侠侣(20)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211033400 +0800" stop="20261211041900 +0800">
+    <title lang="zh">神雕侠侣(21)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211041900 +0800" stop="20261211050500 +0800">
+    <title lang="zh">神雕侠侣(22)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211050500 +0800" stop="20261211055000 +0800">
+    <title lang="zh">神雕侠侣(23)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211055000 +0800" stop="20261211063400 +0800">
+    <title lang="zh">神雕侠侣(24)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211063400 +0800" stop="20261211065500 +0800">
+    <title lang="zh">神雕侠侣(25)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211065500 +0800" stop="20261211070000 +0800">
+    <title lang="zh">探宝上博因AI而生第二季(4)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211070000 +0800" stop="20261211070100 +0800">
+    <title lang="zh">中华人民共和国国歌</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211070100 +0800" stop="20261211085900 +0800">
+    <title lang="zh">看东方</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211085900 +0800" stop="20261211090100 +0800">
+    <title lang="zh">天气预报</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211090100 +0800" stop="20261211092200 +0800">
+    <title lang="zh">都挺好(38)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211092200 +0800" stop="20261211100400 +0800">
+    <title lang="zh">都挺好(39)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211100400 +0800" stop="20261211104600 +0800">
+    <title lang="zh">都挺好(40)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211104600 +0800" stop="20261211112900 +0800">
+    <title lang="zh">都挺好(41)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211112900 +0800" stop="20261211120000 +0800">
+    <title lang="zh">都挺好(42)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211120000 +0800" stop="20261211122600 +0800">
+    <title lang="zh">午间30分</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211122600 +0800" stop="20261211123000 +0800">
+    <title lang="zh">天气预报</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211123000 +0800" stop="20261211124200 +0800">
+    <title lang="zh">ShanghaiEye</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211124200 +0800" stop="20261211130200 +0800">
+    <title lang="zh">爱情悠悠药草香(7)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211130200 +0800" stop="20261211134200 +0800">
+    <title lang="zh">爱情悠悠药草香(8)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211134200 +0800" stop="20261211142100 +0800">
+    <title lang="zh">爱情悠悠药草香(9)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211142100 +0800" stop="20261211150100 +0800">
+    <title lang="zh">爱情悠悠药草香(10)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211150100 +0800" stop="20261211154100 +0800">
+    <title lang="zh">爱情悠悠药草香(11)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211154100 +0800" stop="20261211162100 +0800">
+    <title lang="zh">爱情悠悠药草香(12)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211162100 +0800" stop="20261211170700 +0800">
+    <title lang="zh">爱情悠悠药草香(13)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211170700 +0800" stop="20261211173300 +0800">
+    <title lang="zh">东方新娱乐</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211173300 +0800" stop="20261211180000 +0800">
+    <title lang="zh">名医话养生(69)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211180000 +0800" stop="20261211185700 +0800">
+    <title lang="zh">东方新闻</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211185700 +0800" stop="20261211190000 +0800">
+    <title lang="zh">天气预报</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211190000 +0800" stop="20261211193100 +0800">
+    <title lang="zh">转播中央台新闻联播</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211193100 +0800" stop="20261211201300 +0800">
+    <title lang="zh">兰香如故(14)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211201300 +0800" stop="20261211202000 +0800">
+    <title lang="zh">《兰香如故》明日精彩看点</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211202000 +0800" stop="20261211210500 +0800">
+    <title lang="zh">东方看大剧</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211210500 +0800" stop="20261211212000 +0800">
+    <title lang="zh">叮!苏河湾来信(10)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211212000 +0800" stop="20261211215900 +0800">
+    <title lang="zh">今晚</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211215900 +0800" stop="20261211220000 +0800">
+    <title lang="zh">天气预报</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211220000 +0800" stop="20261211222500 +0800">
+    <title lang="zh">爱上海(99)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211222500 +0800" stop="20261211233700 +0800">
+    <title lang="zh">2026感动上海年度人物揭晓活动</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211233700 +0800" stop="20261211235800 +0800">
+    <title lang="zh">神雕侠侣(25)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261211235800 +0800" stop="20261212004200 +0800">
+    <title lang="zh">神雕侠侣(26)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212004200 +0800" stop="20261212012400 +0800">
+    <title lang="zh">神雕侠侣(27)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212012400 +0800" stop="20261212012900 +0800">
+    <title lang="zh">《兰香如故》明日精彩看点</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212012900 +0800" stop="20261212021400 +0800">
+    <title lang="zh">神雕侠侣(28)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212021400 +0800" stop="20261212025800 +0800">
+    <title lang="zh">神雕侠侣(29)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212025800 +0800" stop="20261212034100 +0800">
+    <title lang="zh">神雕侠侣(30)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212034100 +0800" stop="20261212034400 +0800">
+    <title lang="zh">《兰香如故》明日精彩看点</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212034400 +0800" stop="20261212042900 +0800">
+    <title lang="zh">神雕侠侣(31)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212042900 +0800" stop="20261212051000 +0800">
+    <title lang="zh">神雕侠侣(32)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212051000 +0800" stop="20261212051300 +0800">
+    <title lang="zh">《兰香如故》明日精彩看点</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212051300 +0800" stop="20261212055300 +0800">
+    <title lang="zh">锦绣未央(1)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212055300 +0800" stop="20261212063500 +0800">
+    <title lang="zh">锦绣未央(2)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212063500 +0800" stop="20261212065500 +0800">
+    <title lang="zh">锦绣未央(3)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212065500 +0800" stop="20261212070000 +0800">
+    <title lang="zh">探宝上博因AI而生第二季(5)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212070000 +0800" stop="20261212070100 +0800">
+    <title lang="zh">中华人民共和国国歌</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212070100 +0800" stop="20261212085900 +0800">
+    <title lang="zh">看东方</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212085900 +0800" stop="20261212090200 +0800">
+    <title lang="zh">天气预报</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212090200 +0800" stop="20261212094400 +0800">
+    <title lang="zh">都挺好(43)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212094400 +0800" stop="20261212102600 +0800">
+    <title lang="zh">都挺好(44)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212102600 +0800" stop="20261212105800 +0800">
+    <title lang="zh">都挺好(45)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212105800 +0800" stop="20261212112900 +0800">
+    <title lang="zh">都挺好(46)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212112900 +0800" stop="20261212120000 +0800">
+    <title lang="zh">潮童天下：最美新疆第六季(5)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212120000 +0800" stop="20261212122700 +0800">
+    <title lang="zh">中国考古报道(136)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212122700 +0800" stop="20261212130900 +0800">
+    <title lang="zh">双城记：台青好麻吉第二季(1)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212130900 +0800" stop="20261212134100 +0800">
+    <title lang="zh">爱情悠悠药草香(14)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212134100 +0800" stop="20261212142100 +0800">
+    <title lang="zh">爱情悠悠药草香(15)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212142100 +0800" stop="20261212150200 +0800">
+    <title lang="zh">爱情悠悠药草香(16)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212150200 +0800" stop="20261212154200 +0800">
+    <title lang="zh">爱情悠悠药草香(17)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212154200 +0800" stop="20261212162200 +0800">
+    <title lang="zh">爱情悠悠药草香(18)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212162200 +0800" stop="20261212170200 +0800">
+    <title lang="zh">爱情悠悠药草香(19)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212170200 +0800" stop="20261212172200 +0800">
+    <title lang="zh">爱情悠悠药草香(20)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212172200 +0800" stop="20261212172600 +0800">
+    <title lang="zh">《兰香如故》明日精彩看点</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212172600 +0800" stop="20261212180000 +0800">
+    <title lang="zh">1+1旅行记(7)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212180000 +0800" stop="20261212185700 +0800">
+    <title lang="zh">东方新闻</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212185700 +0800" stop="20261212190000 +0800">
+    <title lang="zh">天气预报</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212190000 +0800" stop="20261212193100 +0800">
+    <title lang="zh">转播中央台新闻联播</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212193100 +0800" stop="20261212201300 +0800">
+    <title lang="zh">兰香如故(15)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212201300 +0800" stop="20261212202000 +0800">
+    <title lang="zh">《兰香如故》明日精彩看点</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212211000 +0800" stop="20261212220400 +0800">
+    <title lang="zh">东方金曲大赏</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212220400 +0800" stop="20261212222100 +0800">
+    <title lang="zh">罪案痕迹(7)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212222100 +0800" stop="20261212223900 +0800">
+    <title lang="zh">罪案痕迹(8)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212223900 +0800" stop="20261212225900 +0800">
+    <title lang="zh">罪案痕迹(9)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212225900 +0800" stop="20261212231900 +0800">
+    <title lang="zh">罪案痕迹(10)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212231900 +0800" stop="20261212233900 +0800">
+    <title lang="zh">罪案痕迹(11)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261212233900 +0800" stop="20261213000100 +0800">
+    <title lang="zh">罪案痕迹(12)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213000100 +0800" stop="20261213002100 +0800">
+    <title lang="zh">锦绣未央(3)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213002100 +0800" stop="20261213010100 +0800">
+    <title lang="zh">锦绣未央(4)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213010100 +0800" stop="20261213010500 +0800">
+    <title lang="zh">《兰香如故》明日精彩看点</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213010500 +0800" stop="20261213014500 +0800">
+    <title lang="zh">锦绣未央(5)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213014500 +0800" stop="20261213022500 +0800">
+    <title lang="zh">锦绣未央(6)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213022500 +0800" stop="20261213022800 +0800">
+    <title lang="zh">《兰香如故》明日精彩看点</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213022800 +0800" stop="20261213030900 +0800">
+    <title lang="zh">锦绣未央(7)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213030900 +0800" stop="20261213034900 +0800">
+    <title lang="zh">锦绣未央(8)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213034900 +0800" stop="20261213043000 +0800">
+    <title lang="zh">锦绣未央(9)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213043000 +0800" stop="20261213043300 +0800">
+    <title lang="zh">《兰香如故》明日精彩看点</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213043300 +0800" stop="20261213051300 +0800">
+    <title lang="zh">锦绣未央(10)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213051300 +0800" stop="20261213055300 +0800">
+    <title lang="zh">锦绣未央(11)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213055300 +0800" stop="20261213055500 +0800">
+    <title lang="zh">MV：听谁在唱歌</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213055500 +0800" stop="20261213063500 +0800">
+    <title lang="zh">锦绣未央(12)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213063500 +0800" stop="20261213065600 +0800">
+    <title lang="zh">锦绣未央(13)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213065600 +0800" stop="20261213070000 +0800">
+    <title lang="zh">探宝上博因AI而生第二季(6)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213070000 +0800" stop="20261213070100 +0800">
+    <title lang="zh">中华人民共和国国歌</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213070100 +0800" stop="20261213085900 +0800">
+    <title lang="zh">看东方</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213085900 +0800" stop="20261213090200 +0800">
+    <title lang="zh">天气预报</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213090200 +0800" stop="20261213094700 +0800">
+    <title lang="zh">悬崖(1)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213094700 +0800" stop="20261213103100 +0800">
+    <title lang="zh">悬崖(2)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213103100 +0800" stop="20261213111700 +0800">
+    <title lang="zh">悬崖(3)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213111700 +0800" stop="20261213120000 +0800">
+    <title lang="zh">悬崖(4)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213120000 +0800" stop="20261213124000 +0800">
+    <title lang="zh">环球交叉点(675)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213124000 +0800" stop="20261213125800 +0800">
+    <title lang="zh">爱情悠悠药草香(20)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213125800 +0800" stop="20261213133900 +0800">
+    <title lang="zh">爱情悠悠药草香(21)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213133900 +0800" stop="20261213141900 +0800">
+    <title lang="zh">爱情悠悠药草香(22)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213141900 +0800" stop="20261213145900 +0800">
+    <title lang="zh">爱情悠悠药草香(23)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213145900 +0800" stop="20261213153900 +0800">
+    <title lang="zh">爱情悠悠药草香(24)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213153900 +0800" stop="20261213161900 +0800">
+    <title lang="zh">爱情悠悠药草香(25)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213161900 +0800" stop="20261213165900 +0800">
+    <title lang="zh">爱情悠悠药草香(26)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213165900 +0800" stop="20261213173800 +0800">
+    <title lang="zh">爱情悠悠药草香(27)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213173800 +0800" stop="20261213180000 +0800">
+    <title lang="zh">爱情悠悠药草香(28)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213180000 +0800" stop="20261213185700 +0800">
+    <title lang="zh">东方新闻</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213185700 +0800" stop="20261213190000 +0800">
+    <title lang="zh">天气预报</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213190000 +0800" stop="20261213193100 +0800">
+    <title lang="zh">转播中央台新闻联播</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213193100 +0800" stop="20261213201500 +0800">
+    <title lang="zh">兰香如故(16)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213201500 +0800" stop="20261213205600 +0800">
+    <title lang="zh">兰香如故(17)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213205600 +0800" stop="20261213210300 +0800">
+    <title lang="zh">《兰香如故》明日精彩看点</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213210300 +0800" stop="20261213222700 +0800">
+    <title lang="zh">听，谁在唱歌2(10)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213222700 +0800" stop="20261213230100 +0800">
+    <title lang="zh">天真一代第二季(6)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261213230100 +0800" stop="20261214002300 +0800">
+    <title lang="zh">听，谁在唱歌2(10)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214002300 +0800" stop="20261214004300 +0800">
+    <title lang="zh">锦绣未央(13)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214004300 +0800" stop="20261214004600 +0800">
+    <title lang="zh">《兰香如故》明日精彩看点</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214004600 +0800" stop="20261214012600 +0800">
+    <title lang="zh">锦绣未央(14)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214012600 +0800" stop="20261214020700 +0800">
+    <title lang="zh">锦绣未央(15)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214020700 +0800" stop="20261214021000 +0800">
+    <title lang="zh">《兰香如故》明日精彩看点</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214021000 +0800" stop="20261214025000 +0800">
+    <title lang="zh">锦绣未央(16)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214025000 +0800" stop="20261214033100 +0800">
+    <title lang="zh">锦绣未央(17)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214033100 +0800" stop="20261214041200 +0800">
+    <title lang="zh">锦绣未央(18)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214041200 +0800" stop="20261214041500 +0800">
+    <title lang="zh">《兰香如故》明日精彩看点</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214041500 +0800" stop="20261214045800 +0800">
+    <title lang="zh">锦绣未央(19)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214045800 +0800" stop="20261214054000 +0800">
+    <title lang="zh">锦绣未央(20)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214054000 +0800" stop="20261214062200 +0800">
+    <title lang="zh">锦绣未央(21)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214062200 +0800" stop="20261214062500 +0800">
+    <title lang="zh">《兰香如故》明日精彩看点</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214062500 +0800" stop="20261214065500 +0800">
+    <title lang="zh">锦绣未央精编(22)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214065500 +0800" stop="20261214070000 +0800">
+    <title lang="zh">探宝上博因AI而生第二季(7)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214070000 +0800" stop="20261214070100 +0800">
+    <title lang="zh">中华人民共和国国歌</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214070100 +0800" stop="20261214085900 +0800">
+    <title lang="zh">看东方</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214085900 +0800" stop="20261214090000 +0800">
+    <title lang="zh">天气预报</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214090000 +0800" stop="20261214093300 +0800">
+    <title lang="zh">1+1旅行记(7)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214093300 +0800" stop="20261214101500 +0800">
+    <title lang="zh">悬崖(5)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214101500 +0800" stop="20261214105600 +0800">
+    <title lang="zh">悬崖(6)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214105600 +0800" stop="20261214113800 +0800">
+    <title lang="zh">悬崖(7)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214113800 +0800" stop="20261214120000 +0800">
+    <title lang="zh">悬崖(8)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214120000 +0800" stop="20261214122600 +0800">
+    <title lang="zh">午间30分</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214122600 +0800" stop="20261214123000 +0800">
+    <title lang="zh">天气预报</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214123000 +0800" stop="20261214124200 +0800">
+    <title lang="zh">ShanghaiEye</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214124200 +0800" stop="20261214130200 +0800">
+    <title lang="zh">爱情悠悠药草香(28)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214130200 +0800" stop="20261214134100 +0800">
+    <title lang="zh">爱情悠悠药草香(29)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214134100 +0800" stop="20261214142100 +0800">
+    <title lang="zh">爱情悠悠药草香(30)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214142100 +0800" stop="20261214150000 +0800">
+    <title lang="zh">爱情悠悠药草香(31)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214150000 +0800" stop="20261214154000 +0800">
+    <title lang="zh">爱情悠悠药草香(32)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214154000 +0800" stop="20261214162000 +0800">
+    <title lang="zh">爱情悠悠药草香(33)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214162000 +0800" stop="20261214170700 +0800">
+    <title lang="zh">爱情悠悠药草香(34)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214170700 +0800" stop="20261214173300 +0800">
+    <title lang="zh">东方新娱乐</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214173300 +0800" stop="20261214180000 +0800">
+    <title lang="zh">名医话养生(92)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214180000 +0800" stop="20261214185700 +0800">
+    <title lang="zh">东方新闻</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214185700 +0800" stop="20261214190000 +0800">
+    <title lang="zh">天气预报</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214190000 +0800" stop="20261214193200 +0800">
+    <title lang="zh">转播中央台新闻联播</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214193200 +0800" stop="20261214201500 +0800">
+    <title lang="zh">兰香如故(18)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214201500 +0800" stop="20261214205700 +0800">
+    <title lang="zh">兰香如故(19)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214205700 +0800" stop="20261214210300 +0800">
+    <title lang="zh">《兰香如故》明日精彩看点</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214210300 +0800" stop="20261214210700 +0800">
+    <title lang="zh">东方看大剧</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214210700 +0800" stop="20261214212000 +0800">
+    <title lang="zh">叮!苏河湾来信(11)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214212000 +0800" stop="20261214215900 +0800">
+    <title lang="zh">今晚</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214215900 +0800" stop="20261214220000 +0800">
+    <title lang="zh">天气预报</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214220000 +0800" stop="20261214224300 +0800">
+    <title lang="zh">这就是中国(362)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214224300 +0800" stop="20261214230900 +0800">
+    <title lang="zh">下一站(252)：梧桐树下</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214230900 +0800" stop="20261214235100 +0800">
+    <title lang="zh">锦绣未央(23)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261214235100 +0800" stop="20261215003500 +0800">
+    <title lang="zh">锦绣未央(24)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261215003500 +0800" stop="20261215011700 +0800">
+    <title lang="zh">锦绣未央(25)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215011700 +0800" stop="20261215020100 +0800">
+    <title lang="zh">锦绣未央(26)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215020100 +0800" stop="20261215024300 +0800">
+    <title lang="zh">锦绣未央(27)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215024300 +0800" stop="20261215032800 +0800">
+    <title lang="zh">锦绣未央(28)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215032800 +0800" stop="20261215040000 +0800">
+    <title lang="zh">锦绣未央(29)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215040000 +0800" stop="20261215040900 +0800">
+    <title lang="zh">锦绣未央(29)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215040900 +0800" stop="20261215045100 +0800">
+    <title lang="zh">锦绣未央(30)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215045100 +0800" stop="20261215053300 +0800">
+    <title lang="zh">锦绣未央(31)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215053300 +0800" stop="20261215061300 +0800">
+    <title lang="zh">锦绣未央(32)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215061300 +0800" stop="20261215065500 +0800">
+    <title lang="zh">锦绣未央(33)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215065500 +0800" stop="20261215070100 +0800">
+    <title lang="zh">探宝上博因AI而生第二季(8)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215070100 +0800" stop="20261215080000 +0800">
+    <title lang="zh">看东方</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215080000 +0800" stop="20261215090000 +0800">
+    <title lang="zh">看东方</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215090000 +0800" stop="20261215092100 +0800">
+    <title lang="zh">悬崖(8)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215092100 +0800" stop="20261215100300 +0800">
+    <title lang="zh">悬崖(9)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215100300 +0800" stop="20261215104400 +0800">
+    <title lang="zh">悬崖(10)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215104400 +0800" stop="20261215112700 +0800">
+    <title lang="zh">悬崖(11)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215112700 +0800" stop="20261215120000 +0800">
+    <title lang="zh">悬崖(12)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215120000 +0800" stop="20261215123000 +0800">
+    <title lang="zh">午间30分</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215123000 +0800" stop="20261215124200 +0800">
+    <title lang="zh">ShanghaiEye</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215124200 +0800" stop="20261215131500 +0800">
+    <title lang="zh">爱情悠悠药草香(35)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215131500 +0800" stop="20261215135500 +0800">
+    <title lang="zh">爱情悠悠药草香(36)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215135500 +0800" stop="20261215143400 +0800">
+    <title lang="zh">爱情悠悠药草香(37)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215143400 +0800" stop="20261215151400 +0800">
+    <title lang="zh">爱情悠悠药草香(38)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215151400 +0800" stop="20261215155400 +0800">
+    <title lang="zh">爱情悠悠药草香(39)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215155400 +0800" stop="20261215163300 +0800">
+    <title lang="zh">爱情悠悠药草香(40)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215163300 +0800" stop="20261215170800 +0800">
+    <title lang="zh">爱情悠悠药草香(41)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215170800 +0800" stop="20261215173300 +0800">
+    <title lang="zh">东方新娱乐</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215173300 +0800" stop="20261215180000 +0800">
+    <title lang="zh">名医话养生</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215180000 +0800" stop="20261215190000 +0800">
+    <title lang="zh">东方新闻</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215190000 +0800" stop="20261215193200 +0800">
+    <title lang="zh">转播中央台新闻联播</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215193200 +0800" stop="20261215201500 +0800">
+    <title lang="zh">兰香如故(20)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215201500 +0800" stop="20261215205700 +0800">
+    <title lang="zh">兰香如故(21)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215205700 +0800" stop="20261215210300 +0800">
+    <title lang="zh">&amp;lt;兰香如故&amp;gt;明日精彩看点</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215210300 +0800" stop="20261215210800 +0800">
+    <title lang="zh">东方看大剧</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215210800 +0800" stop="20261215212000 +0800">
+    <title lang="zh">叮!苏河湾来信(12)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215212000 +0800" stop="20261215220000 +0800">
+    <title lang="zh">今晚</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215220000 +0800" stop="20261215223500 +0800">
+    <title lang="zh">属于世界的鲁迅(3)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215223500 +0800" stop="20261215235200 +0800">
+    <title lang="zh">梦想改造家第十三季(11)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261215235200 +0800" stop="20261216000000 +0800">
+    <title lang="zh">锦绣未央(34)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216003400 +0800" stop="20261216011400 +0800">
+    <title lang="zh">锦绣未央(35)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216011400 +0800" stop="20261216011700 +0800">
+    <title lang="zh">明日精彩看点</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216011700 +0800" stop="20261216015800 +0800">
+    <title lang="zh">锦绣未央(36)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216015800 +0800" stop="20261216023900 +0800">
+    <title lang="zh">锦绣未央(37)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216023900 +0800" stop="20261216024200 +0800">
+    <title lang="zh">明日精彩看点</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216024200 +0800" stop="20261216032400 +0800">
+    <title lang="zh">锦绣未央(38)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216032400 +0800" stop="20261216040600 +0800">
+    <title lang="zh">锦绣未央(39)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216040600 +0800" stop="20261216040900 +0800">
+    <title lang="zh">明日精彩看点</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216040900 +0800" stop="20261216045100 +0800">
+    <title lang="zh">锦绣未央(40)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216045100 +0800" stop="20261216053300 +0800">
+    <title lang="zh">锦绣未央(41)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216053300 +0800" stop="20261216061300 +0800">
+    <title lang="zh">锦绣未央(42)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216061300 +0800" stop="20261216065500 +0800">
+    <title lang="zh">锦绣未央(43)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216065500 +0800" stop="20261216070000 +0800">
+    <title lang="zh">探宝上博因AI而生第二季(9):家爵</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216070000 +0800" stop="20261216070100 +0800">
+    <title lang="zh">中华人民共和国国歌</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216070100 +0800" stop="20261216085900 +0800">
+    <title lang="zh">看东方</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216085900 +0800" stop="20261216090100 +0800">
+    <title lang="zh">天气预报</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216090100 +0800" stop="20261216095300 +0800">
+    <title lang="zh">悬崖(13)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216095300 +0800" stop="20261216103400 +0800">
+    <title lang="zh">悬崖(14)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216103400 +0800" stop="20261216111700 +0800">
+    <title lang="zh">悬崖(15)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216111700 +0800" stop="20261216120000 +0800">
+    <title lang="zh">悬崖(16)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216120000 +0800" stop="20261216122600 +0800">
+    <title lang="zh">午间30分</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216122600 +0800" stop="20261216123000 +0800">
+    <title lang="zh">天气预报</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216123000 +0800" stop="20261216124200 +0800">
+    <title lang="zh">ShanghaiEye(476)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216124200 +0800" stop="20261216132200 +0800">
+    <title lang="zh">爱情悠悠药草香(42)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216132200 +0800" stop="20261216140100 +0800">
+    <title lang="zh">爱情悠悠药草香(43)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216140100 +0800" stop="20261216144100 +0800">
+    <title lang="zh">爱情悠悠药草香(44)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216144100 +0800" stop="20261216152100 +0800">
+    <title lang="zh">爱情悠悠药草香(45)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216152100 +0800" stop="20261216155600 +0800">
+    <title lang="zh">爱情悠悠药草香(46)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216155600 +0800" stop="20261216163000 +0800">
+    <title lang="zh">爱情悠悠药草香(47)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216163000 +0800" stop="20261216170100 +0800">
+    <title lang="zh">爱情悠悠药草香(48)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216170100 +0800" stop="20261216172600 +0800">
+    <title lang="zh">东方新娱乐</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216172600 +0800" stop="20261216175200 +0800">
+    <title lang="zh">名医话养生</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216175200 +0800" stop="20261216180000 +0800">
+    <title lang="zh">国宝时刻第二季(1):卜骨</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216180000 +0800" stop="20261216185700 +0800">
+    <title lang="zh">东方新闻</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216185700 +0800" stop="20261216190000 +0800">
+    <title lang="zh">天气预报</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216190000 +0800" stop="20261216193200 +0800">
+    <title lang="zh">转播中央台新闻联播</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216193200 +0800" stop="20261216201600 +0800">
+    <title lang="zh">兰香如故(22)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216201600 +0800" stop="20261216205700 +0800">
+    <title lang="zh">兰香如故(23)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216205700 +0800" stop="20261216210400 +0800">
+    <title lang="zh">明日精彩看点</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216210400 +0800" stop="20261216210800 +0800">
+    <title lang="zh">东方看大剧</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216210800 +0800" stop="20261216212000 +0800">
+    <title lang="zh">新51号兵站(1)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216212000 +0800" stop="20261216215900 +0800">
+    <title lang="zh">今晚</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216215900 +0800" stop="20261216220000 +0800">
+    <title lang="zh">天气预报</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216220000 +0800" stop="20261216222600 +0800">
+    <title lang="zh">锚点</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216222600 +0800" stop="20261216225200 +0800">
+    <title lang="zh">两说</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216225200 +0800" stop="20261216233200 +0800">
+    <title lang="zh">锦绣未央(44)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261216233200 +0800" stop="20261217001500 +0800">
+    <title lang="zh">锦绣未央(45)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217001600 +0800" stop="20261217001900 +0800">
+    <title lang="zh">明日精彩看点</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217001900 +0800" stop="20261217010100 +0800">
+    <title lang="zh">锦绣未央(46)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217010100 +0800" stop="20261217010400 +0800">
+    <title lang="zh">MV:听谁在唱歌</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217010400 +0800" stop="20261217014500 +0800">
+    <title lang="zh">锦绣未央(47)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217014500 +0800" stop="20261217014800 +0800">
+    <title lang="zh">明日精彩看点</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217014800 +0800" stop="20261217023200 +0800">
+    <title lang="zh">锦绣未央(48)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217023200 +0800" stop="20261217031400 +0800">
+    <title lang="zh">锦绣未央(49)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217031400 +0800" stop="20261217031700 +0800">
+    <title lang="zh">明日精彩看点</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217031700 +0800" stop="20261217040000 +0800">
+    <title lang="zh">锦绣未央(50)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217040000 +0800" stop="20261217044200 +0800">
+    <title lang="zh">锦绣未央(51)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217044200 +0800" stop="20261217044500 +0800">
+    <title lang="zh">明日精彩看点</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217044500 +0800" stop="20261217052800 +0800">
+    <title lang="zh">锦绣未央(52)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217052800 +0800" stop="20261217061000 +0800">
+    <title lang="zh">锦绣未央(53)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217061000 +0800" stop="20261217061300 +0800">
+    <title lang="zh">明日精彩看点</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217061300 +0800" stop="20261217064800 +0800">
+    <title lang="zh">锦绣未央(54)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217064800 +0800" stop="20261217065100 +0800">
+    <title lang="zh">探宝上博因AI而生第二季(10)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217065100 +0800" stop="20261217070000 +0800">
+    <title lang="zh">国宝时刻第二季(1):卜骨</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217070000 +0800" stop="20261217070100 +0800">
+    <title lang="zh">中华人民共和国国歌</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217070100 +0800" stop="20261217085900 +0800">
+    <title lang="zh">看东方</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217085900 +0800" stop="20261217090200 +0800">
+    <title lang="zh">天气预报</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217090200 +0800" stop="20261217094700 +0800">
+    <title lang="zh">悬崖(17)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217094700 +0800" stop="20261217102800 +0800">
+    <title lang="zh">悬崖(18)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217102800 +0800" stop="20261217110900 +0800">
+    <title lang="zh">悬崖(19)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217110900 +0800" stop="20261217120000 +0800">
+    <title lang="zh">悬崖</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217120000 +0800" stop="20261217122600 +0800">
+    <title lang="zh">午间30分</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217122600 +0800" stop="20261217123000 +0800">
+    <title lang="zh">天气预报</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217123000 +0800" stop="20261217124300 +0800">
+    <title lang="zh">ShanghaiEye</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217124300 +0800" stop="20261217132400 +0800">
+    <title lang="zh">早春晴朗(1)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217132400 +0800" stop="20261217140900 +0800">
+    <title lang="zh">早春晴朗(2)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217140900 +0800" stop="20261217145300 +0800">
+    <title lang="zh">早春晴朗(3)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217145300 +0800" stop="20261217154000 +0800">
+    <title lang="zh">早春晴朗(4)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217154000 +0800" stop="20261217162300 +0800">
+    <title lang="zh">早春晴朗(5)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217162300 +0800" stop="20261217170000 +0800">
+    <title lang="zh">早春晴朗精编(6)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217170000 +0800" stop="20261217172600 +0800">
+    <title lang="zh">东方新娱乐</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217172600 +0800" stop="20261217175100 +0800">
+    <title lang="zh">名医话养生(70)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217175100 +0800" stop="20261217180000 +0800">
+    <title lang="zh">国宝时刻第二季(2):大禾方鼎</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217180000 +0800" stop="20261217185700 +0800">
+    <title lang="zh">东方新闻</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217185700 +0800" stop="20261217190000 +0800">
+    <title lang="zh">天气预报</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217190000 +0800" stop="20261217193200 +0800">
+    <title lang="zh">转播中央台新闻联播</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217193200 +0800" stop="20261217201600 +0800">
+    <title lang="zh">兰香如故(24)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217201600 +0800" stop="20261217205700 +0800">
+    <title lang="zh">兰香如故(25)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217205700 +0800" stop="20261217210400 +0800">
+    <title lang="zh">明日精彩看点</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217210400 +0800" stop="20261217210700 +0800">
+    <title lang="zh">东方看大剧</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217210700 +0800" stop="20261217212000 +0800">
+    <title lang="zh">新51号兵站(2)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217212000 +0800" stop="20261217215900 +0800">
+    <title lang="zh">今晚</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217215900 +0800" stop="20261217220100 +0800">
+    <title lang="zh">天气预报</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217220100 +0800" stop="20261217232100 +0800">
+    <title lang="zh">梦想改造家第十三季(12)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217232100 +0800" stop="20261217234600 +0800">
+    <title lang="zh">1/7</title>
+  </programme>
+  <programme channel="东方卫视" start="20261217234600 +0800" stop="20261218002100 +0800">
+    <title lang="zh">美人心计(1)</title>
+  </programme>
+  <programme channel="东方卫视" start="20261218002100 +0800" stop="20261218010400 +0800">
+    <title lang="zh">美人心计(2)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218010400 +0800" stop="20261218010700 +0800">
+    <title lang="zh">《兰香如故》明日精彩看点</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218010700 +0800" stop="20261218015200 +0800">
+    <title lang="zh">美人心计(3)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218015200 +0800" stop="20261218023400 +0800">
+    <title lang="zh">美人心计(4)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218023400 +0800" stop="20261218023700 +0800">
+    <title lang="zh">《兰香如故》明日精彩看点</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218023700 +0800" stop="20261218032100 +0800">
+    <title lang="zh">美人心计(5)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218032100 +0800" stop="20261218040300 +0800">
+    <title lang="zh">美人心计(6)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218040300 +0800" stop="20261218040600 +0800">
+    <title lang="zh">《兰香如故》明日精彩看点</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218040600 +0800" stop="20261218045000 +0800">
+    <title lang="zh">美人心计(7)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218045000 +0800" stop="20261218053300 +0800">
+    <title lang="zh">美人心计(8)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218053300 +0800" stop="20261218061700 +0800">
+    <title lang="zh">美人心计(9)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218061700 +0800" stop="20261218064700 +0800">
+    <title lang="zh">美人心计精编(10)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218064700 +0800" stop="20261218065100 +0800">
+    <title lang="zh">探宝上博因AI而生第二季(11)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218065100 +0800" stop="20261218070000 +0800">
+    <title lang="zh">国宝时刻第二季(2)：大禾方鼎</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218070000 +0800" stop="20261218070100 +0800">
+    <title lang="zh">中华人民共和国国歌</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218070100 +0800" stop="20261218085900 +0800">
+    <title lang="zh">看东方</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218085900 +0800" stop="20261218090200 +0800">
+    <title lang="zh">天气预报</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218090200 +0800" stop="20261218093900 +0800">
+    <title lang="zh">悬崖(21)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218093900 +0800" stop="20261218102400 +0800">
+    <title lang="zh">悬崖(22)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218102400 +0800" stop="20261218110900 +0800">
+    <title lang="zh">悬崖(23)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218110900 +0800" stop="20261218120000 +0800">
+    <title lang="zh">悬崖</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218120000 +0800" stop="20261218122600 +0800">
+    <title lang="zh">午间30分</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218122600 +0800" stop="20261218123000 +0800">
+    <title lang="zh">天气预报</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218123000 +0800" stop="20261218124200 +0800">
+    <title lang="zh">ShanghaiEye(478)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218124200 +0800" stop="20261218132500 +0800">
+    <title lang="zh">早春晴朗(7)</title>
+    <desc lang="zh">欢迎使用</desc>
+  </programme>
+  <programme channel="东方卫视" start="20261218132500 +0800" stop="20261218140900 +0800">
+    <title lang="zh">早春晴朗(8)</title>
+    <desc lang="zh">欢迎使用</desc>
   </programme>
   <programme channel="云南卫视" start="20261210000000 +0800" stop="20261210005400 +0800">
     <title lang="zh">你的传奇之危机四伏(6)</title>
@@ -56600,6 +58030,147 @@
   <programme start="20261216232500 +0800" stop="20261217002500 +0800" channel="1649">
     <title>科学动物园-2022-9</title>
   </programme>
+  <programme start="20261216003400 +0800" stop="20261216011400 +0800" channel="31">
+    <title>锦绣未央(35)</title>
+  </programme>
+  <programme start="20261216011400 +0800" stop="20261216011700 +0800" channel="31">
+    <title>明日精彩看点</title>
+  </programme>
+  <programme start="20261216011700 +0800" stop="20261216015800 +0800" channel="31">
+    <title>锦绣未央(36)</title>
+  </programme>
+  <programme start="20261216015800 +0800" stop="20261216023900 +0800" channel="31">
+    <title>锦绣未央(37)</title>
+  </programme>
+  <programme start="20261216023900 +0800" stop="20261216024200 +0800" channel="31">
+    <title>明日精彩看点</title>
+  </programme>
+  <programme start="20261216024200 +0800" stop="20261216032400 +0800" channel="31">
+    <title>锦绣未央(38)</title>
+  </programme>
+  <programme start="20261216032400 +0800" stop="20261216040600 +0800" channel="31">
+    <title>锦绣未央(39)</title>
+  </programme>
+  <programme start="20261216040600 +0800" stop="20261216040900 +0800" channel="31">
+    <title>明日精彩看点</title>
+  </programme>
+  <programme start="20261216040900 +0800" stop="20261216045100 +0800" channel="31">
+    <title>锦绣未央(40)</title>
+  </programme>
+  <programme start="20261216045100 +0800" stop="20261216053300 +0800" channel="31">
+    <title>锦绣未央(41)</title>
+  </programme>
+  <programme start="20261216053300 +0800" stop="20261216061300 +0800" channel="31">
+    <title>锦绣未央(42)</title>
+  </programme>
+  <programme start="20261216061300 +0800" stop="20261216065500 +0800" channel="31">
+    <title>锦绣未央(43)</title>
+  </programme>
+  <programme start="20261216065500 +0800" stop="20261216070000 +0800" channel="31">
+    <title>探宝上博因AI而生第二季(9):家爵</title>
+  </programme>
+  <programme start="20261216070000 +0800" stop="20261216070100 +0800" channel="31">
+    <title>中华人民共和国国歌</title>
+  </programme>
+  <programme start="20261216070100 +0800" stop="20261216085900 +0800" channel="31">
+    <title>看东方</title>
+  </programme>
+  <programme start="20261216085900 +0800" stop="20261216090100 +0800" channel="31">
+    <title>天气预报</title>
+  </programme>
+  <programme start="20261216090100 +0800" stop="20261216095300 +0800" channel="31">
+    <title>悬崖(13)</title>
+  </programme>
+  <programme start="20261216095300 +0800" stop="20261216103400 +0800" channel="31">
+    <title>悬崖(14)</title>
+  </programme>
+  <programme start="20261216103400 +0800" stop="20261216111700 +0800" channel="31">
+    <title>悬崖(15)</title>
+  </programme>
+  <programme start="20261216111700 +0800" stop="20261216120000 +0800" channel="31">
+    <title>悬崖(16)</title>
+  </programme>
+  <programme start="20261216120000 +0800" stop="20261216122600 +0800" channel="31">
+    <title>午间30分</title>
+  </programme>
+  <programme start="20261216122600 +0800" stop="20261216123000 +0800" channel="31">
+    <title>天气预报</title>
+  </programme>
+  <programme start="20261216123000 +0800" stop="20261216124200 +0800" channel="31">
+    <title>ShanghaiEye(476)</title>
+  </programme>
+  <programme start="20261216124200 +0800" stop="20261216132200 +0800" channel="31">
+    <title>爱情悠悠药草香(42)</title>
+  </programme>
+  <programme start="20261216132200 +0800" stop="20261216140100 +0800" channel="31">
+    <title>爱情悠悠药草香(43)</title>
+  </programme>
+  <programme start="20261216140100 +0800" stop="20261216144100 +0800" channel="31">
+    <title>爱情悠悠药草香(44)</title>
+  </programme>
+  <programme start="20261216144100 +0800" stop="20261216152100 +0800" channel="31">
+    <title>爱情悠悠药草香(45)</title>
+  </programme>
+  <programme start="20261216152100 +0800" stop="20261216155600 +0800" channel="31">
+    <title>爱情悠悠药草香(46)</title>
+  </programme>
+  <programme start="20261216155600 +0800" stop="20261216163000 +0800" channel="31">
+    <title>爱情悠悠药草香(47)</title>
+  </programme>
+  <programme start="20261216163000 +0800" stop="20261216170100 +0800" channel="31">
+    <title>爱情悠悠药草香(48)</title>
+  </programme>
+  <programme start="20261216170100 +0800" stop="20261216172600 +0800" channel="31">
+    <title>东方新娱乐</title>
+  </programme>
+  <programme start="20261216172600 +0800" stop="20261216175200 +0800" channel="31">
+    <title>名医话养生</title>
+  </programme>
+  <programme start="20261216175200 +0800" stop="20261216180000 +0800" channel="31">
+    <title>国宝时刻第二季(1):卜骨</title>
+  </programme>
+  <programme start="20261216180000 +0800" stop="20261216185700 +0800" channel="31">
+    <title>东方新闻</title>
+  </programme>
+  <programme start="20261216185700 +0800" stop="20261216190000 +0800" channel="31">
+    <title>天气预报</title>
+  </programme>
+  <programme start="20261216190000 +0800" stop="20261216193200 +0800" channel="31">
+    <title>转播中央台新闻联播</title>
+  </programme>
+  <programme start="20261216193200 +0800" stop="20261216201600 +0800" channel="31">
+    <title>兰香如故(22)</title>
+  </programme>
+  <programme start="20261216201600 +0800" stop="20261216205700 +0800" channel="31">
+    <title>兰香如故(23)</title>
+  </programme>
+  <programme start="20261216205700 +0800" stop="20261216210400 +0800" channel="31">
+    <title>明日精彩看点</title>
+  </programme>
+  <programme start="20261216210400 +0800" stop="20261216210800 +0800" channel="31">
+    <title>东方看大剧</title>
+  </programme>
+  <programme start="20261216210800 +0800" stop="20261216212000 +0800" channel="31">
+    <title>新51号兵站(1)</title>
+  </programme>
+  <programme start="20261216212000 +0800" stop="20261216215900 +0800" channel="31">
+    <title>今晚</title>
+  </programme>
+  <programme start="20261216215900 +0800" stop="20261216220000 +0800" channel="31">
+    <title>天气预报</title>
+  </programme>
+  <programme start="20261216220000 +0800" stop="20261216222600 +0800" channel="31">
+    <title>锚点</title>
+  </programme>
+  <programme start="20261216222600 +0800" stop="20261216225200 +0800" channel="31">
+    <title>两说</title>
+  </programme>
+  <programme start="20261216225200 +0800" stop="20261216233200 +0800" channel="31">
+    <title>锦绣未央(44)</title>
+  </programme>
+  <programme start="20261216233200 +0800" stop="20261217001500 +0800" channel="31">
+    <title>锦绣未央(45)</title>
+  </programme>
   <programme start="20261216003800 +0800" stop="20261216014300 +0800" channel="58">
     <title>你的传奇之危机四伏(37)</title>
   </programme>
@@ -62986,6 +64557,153 @@
   </programme>
   <programme start="20261217232600 +0800" stop="20261218002600 +0800" channel="1649">
     <title>科学动物园-2022-10</title>
+  </programme>
+  <programme start="20261217001600 +0800" stop="20261217001900 +0800" channel="31">
+    <title>明日精彩看点</title>
+  </programme>
+  <programme start="20261217001900 +0800" stop="20261217010100 +0800" channel="31">
+    <title>锦绣未央(46)</title>
+  </programme>
+  <programme start="20261217010100 +0800" stop="20261217010400 +0800" channel="31">
+    <title>MV:听谁在唱歌</title>
+  </programme>
+  <programme start="20261217010400 +0800" stop="20261217014500 +0800" channel="31">
+    <title>锦绣未央(47)</title>
+  </programme>
+  <programme start="20261217014500 +0800" stop="20261217014800 +0800" channel="31">
+    <title>明日精彩看点</title>
+  </programme>
+  <programme start="20261217014800 +0800" stop="20261217023200 +0800" channel="31">
+    <title>锦绣未央(48)</title>
+  </programme>
+  <programme start="20261217023200 +0800" stop="20261217031400 +0800" channel="31">
+    <title>锦绣未央(49)</title>
+  </programme>
+  <programme start="20261217031400 +0800" stop="20261217031700 +0800" channel="31">
+    <title>明日精彩看点</title>
+  </programme>
+  <programme start="20261217031700 +0800" stop="20261217040000 +0800" channel="31">
+    <title>锦绣未央(50)</title>
+  </programme>
+  <programme start="20261217040000 +0800" stop="20261217044200 +0800" channel="31">
+    <title>锦绣未央(51)</title>
+  </programme>
+  <programme start="20261217044200 +0800" stop="20261217044500 +0800" channel="31">
+    <title>明日精彩看点</title>
+  </programme>
+  <programme start="20261217044500 +0800" stop="20261217052800 +0800" channel="31">
+    <title>锦绣未央(52)</title>
+  </programme>
+  <programme start="20261217052800 +0800" stop="20261217061000 +0800" channel="31">
+    <title>锦绣未央(53)</title>
+  </programme>
+  <programme start="20261217061000 +0800" stop="20261217061300 +0800" channel="31">
+    <title>明日精彩看点</title>
+  </programme>
+  <programme start="20261217061300 +0800" stop="20261217064800 +0800" channel="31">
+    <title>锦绣未央(54)</title>
+  </programme>
+  <programme start="20261217064800 +0800" stop="20261217065100 +0800" channel="31">
+    <title>探宝上博因AI而生第二季(10)</title>
+  </programme>
+  <programme start="20261217065100 +0800" stop="20261217070000 +0800" channel="31">
+    <title>国宝时刻第二季(1):卜骨</title>
+  </programme>
+  <programme start="20261217070000 +0800" stop="20261217070100 +0800" channel="31">
+    <title>中华人民共和国国歌</title>
+  </programme>
+  <programme start="20261217070100 +0800" stop="20261217085900 +0800" channel="31">
+    <title>看东方</title>
+  </programme>
+  <programme start="20261217085900 +0800" stop="20261217090200 +0800" channel="31">
+    <title>天气预报</title>
+  </programme>
+  <programme start="20261217090200 +0800" stop="20261217094700 +0800" channel="31">
+    <title>悬崖(17)</title>
+  </programme>
+  <programme start="20261217094700 +0800" stop="20261217102800 +0800" channel="31">
+    <title>悬崖(18)</title>
+  </programme>
+  <programme start="20261217102800 +0800" stop="20261217110900 +0800" channel="31">
+    <title>悬崖(19)</title>
+  </programme>
+  <programme start="20261217110900 +0800" stop="20261217120000 +0800" channel="31">
+    <title>悬崖</title>
+  </programme>
+  <programme start="20261217120000 +0800" stop="20261217122600 +0800" channel="31">
+    <title>午间30分</title>
+  </programme>
+  <programme start="20261217122600 +0800" stop="20261217123000 +0800" channel="31">
+    <title>天气预报</title>
+  </programme>
+  <programme start="20261217123000 +0800" stop="20261217124300 +0800" channel="31">
+    <title>ShanghaiEye</title>
+  </programme>
+  <programme start="20261217124300 +0800" stop="20261217132400 +0800" channel="31">
+    <title>早春晴朗(1)</title>
+  </programme>
+  <programme start="20261217132400 +0800" stop="20261217140900 +0800" channel="31">
+    <title>早春晴朗(2)</title>
+  </programme>
+  <programme start="20261217140900 +0800" stop="20261217145300 +0800" channel="31">
+    <title>早春晴朗(3)</title>
+  </programme>
+  <programme start="20261217145300 +0800" stop="20261217154000 +0800" channel="31">
+    <title>早春晴朗(4)</title>
+  </programme>
+  <programme start="20261217154000 +0800" stop="20261217162300 +0800" channel="31">
+    <title>早春晴朗(5)</title>
+  </programme>
+  <programme start="20261217162300 +0800" stop="20261217170000 +0800" channel="31">
+    <title>早春晴朗精编(6)</title>
+  </programme>
+  <programme start="20261217170000 +0800" stop="20261217172600 +0800" channel="31">
+    <title>东方新娱乐</title>
+  </programme>
+  <programme start="20261217172600 +0800" stop="20261217175100 +0800" channel="31">
+    <title>名医话养生(70)</title>
+  </programme>
+  <programme start="20261217175100 +0800" stop="20261217180000 +0800" channel="31">
+    <title>国宝时刻第二季(2):大禾方鼎</title>
+  </programme>
+  <programme start="20261217180000 +0800" stop="20261217185700 +0800" channel="31">
+    <title>东方新闻</title>
+  </programme>
+  <programme start="20261217185700 +0800" stop="20261217190000 +0800" channel="31">
+    <title>天气预报</title>
+  </programme>
+  <programme start="20261217190000 +0800" stop="20261217193200 +0800" channel="31">
+    <title>转播中央台新闻联播</title>
+  </programme>
+  <programme start="20261217193200 +0800" stop="20261217201600 +0800" channel="31">
+    <title>兰香如故(24)</title>
+  </programme>
+  <programme start="20261217201600 +0800" stop="20261217205700 +0800" channel="31">
+    <title>兰香如故(25)</title>
+  </programme>
+  <programme start="20261217205700 +0800" stop="20261217210400 +0800" channel="31">
+    <title>明日精彩看点</title>
+  </programme>
+  <programme start="20261217210400 +0800" stop="20261217210700 +0800" channel="31">
+    <title>东方看大剧</title>
+  </programme>
+  <programme start="20261217210700 +0800" stop="20261217212000 +0800" channel="31">
+    <title>新51号兵站(2)</title>
+  </programme>
+  <programme start="20261217212000 +0800" stop="20261217215900 +0800" channel="31">
+    <title>今晚</title>
+  </programme>
+  <programme start="20261217215900 +0800" stop="20261217220100 +0800" channel="31">
+    <title>天气预报</title>
+  </programme>
+  <programme start="20261217220100 +0800" stop="20261217232100 +0800" channel="31">
+    <title>梦想改造家第十三季(12)</title>
+  </programme>
+  <programme start="20261217232100 +0800" stop="20261217234600 +0800" channel="31">
+    <title>1/7</title>
+  </programme>
+  <programme start="20261217234600 +0800" stop="20261218002100 +0800" channel="31">
+    <title>美人心计(1)</title>
   </programme>
   <programme start="20261217004300 +0800" stop="20261217014800 +0800" channel="58">
     <title>你的传奇之危机四伏(42)</title>
@@ -74662,6 +76380,93 @@
   <programme start="20261217120000 +0800" stop="20261217130400 +0800" channel="北京卫视4K">
     <title lang="zh">特别关注</title>
     <desc lang="zh">《特别关注》是一档以民生新闻为定位的新闻栏目。始终坚持“关注社会发展、贴近百姓生活”的栏目宗旨。力求用特快的速度、特别的视角、特色的电视手段，突出平民化、地域性、服务性的特点，致力于真实客观的诠释新闻事件，理性细致的关注点滴生活。倾听百姓心声、报道百姓关心的事、身边的事、困难的事、烦心的事。为百姓排忧解难，为政府上传下达搭建沟通理解的桥梁。《特别关注》自从2000年11月16日开播以来，在北京一直拥有非常高的收视率。</desc>
+  </programme>
+  <programme start="20261215131000 +0800" stop="20261215134900 +0800" channel="东方卫视">
+    <title lang="zh">爱情悠悠药草香(36)</title>
+    <desc lang="zh">电视剧《爱情悠悠药草香》是由上海辛迪加影视有限公司出品的48集电视剧。该剧以民国时期医药世家白家为背景，讲述封建制度下，大家族恩怨情愁，爱恨纠葛的悲喜故事。由蒋家骏导演，娄艺潇、宣萱、韩栋、钱泳辰、倪虹洁领衔主演。该剧于2013年8月15日登陆安徽卫视、江苏卫视黄金档联合播出。药草世家白家的大儿子乾枫三年前外出经商遇难，留下善良的未婚妻采薇，采薇被二少奶奶马馥芳陷害，被迫嫁给白家二少爷乾笙，白乾笙对采薇的爱恋和呵护引来正室马馥芳和妾室秋琳的妒忌。马馥芳多年不孕，产生诸多矛盾，采薇通过自己的智慧和善良一一化解，也在与乾笙的相处中渐渐产生的感情。此时，死里逃生的白乾枫回到了白家，并被马馥芳利用，使采薇陷入困境。后来白家遭人暗算，经历灭顶之灾。庭院中的女人们，最终在国仇家难中团结起来，找到了身为女性的意义，并找到了新的奋斗方向。</desc>
+  </programme>
+  <programme start="20261215134900 +0800" stop="20261215142800 +0800" channel="东方卫视">
+    <title lang="zh">爱情悠悠药草香(37)</title>
+    <desc lang="zh">电视剧《爱情悠悠药草香》是由上海辛迪加影视有限公司出品的48集电视剧。该剧以民国时期医药世家白家为背景，讲述封建制度下，大家族恩怨情愁，爱恨纠葛的悲喜故事。由蒋家骏导演，娄艺潇、宣萱、韩栋、钱泳辰、倪虹洁领衔主演。该剧于2013年8月15日登陆安徽卫视、江苏卫视黄金档联合播出。药草世家白家的大儿子乾枫三年前外出经商遇难，留下善良的未婚妻采薇，采薇被二少奶奶马馥芳陷害，被迫嫁给白家二少爷乾笙，白乾笙对采薇的爱恋和呵护引来正室马馥芳和妾室秋琳的妒忌。马馥芳多年不孕，产生诸多矛盾，采薇通过自己的智慧和善良一一化解，也在与乾笙的相处中渐渐产生的感情。此时，死里逃生的白乾枫回到了白家，并被马馥芳利用，使采薇陷入困境。后来白家遭人暗算，经历灭顶之灾。庭院中的女人们，最终在国仇家难中团结起来，找到了身为女性的意义，并找到了新的奋斗方向。</desc>
+  </programme>
+  <programme start="20261215142800 +0800" stop="20261215150800 +0800" channel="东方卫视">
+    <title lang="zh">爱情悠悠药草香(38)</title>
+    <desc lang="zh">电视剧《爱情悠悠药草香》是由上海辛迪加影视有限公司出品的48集电视剧。该剧以民国时期医药世家白家为背景，讲述封建制度下，大家族恩怨情愁，爱恨纠葛的悲喜故事。由蒋家骏导演，娄艺潇、宣萱、韩栋、钱泳辰、倪虹洁领衔主演。该剧于2013年8月15日登陆安徽卫视、江苏卫视黄金档联合播出。药草世家白家的大儿子乾枫三年前外出经商遇难，留下善良的未婚妻采薇，采薇被二少奶奶马馥芳陷害，被迫嫁给白家二少爷乾笙，白乾笙对采薇的爱恋和呵护引来正室马馥芳和妾室秋琳的妒忌。马馥芳多年不孕，产生诸多矛盾，采薇通过自己的智慧和善良一一化解，也在与乾笙的相处中渐渐产生的感情。此时，死里逃生的白乾枫回到了白家，并被马馥芳利用，使采薇陷入困境。后来白家遭人暗算，经历灭顶之灾。庭院中的女人们，最终在国仇家难中团结起来，找到了身为女性的意义，并找到了新的奋斗方向。</desc>
+  </programme>
+  <programme start="20261215150800 +0800" stop="20261215154800 +0800" channel="东方卫视">
+    <title lang="zh">爱情悠悠药草香(39)</title>
+    <desc lang="zh">电视剧《爱情悠悠药草香》是由上海辛迪加影视有限公司出品的48集电视剧。该剧以民国时期医药世家白家为背景，讲述封建制度下，大家族恩怨情愁，爱恨纠葛的悲喜故事。由蒋家骏导演，娄艺潇、宣萱、韩栋、钱泳辰、倪虹洁领衔主演。该剧于2013年8月15日登陆安徽卫视、江苏卫视黄金档联合播出。药草世家白家的大儿子乾枫三年前外出经商遇难，留下善良的未婚妻采薇，采薇被二少奶奶马馥芳陷害，被迫嫁给白家二少爷乾笙，白乾笙对采薇的爱恋和呵护引来正室马馥芳和妾室秋琳的妒忌。马馥芳多年不孕，产生诸多矛盾，采薇通过自己的智慧和善良一一化解，也在与乾笙的相处中渐渐产生的感情。此时，死里逃生的白乾枫回到了白家，并被马馥芳利用，使采薇陷入困境。后来白家遭人暗算，经历灭顶之灾。庭院中的女人们，最终在国仇家难中团结起来，找到了身为女性的意义，并找到了新的奋斗方向。</desc>
+  </programme>
+  <programme start="20261215154800 +0800" stop="20261215162700 +0800" channel="东方卫视">
+    <title lang="zh">爱情悠悠药草香(40)</title>
+    <desc lang="zh">电视剧《爱情悠悠药草香》是由上海辛迪加影视有限公司出品的48集电视剧。该剧以民国时期医药世家白家为背景，讲述封建制度下，大家族恩怨情愁，爱恨纠葛的悲喜故事。由蒋家骏导演，娄艺潇、宣萱、韩栋、钱泳辰、倪虹洁领衔主演。该剧于2013年8月15日登陆安徽卫视、江苏卫视黄金档联合播出。药草世家白家的大儿子乾枫三年前外出经商遇难，留下善良的未婚妻采薇，采薇被二少奶奶马馥芳陷害，被迫嫁给白家二少爷乾笙，白乾笙对采薇的爱恋和呵护引来正室马馥芳和妾室秋琳的妒忌。马馥芳多年不孕，产生诸多矛盾，采薇通过自己的智慧和善良一一化解，也在与乾笙的相处中渐渐产生的感情。此时，死里逃生的白乾枫回到了白家，并被马馥芳利用，使采薇陷入困境。后来白家遭人暗算，经历灭顶之灾。庭院中的女人们，最终在国仇家难中团结起来，找到了身为女性的意义，并找到了新的奋斗方向。</desc>
+  </programme>
+  <programme start="20261215162700 +0800" stop="20261215170700 +0800" channel="东方卫视">
+    <title lang="zh">爱情悠悠药草香(41)</title>
+    <desc lang="zh">电视剧《爱情悠悠药草香》是由上海辛迪加影视有限公司出品的48集电视剧。该剧以民国时期医药世家白家为背景，讲述封建制度下，大家族恩怨情愁，爱恨纠葛的悲喜故事。由蒋家骏导演，娄艺潇、宣萱、韩栋、钱泳辰、倪虹洁领衔主演。该剧于2013年8月15日登陆安徽卫视、江苏卫视黄金档联合播出。药草世家白家的大儿子乾枫三年前外出经商遇难，留下善良的未婚妻采薇，采薇被二少奶奶马馥芳陷害，被迫嫁给白家二少爷乾笙，白乾笙对采薇的爱恋和呵护引来正室马馥芳和妾室秋琳的妒忌。马馥芳多年不孕，产生诸多矛盾，采薇通过自己的智慧和善良一一化解，也在与乾笙的相处中渐渐产生的感情。此时，死里逃生的白乾枫回到了白家，并被马馥芳利用，使采薇陷入困境。后来白家遭人暗算，经历灭顶之灾。庭院中的女人们，最终在国仇家难中团结起来，找到了身为女性的意义，并找到了新的奋斗方向。</desc>
+  </programme>
+  <programme start="20261215170700 +0800" stop="20261215173300 +0800" channel="东方卫视">
+    <title lang="zh">东方新娱乐</title>
+    <desc lang="zh">每天17点的《东方新娱乐》将追最新的娱乐资讯、去最热的活动现场、评最火的文娱话题，打造文娱资讯风向标。</desc>
+  </programme>
+  <programme start="20261215180000 +0800" stop="20261215185700 +0800" channel="东方卫视">
+    <title lang="zh">东方新闻</title>
+    <desc lang="zh">上海文广新闻传媒集团新闻综合频道以综合性滚动新闻为基本构架，新闻性栏目为延伸，大型新闻深度报道为依托，呈现世界风云变幻，透视社会热点问题，聚焦重大新闻事件。</desc>
+  </programme>
+  <programme start="20261215185700 +0800" stop="20261215190000 +0800" channel="东方卫视">
+    <title lang="zh">天气预报</title>
+    <desc lang="zh">《天气预报》为您提供天气气象信息,及时发布天气预报、灾害预警、气象云图、台风、暴雨雪等气象信息,为人民的生产生活提供全面精确的气象服务。</desc>
+  </programme>
+  <programme start="20261215212000 +0800" stop="20261215215900 +0800" channel="东方卫视">
+    <title lang="zh">今晚</title>
+    <desc lang="zh">日播栏目《今晚》涉足读书、赏画、看电影、赏舞、观剧、摄影等多艺术门类，共品经典佳作。</desc>
+  </programme>
+  <programme start="20261215215900 +0800" stop="20261215220000 +0800" channel="东方卫视">
+    <title lang="zh">天气预报</title>
+    <desc lang="zh">《天气预报》为您提供天气气象信息,及时发布天气预报、灾害预警、气象云图、台风、暴雨雪等气象信息,为人民的生产生活提供全面精确的气象服务。</desc>
+  </programme>
+  <programme start="20261215220000 +0800" stop="20261215223100 +0800" channel="东方卫视">
+    <title lang="zh">属于世界的鲁迅(3)</title>
+  </programme>
+  <programme start="20261215223100 +0800" stop="20261215223600 +0800" channel="东方卫视">
+    <title lang="zh">述说第二季(10)</title>
+    <desc lang="zh">《述说》第一季纪录片共10集，以“我的述说，唤醒历史”为主题，立足上海具有代表性的红色地标与历史故事，采用“第一人称自述”与“拟人化”叙事，用每集3-5分钟的微纪录片形式，为红色文化传播注入活力。</desc>
+  </programme>
+  <programme start="20261215223600 +0800" stop="20261215235300 +0800" channel="东方卫视">
+    <title lang="zh">梦想改造家第十三季(11)</title>
+  </programme>
+  <programme start="20261215235300 +0800" stop="20261216003400 +0800" channel="东方卫视">
+    <title lang="zh">锦绣未央(34)</title>
+  </programme>
+  <programme start="20261216090100 +0800" stop="20261216095200 +0800" channel="东方卫视">
+    <title lang="zh">悬崖(13)</title>
+    <desc lang="zh">《悬崖》是一部谍战剧，讲述地下党员在伪满洲国时期的潜伏生活。剧中张嘉译饰演的周乙形象深入人心，展现了地下工作者的艰辛与坚守。</desc>
+  </programme>
+  <programme start="20261216095200 +0800" stop="20261216103400 +0800" channel="东方卫视">
+    <title lang="zh">悬崖(14)</title>
+    <desc lang="zh">《悬崖》是一部谍战剧，讲述地下党员在伪满洲国时期的潜伏生活。剧中张嘉译饰演的周乙形象深入人心，展现了地下工作者的艰辛与坚守。</desc>
+  </programme>
+  <programme start="20261216103400 +0800" stop="20261216111600 +0800" channel="东方卫视">
+    <title lang="zh">悬崖(15)</title>
+    <desc lang="zh">《悬崖》是一部谍战剧，讲述地下党员在伪满洲国时期的潜伏生活。剧中张嘉译饰演的周乙形象深入人心，展现了地下工作者的艰辛与坚守。</desc>
+  </programme>
+  <programme start="20261216111600 +0800" stop="20261216120000 +0800" channel="东方卫视">
+    <title lang="zh">悬崖(16)</title>
+    <desc lang="zh">《悬崖》是一部谍战剧，讲述地下党员在伪满洲国时期的潜伏生活。剧中张嘉译饰演的周乙形象深入人心，展现了地下工作者的艰辛与坚守。</desc>
+  </programme>
+  <programme start="20261216152100 +0800" stop="20261216155500 +0800" channel="东方卫视">
+    <title lang="zh">爱情悠悠药草香(46)</title>
+    <desc lang="zh">电视剧《爱情悠悠药草香》是由上海辛迪加影视有限公司出品的48集电视剧。该剧以民国时期医药世家白家为背景，讲述封建制度下，大家族恩怨情愁，爱恨纠葛的悲喜故事。由蒋家骏导演，娄艺潇、宣萱、韩栋、钱泳辰、倪虹洁领衔主演。该剧于2013年8月15日登陆安徽卫视、江苏卫视黄金档联合播出。药草世家白家的大儿子乾枫三年前外出经商遇难，留下善良的未婚妻采薇，采薇被二少奶奶马馥芳陷害，被迫嫁给白家二少爷乾笙，白乾笙对采薇的爱恋和呵护引来正室马馥芳和妾室秋琳的妒忌。马馥芳多年不孕，产生诸多矛盾，采薇通过自己的智慧和善良一一化解，也在与乾笙的相处中渐渐产生的感情。此时，死里逃生的白乾枫回到了白家，并被马馥芳利用，使采薇陷入困境。后来白家遭人暗算，经历灭顶之灾。庭院中的女人们，最终在国仇家难中团结起来，找到了身为女性的意义，并找到了新的奋斗方向。</desc>
+  </programme>
+  <programme start="20261216155500 +0800" stop="20261216163000 +0800" channel="东方卫视">
+    <title lang="zh">爱情悠悠药草香(47)</title>
+    <desc lang="zh">电视剧《爱情悠悠药草香》是由上海辛迪加影视有限公司出品的48集电视剧。该剧以民国时期医药世家白家为背景，讲述封建制度下，大家族恩怨情愁，爱恨纠葛的悲喜故事。由蒋家骏导演，娄艺潇、宣萱、韩栋、钱泳辰、倪虹洁领衔主演。该剧于2013年8月15日登陆安徽卫视、江苏卫视黄金档联合播出。药草世家白家的大儿子乾枫三年前外出经商遇难，留下善良的未婚妻采薇，采薇被二少奶奶马馥芳陷害，被迫嫁给白家二少爷乾笙，白乾笙对采薇的爱恋和呵护引来正室马馥芳和妾室秋琳的妒忌。马馥芳多年不孕，产生诸多矛盾，采薇通过自己的智慧和善良一一化解，也在与乾笙的相处中渐渐产生的感情。此时，死里逃生的白乾枫回到了白家，并被马馥芳利用，使采薇陷入困境。后来白家遭人暗算，经历灭顶之灾。庭院中的女人们，最终在国仇家难中团结起来，找到了身为女性的意义，并找到了新的奋斗方向。</desc>
+  </programme>
+  <programme start="20261216225200 +0800" stop="20261216233400 +0800" channel="东方卫视">
+    <title lang="zh">锦绣未央(44)</title>
+  </programme>
+  <programme start="20261216233400 +0800" stop="20261217001600 +0800" channel="东方卫视">
+    <title lang="zh">锦绣未央(45)</title>
   </programme>
   <programme start="20261215130000 +0800" stop="20261215130500 +0800" channel="甘肃卫视">
     <title lang="zh">午间天气预报</title>
