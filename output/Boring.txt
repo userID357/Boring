@@ -1,4 +1,4 @@
-# Boring 重新分组  20261216-14:29
+# Boring 重新分组  20261216-15:33
 超高清,#genre#
 CCTV4K,http://129.204.52.87:1800/relay/ysp-cctv4k.m3u8
 CCTV4K,http://113.103.53.17:8686/udp/239.77.0.194:5146
@@ -5451,8 +5451,8 @@ CHC家庭影院,http://175.24.134.198:1234/644368373
 武术世界,http://mg.cttv.vip/migu.php?pid=958475359
 文物宝库,http://129.204.52.87:1800/hntv-155
 移动电视,http://116.2.162.142:4010/rtp/232.0.0.165:1234
-20261216-14:29 ,#genre#
-xymm(ysp) 在线 20261216-14:26,dummy://status
+20261216-15:33 ,#genre#
+xymm(ysp) 在线 20261216-15:33,dummy://status
 iptvz 在线 -,dummy://status
 jsnzkpg 离线 20261215-21:37,dummy://status
 jn950 在线 -,dummy://status
