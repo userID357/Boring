@@ -5,6 +5,9 @@ on:
   push:
     paths:
       - 'sources.txt'
+      - 'boring.py'
+      - 'epg_patch.py'
+      - 'rules/**'
   schedule:
     - cron: '0 */6 * * *'
 
@@ -21,7 +24,10 @@ jobs:
       - name: Run Boring
         env:
           TZ: Asia/Shanghai
-        run: python boring.py
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python boring.py
+          python epg_patch.py
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
