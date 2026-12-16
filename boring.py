@@ -211,10 +211,16 @@ def src_status(url):
     prev = state.get(url, {})
     old_hash = prev.get("hash", "")
     old_up   = prev.get("up_t", "")
-
-    if is_gh(url):
-        fresh = gh_file_push_time(url)
-        up_t = fresh or old_up
+    
+        if is_gh(url):
+        fresh = gh_file_push_time(url)          # 必须真查 API
+        if fresh:
+            up_t = fresh
+            state[url] = {"t": bj(), "hash": "", "up_t": up_t}
+            return "在线", up_t
+        # 首次查不到 = 异常，不写空进 state 冒充成功
+        print("DEBUG gh_first_empty", url[:80], "old_up=", old_up or "-")
+        up_t = old_up                            # 老值有就留，没有就空（但日志已报警）
         state[url] = {"t": bj(), "hash": "", "up_t": up_t}
         return "在线", up_t
 
