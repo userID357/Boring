@@ -222,7 +222,7 @@ def src_status(url):
         print("DEBUG gh_first_empty", url[:80], "old_up=", old_up or "-")
         up_t = old_up                            # 老值有就留，没有就空（但日志已报警）
         state[url] = {"t": bj(), "hash": "", "up_t": up_t}
-            return "在线", up_t
+        return "在线", up_t
 
     h = hashlib.md5(body).hexdigest() if body else old_hash
     if not old_hash:
