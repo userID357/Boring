@@ -1,12 +1,23 @@
 #!/usr/bin/env python3
-import re, json, gzip, hashlib, urllib.request, urllib.error, urllib.parse
+import re, json, gzip, hashlib, urllib.request, urllib.error, urllib.parse, os, ssl, socket
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
+# 强制 IPv4，避免 Actions 走 IPv6 导致自建站连接拒
+_orig_getaddrinfo = socket.getaddrinfo
+socket.getaddrinfo = lambda *a, **k: [
+    x for x in _orig_getaddrinfo(*a, **k) if x[0] == socket.AF_INET
+]
+# 自建站自签/证书链不全时不炸
+SSL_CTX = ssl.create_default_context()
+SSL_CTX.check_hostname = False
+SSL_CTX.verify_mode = ssl.CERT_NONE
+
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "output"; OUT.mkdir(exist_ok=True)
 STATE = ROOT / "link_state.json"
+GH_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
 def bj(fmt="%Y%m%d-%H:%M"):
     return (datetime.now(timezone.utc) + timedelta(hours=8)).strftime(fmt)
@@ -18,12 +29,19 @@ def L(p):
     return [x.strip() for x in f.read_text(encoding="utf-8").splitlines()
             if x.strip() and not x.startswith("#")]
 
-def fetch(url, timeout=10):
-    req = urllib.request.Request(url, headers={
-        "User-Agent": "Mozilla/5.0",
+def _headers(url):
+    sp = urllib.parse.urlsplit(url)
+    return {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        "Referer": f"{sp.scheme}://{sp.netloc}/",
+        "Accept": "*/*",
+        "Accept-Language": "zh-CN,zh;q=0.9",
         "Accept-Encoding": "identity",
-    })
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    }
+
+def fetch(url, timeout=10):
+    req = urllib.request.Request(url, headers=_headers(url))
+    with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
         if r.status != 200:
             raise urllib.error.HTTPError(url, r.status, "bad", r.headers, None)
         data = r.read()
@@ -50,7 +68,7 @@ clean_alias_map = {}
 for k, v in alias.items():
     clean_alias_map.setdefault(clean(k), v)
 
-# ---------- EPG 自动层 ----------
+# ---------- EPG 自动层（仅用于归一查表，不输出 epg 文件） ----------
 epg_auto = {}
 for ux in L("epg_sources.txt"):
     if not ux.lower().startswith("http"):
@@ -128,35 +146,42 @@ def is_gh(u):
 
 def gh_file_push_time(url):
     m = re.match(
-        r'https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/(?:refs/heads/[^/]+/)?(.+)',
+        r'https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/(?:refs/heads/([^/]+)/)?(.+)',
         url
     )
     if not m:
         return ""
-    owner, repo, path = m.group(1), m.group(2), m.group(3)
+    owner, repo, branch, path = m.group(1), m.group(2), m.group(3), m.group(4)
     api = (f"https://api.github.com/repos/{owner}/{repo}/commits"
            f"?path={urllib.parse.quote(path)}&per_page=1")
+    if branch:
+        api += f"&sha={urllib.parse.quote(branch)}"
+    headers = {
+        "User-Agent": "Mozilla/5.0",
+        "Accept": "application/vnd.github+json",
+    }
+    if GH_TOKEN:
+        headers["Authorization"] = f"Bearer {GH_TOKEN}"
     try:
-        req = urllib.request.Request(api, headers={
-            "User-Agent": "Mozilla/5.0",
-            "Accept": "application/vnd.github+json"
-        })
-        with urllib.request.urlopen(req, timeout=6) as r:
+        req = urllib.request.Request(api, headers=headers)
+        with urllib.request.urlopen(req, timeout=8, context=SSL_CTX) as r:
             data = json.loads(r.read().decode("utf-8", "ignore"))
         if isinstance(data, list) and data:
             return data[0]["commit"]["committer"]["date"][:31]
-    except Exception:
-        return ""
+    except Exception as e:
+        print("DEBUG gh_api_fail", owner, repo, path[:50], repr(e))
     return ""
 
 def src_status(url):
     try:
-        req = urllib.request.Request(url, headers={
-            "User-Agent": "Mozilla/5.0", "Accept-Encoding": "identity"})
-        with urllib.request.urlopen(req, timeout=6) as r:
+        req = urllib.request.Request(url, headers=_headers(url))
+        with urllib.request.urlopen(req, timeout=6, context=SSL_CTX) as r:
             if r.status != 200:
                 return "离线", state.get(url, {}).get("up_t", "")
-            body = r.read()
+            try:
+                body = r.read()
+            except Exception:
+                body = b""   # 读失败不影响“能开=在线”
     except Exception:
         return "离线", state.get(url, {}).get("up_t", "")
 
@@ -165,14 +190,15 @@ def src_status(url):
     old_up   = prev.get("up_t", "")
 
     if is_gh(url):
-        up_t = gh_file_push_time(url) or old_up
+        fresh = gh_file_push_time(url)
+        up_t = fresh or old_up
         state[url] = {"t": bj(), "hash": "", "up_t": up_t}
         return "在线", up_t
 
-    h = hashlib.md5(body).hexdigest()
+    h = hashlib.md5(body).hexdigest() if body else old_hash
     if not old_hash:
         up_t = bj()
-    elif h != old_hash:
+    elif h and h != old_hash:
         up_t = bj()
     else:
         up_t = old_up
@@ -271,17 +297,19 @@ for r in raw_channels:
 (OUT / "o.txt").write_text("\n".join(o), encoding="utf-8")
 
 # ---------- Boring.txt ----------
-go  = L("group_order.txt")
-uh  = L("uhdt_order.txt")
-sat = L("satellite_order.txt")
-hn  = L("henan_order.txt")
+go   = L("group_order.txt")
+uh   = L("uhdt_order.txt")
+sat  = L("satellite_order.txt")
+hn   = L("henan_order.txt")
+cctv = L("cctv_order.txt")
 
 def sort_key(it):
     g = go.index(it["grp"]) if it["grp"] in go else 99
     c = it["ch"]
-    if   it["grp"] == "超高清": s = uh.index(c)  if c in uh  else 99
-    elif it["grp"] == "卫视":   s = sat.index(c) if c in sat else 99
-    elif it["grp"] == "河南":   s = hn.index(c)  if c in hn  else 99
+    if   it["grp"] == "超高清": s = uh.index(c)   if c in uh   else 99
+    elif it["grp"] == "卫视":   s = sat.index(c)  if c in sat  else 99
+    elif it["grp"] == "河南":   s = hn.index(c)   if c in hn   else 99
+    elif it["grp"] == "央视":   s = cctv.index(c) if c in cctv else 99
     else: s = 0
     return (g, s, c)
 
