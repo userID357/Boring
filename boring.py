@@ -7,12 +7,10 @@ from pathlib import Path
 GH_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 print("DEBUG GH_TOKEN", "set" if GH_TOKEN else "EMPTY")
 
-# 强制 IPv4，避免 Actions 走 IPv6 导致自建站连接拒
 _orig_getaddrinfo = socket.getaddrinfo
 socket.getaddrinfo = lambda *a, **k: [
     x for x in _orig_getaddrinfo(*a, **k) if x[0] == socket.AF_INET
 ]
-# 自建站自签/证书链不全时不炸
 SSL_CTX = ssl.create_default_context()
 SSL_CTX.check_hostname = False
 SSL_CTX.verify_mode = ssl.CERT_NONE
@@ -55,21 +53,24 @@ def fetch(url, timeout=10):
     return data
 
 def clean(s):
-    return re.sub(r'[\s\-_]', '', s).upper()
+    return re.sub(r'[\s\-_]', '', s or '').upper()
 
-# ---------- 手写规则 ----------
+# ---------- alias（标准名 -> [别名...]） ----------
 alias = json.loads((ROOT / "alias.json").read_text(encoding="utf-8")) if (ROOT / "alias.json").exists() else {}
+clean_alias_map = {}
+for std, arr in alias.items():
+    std = str(std)
+    clean_alias_map.setdefault(clean(std), std)
+    if isinstance(arr, list):
+        for a in arr:
+            clean_alias_map.setdefault(clean(a), std)
+    elif arr:
+        clean_alias_map.setdefault(clean(arr), std)
 
+# ---------- EPG 死别名（文件驱动，py 不写死） ----------
 EPG_DEAD = set(x.strip() for x in L("epg_dead_alias.txt"))
 
-clean_alias_map = {}
-for std, aliases in alias.items():
-    ck_std = clean(std)
-    clean_alias_map.setdefault(ck_std, std)      # 标准名自身也能命中
-    for a in aliases:
-        clean_alias_map.setdefault(clean(a), std)  # 别名 → 标准名
-
-# ---------- EPG 自动层（仅用于归一查表，不输出 epg 文件） ----------
+# ---------- EPG 自动层（去脏 + 候选导出） ----------
 epg_auto = {}
 epg_suspect = []
 for ux in L("epg_sources.txt"):
@@ -80,13 +81,13 @@ for ux in L("epg_sources.txt"):
         if raw[:3] == b'\xef\xbb\xbf':
             raw = raw[3:]
         root = ET.fromstring(raw.decode("utf-8", "ignore"))
-    except Exception:
+    except Exception as e:
+        print("DEBUG epg_fetch_fail", ux[:70], repr(e))
         continue
     for ch in root.findall("channel"):
         cid = (ch.get("id") or "").strip()
-        if not cid:
+        if not cid or cid in EPG_DEAD:
             continue
-        # 纯数字 id 不塞中文名映射（候选导出，不硬拦）
         names = [(dn.text or "").strip() for dn in ch.findall("display-name")]
         names = [n for n in names if n and n not in EPG_DEAD]
         if re.fullmatch(r'\d+', cid):
@@ -94,24 +95,20 @@ for ux in L("epg_sources.txt"):
                 if not re.fullmatch(r'\d+', n):
                     epg_suspect.append(("数字id", n, cid))
             continue
-        # 同一 cid 多中文名 → 候选冲突
         cn = [n for n in names if re.search(r'[\u4e00-\u9fa5]', n)]
         if len(cn) > 1:
             epg_suspect.append(("多中文名", cid, cn))
         epg_auto.setdefault(cid, cid)
         for nm in names:
-            if nm in EPG_DEAD:
-                continue
             epg_auto.setdefault(nm, cid)
 
-# 导出脏候选到文件，方便你下次往 epg_dead_alias.txt 里抄
-_sus_lines = ["# EPG 可疑映射（脚本生成，人工确认后抄进 rules/epg_dead_alias.txt）",
-              f"# 生成时间 {bj()}", ""]
+_sus = ["# EPG 可疑映射（脚本生成，确认后抄进 rules/epg_dead_alias.txt）",
+        f"# {bj()}", ""]
 for row in epg_suspect:
-    _sus_lines.append(" | ".join(map(str, row)))
-(OUT / "epg_suspect.txt").write_text("\n".join(_sus_lines), encoding="utf-8")
-print("DEBUG epg_suspect", len(epg_suspect), "-> output/epg_suspect.txt")
+    _sus.append(" | ".join(map(str, row)))
+(OUT / "epg_suspect.txt").write_text("\n".join(_sus), encoding="utf-8")
 print("DEBUG epg_dead_loaded", len(EPG_DEAD), sorted(EPG_DEAD)[:10])
+print("DEBUG epg_suspect", len(epg_suspect), "-> output/epg_suspect.txt")
 
 epg_clean = {}
 for k, v in epg_auto.items():
@@ -128,9 +125,9 @@ def norm_name(s):
         return _first(epg_auto[s])
     if ck in epg_clean:
         return _first(epg_clean[ck])
-    if s in alias:                    # 源 tag 正好是标准名
+    if s in alias:
         return s
-    if ck in clean_alias_map:         # 源 tag 是别名 → 反查标准名
+    if ck in clean_alias_map:
         return clean_alias_map[ck]
     return s
 
@@ -160,44 +157,56 @@ def is_gh(u):
     return "raw.githubusercontent" in u or ("github" in u and "api.github" not in u)
 
 def gh_file_push_time(url):
+    # 关键修复：raw 四段拆开，path 绝不带分支名
     url = url.strip().split('?')[0].split('#')[0]
     m = re.match(
         r'https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/(?:refs/heads/([^/]+)/)?(.+)',
         url, re.I
     )
     if not m:
-        print("DEBUG gh_no_match", url[:80]); return ""
+        print("DEBUG gh_no_match", url[:90])
+        return ""
     owner, repo, branch, path = m.group(1), m.group(2), m.group(3), m.group(4)
+    if not branch:
+        # 无 refs/heads 时，第3段就是分支（main/master/xxx）
+        parts = url.split('/')
+        # https: '' raw.githubusercontent.com owner repo branch path...
+        if len(parts) >= 6:
+            branch = parts[5]
+            path = '/'.join(parts[6:])
     headers = {"User-Agent": "Mozilla/5.0", "Accept": "application/vnd.github+json"}
     if GH_TOKEN:
         headers["Authorization"] = f"Bearer {GH_TOKEN}"
+
     def _ask(api):
         try:
             req = urllib.request.Request(api, headers=headers)
             with urllib.request.urlopen(req, timeout=8, context=SSL_CTX) as r:
-                raw = r.read().decode("utf-8","ignore")
-                print("DEBUG gh_raw", api[:90], "->", raw[:120])
-                d = json.loads(r.read().decode("utf-8", "ignore"))
-            if isinstance(d, list) and d:
-                return d[0]["commit"]["committer"]["date"][:31]
+                raw = r.read().decode("utf-8", "ignore")
+            print("DEBUG gh_raw", api[:110], "->", raw[:100])
+            if not raw or raw.strip() in ("", "[]"):
+                return ""
+            data = json.loads(raw)
+            if isinstance(data, list) and data:
+                return data[0]["commit"]["committer"]["date"][:31]
+            return ""
+        except json.JSONDecodeError as e:
+            print("DEBUG gh_api_fail", owner, repo, path[:40], "JSONDecode", repr(e))
         except Exception as e:
             print("DEBUG gh_api_fail", owner, repo, path[:40], repr(e))
         return ""
-    api = f"https://api.github.com/repos/{owner}/{repo}/commits?path={urllib.parse.quote(path)}&per_page=1"
+
+    api = (f"https://api.github.com/repos/{owner}/{repo}/commits"
+           f"?path={urllib.parse.quote(path)}&per_page=1")
     if branch:
         api += f"&sha={urllib.parse.quote(branch)}"
     t = _ask(api)
     if t:
         return t
-    # 兜底：raw 第3段当分支重试
-    parts = url.split('/')
-    if len(parts) >= 6:
-        maybe = parts[5]
-        if maybe and maybe != 'refs':
-            api2 = (f"https://api.github.com/repos/{owner}/{repo}/commits"
-                    f"?path={urllib.parse.quote(path)}&sha={urllib.parse.quote(maybe)}&per_page=1")
-            t = _ask(api2)
-    return t
+    # 兜底：不传 sha 再查默认分支
+    api2 = (f"https://api.github.com/repos/{owner}/{repo}/commits"
+            f"?path={urllib.parse.quote(path)}&per_page=1")
+    return _ask(api2)
 
 def src_status(url):
     try:
@@ -208,29 +217,26 @@ def src_status(url):
             try:
                 body = r.read()
             except Exception:
-                body = b""   # 读失败不影响“能开=在线”
+                body = b""
     except Exception:
         return "离线", state.get(url, {}).get("up_t", "")
 
     prev = state.get(url, {})
     old_hash = prev.get("hash", "")
     old_up   = prev.get("up_t", "")
-    
+
     if is_gh(url):
-        fresh = gh_file_push_time(url)          # 必须真查 API
+        fresh = gh_file_push_time(url)
         if fresh:
-            up_t = fresh
-            state[url] = {"t": bj(), "hash": "", "up_t": up_t}
-            return "在线", up_t
-        # 首次查不到 = 异常，不写空进 state 冒充成功
+            state[url] = {"t": bj(), "hash": "", "up_t": fresh}
+            return "在线", fresh
         print("DEBUG gh_first_empty", url[:80], "old_up=", old_up or "-")
-        up_t = old_up                            # 老值有就留，没有就空（但日志已报警）
-        state[url] = {"t": bj(), "hash": "", "up_t": up_t}
-        return "在线", up_t
+        state[url] = {"t": bj(), "hash": "", "up_t": old_up}
+        return "在线", old_up
 
     h = hashlib.md5(body).hexdigest() if body else old_hash
     if not old_hash:
-        up_t = bj()
+        up_t = ""          # 自建首次允许空
     elif h and h != old_hash:
         up_t = bj()
     else:
