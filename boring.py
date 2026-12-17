@@ -4,6 +4,9 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
+GH_TOKEN = os.environ.get("GITHUB_TOKEN", "")
+print("DEBUG GH_TOKEN", "set" if GH_TOKEN else "EMPTY")
+
 # 强制 IPv4，避免 Actions 走 IPv6 导致自建站连接拒
 _orig_getaddrinfo = socket.getaddrinfo
 socket.getaddrinfo = lambda *a, **k: [
@@ -17,7 +20,6 @@ SSL_CTX.verify_mode = ssl.CERT_NONE
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "output"; OUT.mkdir(exist_ok=True)
 STATE = ROOT / "link_state.json"
-GH_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
 def bj(fmt="%Y%m%d-%H:%M"):
     return (datetime.now(timezone.utc) + timedelta(hours=8)).strftime(fmt)
@@ -173,6 +175,8 @@ def gh_file_push_time(url):
         try:
             req = urllib.request.Request(api, headers=headers)
             with urllib.request.urlopen(req, timeout=8, context=SSL_CTX) as r:
+                raw = r.read().decode("utf-8","ignore")
+                print("DEBUG gh_raw", api[:90], "->", raw[:120])
                 d = json.loads(r.read().decode("utf-8", "ignore"))
             if isinstance(d, list) and d:
                 return d[0]["commit"]["committer"]["date"][:31]
