@@ -5,8 +5,6 @@ on:
   push:
     paths:
       - 'sources.txt'
-      - 'boring.py'
-      - 'epg_patch.py'
       - 'rules/**'
   schedule:
     - cron: '0 */6 * * *'
