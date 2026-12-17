@@ -38860,8 +38860,11 @@
   <programme channel="梨园" start="20261218212600 +0800" stop="20261218234000 +0800">
     <title lang="zh">豫剧:天下清德</title>
   </programme>
-  <programme channel="梨园" start="20261218234000 +0800" stop="20261219000000 +0800">
+  <programme channel="梨园" start="20261218234000 +0800" stop="20261219000500 +0800">
     <title lang="zh">名家讲戏</title>
+  </programme>
+  <programme channel="梨园" start="20261219000500 +0800" stop="20261219022600 +0800">
+    <title lang="zh">曲剧:大山的儿子</title>
   </programme>
   <programme channel="江苏卫视" start="20261211000000 +0800" stop="20261211003800 +0800">
     <title lang="zh">反人类暴行</title>
