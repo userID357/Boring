@@ -1,4 +1,4 @@
-# Boring 重新分组  20261217-11:51
+# Boring 重新分组  20261217-12:08
 超高清,#genre#
 CCTV4K,http://129.204.52.87:1800/relay/ysp-cctv4k.m3u8
 CCTV4K,http://124.235.218.154:8800/rtp/239.37.0.31:5540
@@ -6314,6 +6314,7 @@ CHC影迷电影,http://206.187.210.30/sf/yt.php?l=1&type=play&id=chchd
 山西卫视,http://119.39.9.8:9901/tsfile/live/0118_1.m3u8
 辽宁卫视,http://129.204.52.87:1800/relay/ysp-lnws.m3u8
 辽宁卫视,http://129.204.52.87:1800/630291707
+辽宁卫视,http://129.204.52.87:1800/proxy/liaoning-c077b260424404846285cba1e1759280.m3u8
 辽宁卫视,http://42.92.117.151:8231/udp/239.255.30.69:8231
 辽宁卫视,http://115.193.179.227:4022/udp/233.50.201.141:5140
 辽宁卫视,http://122.246.144.235:7777/udp/233.50.201.141:5140
@@ -10629,10 +10630,10 @@ CHC影迷电影,http://206.187.210.30/sf/yt.php?l=1&type=play&id=chchd
 文物宝库,http://129.204.52.87:1800/hntv-155
 移动电视,http://175.164.188.203:8188/rtp/232.0.0.165:1234
 移动电视,http://60.17.43.39:8089/rtp/232.0.0.165:1234
-20261217-11:51 ,#genre#
-xymm(ysp) 在线 20261217-11:51,dummy://status
+20261217-12:08 ,#genre#
+xymm(ysp) 在线 20261217-12:08,dummy://status
 iptvz 在线 -,dummy://status
-jsnzkpg 在线 20261217-11:51,dummy://status
+jsnzkpg 离线 20261217-11:51,dummy://status
 jn950 在线 -,dummy://status
 CCSH 在线 -,dummy://status
 vbskycn 在线 -,dummy://status
