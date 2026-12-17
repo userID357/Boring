@@ -188,7 +188,12 @@ def gh_file_push_time(url):
                 return ""
             data = json.loads(raw)
             if isinstance(data, list) and data:
-                return data[0]["commit"]["committer"]["date"][:31]
+                raw_dt = data[0]["commit"]["committer"]["date"]
+                try:
+                    dt = datetime.fromisoformat(raw_dt.replace("Z", "+00:00")).astimezone(timezone(timedelta(hours=8)))
+                except Exception:
+                    return ""
+                return dt.strftime("%Y%m%d-%H:%M")
             return ""
         except json.JSONDecodeError as e:
             print("DEBUG gh_api_fail", owner, repo, path[:40], "JSONDecode", repr(e))
