@@ -376,7 +376,7 @@ for it in items:
 b.append(f"{stamp} ,#genre#")
 for s in src_list:
     st, up_t = src_status(s["url"])
-        b.append(f"{s['alias']} {up_t or '-'} {st}––,dummy://status")
+    b.append(f"{s['alias']} {up_t or '-'} {st}––,dummy://status")
 (OUT / "Boring.txt").write_text("\n".join(b), encoding="utf-8")
 
 STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
