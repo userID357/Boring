@@ -269,6 +269,7 @@ print("DEBUG src_list", len(src_list), [s["alias"] for s in src_list[:5]])
 
 # ---------- 拉订阅合并频道 ----------
 raw_channels = []
+src_body = {}
 for s in src_list:
     st, up_t = src_status(s["url"], src_body.get(s["url"]))
     b.append(f"{s['alias']} {st} {up_t or '-'},dummy://status")
@@ -375,7 +376,7 @@ for it in items:
 # 状态区：单组、无空行、组头=跑批时间+空格（防与频道组头重名）、行内无前缀字
 b.append(f"{stamp} ,#genre#")
 for s in src_list:
-    st, up_t = src_status(s["url"])
+    st, up_t = src_status(s["url"], src_body.get(s["url"]))
     b.append(f"{s['alias']} {up_t or '-'} {st}––,dummy://status")
 (OUT / "Boring.txt").write_text("\n".join(b), encoding="utf-8")
 
