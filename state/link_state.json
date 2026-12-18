@@ -1,0 +1,42 @@
+{
+  "http://129.204.52.87:1800/": {
+    "t": "20261218-20:08",
+    "hash": "d0537f4662354ecc2891206734c2cf69",
+    "up_t": ""
+  },
+  "https://iptv.445569.xyz/live.m3u": {
+    "t": "20261218-20:08",
+    "hash": "8ebba2780cdb06e25eff9566e68a2e69",
+    "up_t": "20261218-20:08"
+  },
+  "https://raw.githubusercontent.com/q1017673817/iptvz/main/zubo_all.txt": {
+    "t": "20261218-20:08",
+    "hash": "",
+    "up_t": "20261218-01:09"
+  },
+  "https://raw.githubusercontent.com/jn950/live/main/tv/pllive.txt": {
+    "t": "20261218-20:08",
+    "hash": "",
+    "up_t": "20261218-13:47"
+  },
+  "https://raw.githubusercontent.com/CCSH/IPTV/main/live.txt": {
+    "t": "20261218-20:08",
+    "hash": "",
+    "up_t": "20261218-07:13"
+  },
+  "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.txt": {
+    "t": "20261218-20:08",
+    "hash": "",
+    "up_t": "20261218-18:11"
+  },
+  "https://raw.githubusercontent.com/cs3306/IPTV-Sources/main/data/output/iptv_collection.m3u": {
+    "t": "20261218-20:08",
+    "hash": "",
+    "up_t": "20261218-03:40"
+  },
+  "https://raw.githubusercontent.com/Supprise0901/TVBox_live//main/live.txt": {
+    "t": "20261218-20:08",
+    "hash": "",
+    "up_t": ""
+  }
+}
