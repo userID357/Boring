@@ -4,9 +4,11 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "output"; OUT.mkdir(exist_ok=True)
-SRC = ROOT / "rules" / "epg_sources.txt"
+RULES = ROOT / "rules"
+SOURCES = ROOT / "sources"
+SRC = SOURCES / "epg_sources.txt"
 BORING = OUT / "Boring.txt"
 
 _orig = socket.getaddrinfo
