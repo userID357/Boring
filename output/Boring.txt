@@ -1,4 +1,4 @@
-# Boring 重新分组  20261218-20:08
+# Boring 重新分组  20261218-20:49
 超高清,#genre#
 CCTV4K,http://124.235.218.154:8800/rtp/239.37.0.31:5540
 CCTV4K,http://124.235.218.154:8800/rtp/239.37.0.34:5540
@@ -7009,12 +7009,12 @@ CHC高清电影,http://124.165.232.26:8082/rtp/226.0.2.93:8004
 文物宝库,https://dxtx.hntv.tv/live/wwbk.m3u8?txSecret=317b89626134fd6bea6e129455b5ff18&txTime=7C4C635C&wsSecret=f7c2b422afe735f0376b456132bd3df6&wsTime=1797609850
 移动电视,http://175.164.188.203:8188/rtp/232.0.0.165:1234
 移动电视,http://60.17.43.39:8089/rtp/232.0.0.165:1234
-20261218-20:08 ,#genre#
-xymm(ysp) - 在线--,dummy://status
-jsnzkpg 20261218-20:08 在线--,dummy://status
+20261218-20:49 ,#genre#
+xymm(ysp) 20261218-20:48 在线--,dummy://status
+jsnzkpg 20261218-20:49 在线--,dummy://status
 iptvz 20261218-01:09 在线--,dummy://status
 jn950 20261218-13:47 在线--,dummy://status
 CCSH 20261218-07:13 在线--,dummy://status
 vbskycn 20261218-18:11 在线--,dummy://status
 cs3306 20261218-03:40 在线--,dummy://status
-Sup0901 - 在线--,dummy://status
+Sup0901 20261218-20:05 在线--,dummy://status
