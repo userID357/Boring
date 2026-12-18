@@ -272,7 +272,6 @@ raw_channels = []
 src_body = {}
 for s in src_list:
     st, up_t = src_status(s["url"], src_body.get(s["url"]))
-    b.append(f"{s['alias']} {st} {up_t or '-'},dummy://status")
     try:
         data = fetch(s["url"])
         src_body[s["url"]] = data
