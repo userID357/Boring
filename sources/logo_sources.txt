@@ -1,2 +1,2 @@
-https://live.fanmingming.cn/tv/{name}.png
+https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/{name}.png
 https://raw.githubusercontent.com/CCSH/IPTV/main/logo/{name}.png
