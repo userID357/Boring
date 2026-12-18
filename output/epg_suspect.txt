@@ -1,5 +1,5 @@
 # EPG 可疑映射（脚本生成，确认后抄进 rules/epg_dead_alias.txt）
-# 20261218-05:40
+# 20261218-11:29
 
 数字id | CCTV1 | 1
 数字id | CCTV2 | 2
