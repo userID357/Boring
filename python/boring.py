@@ -347,6 +347,7 @@ for r in raw_channels:
 (OUT / "o.txt").write_text("\n".join(o), encoding="utf-8")
 
 # ---------- Boring.txt ----------
+b = [f"# Boring 重新分组  {stamp}"]
 go   = L("group_order.txt")
 uh   = L("uhdt_order.txt")
 sat  = L("satellite_order.txt")
@@ -365,7 +366,6 @@ def sort_key(it):
 
 items.sort(key=sort_key)
 
-b = [f"# Boring 重新分组  {stamp}"]
 cur = None
 for it in items:
     if it["grp"] != cur:
@@ -377,7 +377,7 @@ for it in items:
 b.append(f"{stamp} ,#genre#")
 for s in src_list:
     st, up_t = src_status(s["url"], src_body.get(s["url"]))
-    b.append(f"{s['alias']} {up_t or '-'} {st}––,dummy://status")
+    b.append(f"{s['alias']} {up_t or '-'} {st}--,dummy://status")
 (OUT / "Boring.txt").write_text("\n".join(b), encoding="utf-8")
 
 STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
