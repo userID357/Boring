@@ -89,24 +89,24 @@ def is_mostly_transparent(data):
     except Exception:
         return False
 
-# ---- 抽订阅里所有归一名 ----
+# ---- 只给 Boring.txt 里真正输出的频道抓图 ----
 names = set()
-for line in LS("sources.txt"):
-    parts = re.split(r'[\t\u3000]+|\s+', line, maxsplit=1)
-    if len(parts) < 2: continue
-    try: txt = fetch(parts[1].strip(), 15).decode("utf-8", "ignore")
-    except Exception as e: print("LOGO src fail", parts[0], repr(e)); continue
-    pending = None
-    for ln in txt.splitlines():
+_bor = OUT.parent / "Boring.txt"     # OUT 是 output/logo，上级就是 output
+if _bor.exists():
+    for ln in _bor.read_text(encoding="utf-8").splitlines():
         ln = ln.strip()
-        if ln.startswith("#EXTINF"):
-            seg = ln.split(",", 1); pending = seg[1].strip() if len(seg)>1 else None; continue
-        if ln.startswith("#") or not ln: continue
-        tag = pending or ""; pending = None
-        if not tag:
-            if "," in ln and not ln.startswith(("http","rtmp")): tag = ln.split(",",1)[0].strip()
-            elif "\t" in ln: tag = ln.split("\t",1)[0].strip()
-        if tag: names.add(norm_name(tag))
+        if not ln or ln.endswith("#genre#") or ln.startswith("#"):
+            continue
+        if ",dummy://status" in ln:      # 状态区行，跳过
+            continue
+        if "," not in ln:
+            continue
+        ch = ln.split(",", 1)[0].strip()
+        if ch:
+            names.add(ch)
+else:
+    print("LOGO WARN Boring.txt 不存在，先跑 boring.py")
+print("LOGO target channels", len(names))
 
 state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
 got = 0
