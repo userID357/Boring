@@ -15,17 +15,19 @@ SSL_CTX = ssl.create_default_context()
 SSL_CTX.check_hostname = False
 SSL_CTX.verify_mode = ssl.CERT_NONE
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "output"; OUT.mkdir(exist_ok=True)
-STATE = ROOT / "link_state.json"
+STATE_D = ROOT / "state"; STATE_D.mkdir(exist_ok=True)
+STATE = STATE_D / "link_state.json"
+RULES = ROOT / "rules"
+SOURCES = ROOT / "sources"
 
 def bj(fmt="%Y%m%d-%H:%M"):
     return (datetime.now(timezone.utc) + timedelta(hours=8)).strftime(fmt)
 
 def L(p):
-    f = ROOT / "rules" / p
-    if not f.exists():
-        return []
+    f = RULES / p
+    if not f.exists(): return []
     return [x.strip() for x in f.read_text(encoding="utf-8").splitlines()
             if x.strip() and not x.startswith("#")]
 
@@ -250,7 +252,7 @@ def src_status(url, cached_body=None):
 
 # ---------- 订阅清单（空格/TAB/全角空格都认） ----------
 src_list = []
-for line in (ROOT / "sources.txt").read_text(encoding="utf-8").splitlines():
+for line in (SOURCES / "sources.txt").read_text(encoding="utf-8").splitlines():
     if not line.strip() or line.startswith("#"):
         continue
     parts = re.split(r'[\t\u3000]+|\s+', line.strip(), maxsplit=1)
