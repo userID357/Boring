@@ -213,19 +213,7 @@ def gh_file_push_time(url):
             f"?path={urllib.parse.quote(path)}&per_page=1")
     return _ask(api2)
 
-def src_status(url):
-    try:
-        req = urllib.request.Request(url, headers=_headers(url))
-        with urllib.request.urlopen(req, timeout=6, context=SSL_CTX) as r:
-            if r.status != 200:
-                return "离线", state.get(url, {}).get("up_t", "")
-            try:
-                body = r.read()
-            except Exception:
-                body = b""
-    except Exception:
-        return "离线", state.get(url, {}).get("up_t", "")
-
+def src_status(url, cached_body=None):
     prev = state.get(url, {})
     old_hash = prev.get("hash", "")
     old_up   = prev.get("up_t", "")
@@ -239,15 +227,26 @@ def src_status(url):
         state[url] = {"t": bj(), "hash": "", "up_t": old_up}
         return "在线", old_up
 
-    h = hashlib.md5(body).hexdigest() if body else old_hash
+    # 非 github：用缓存 body，不再二次请求
+    if cached_body is None:
+        # 没缓存才真去拉（兜底）
+        try:
+            req = urllib.request.Request(url, headers=_headers(url))
+            with urllib.request.urlopen(req, timeout=10, context=SSL_CTX) as r:
+                cached_body = r.read()
+        except Exception as e:
+            print("DEBUG status_fail", url[:70], repr(e))
+            return "离线", old_up
+
+    h = hashlib.md5(cached_body).hexdigest()
     if not old_hash:
-        up_t = ""          # 自建首次允许空
-    elif h and h != old_hash:
+        up_t = ""          # 自建首次空
+    elif h != old_hash:
         up_t = bj()
     else:
         up_t = old_up
     state[url] = {"t": bj(), "hash": h, "up_t": up_t}
-    return "在线", up_t
+    return "在线", old_up if False else up_t
 
 # ---------- 订阅清单（空格/TAB/全角空格都认） ----------
 src_list = []
@@ -269,7 +268,11 @@ print("DEBUG src_list", len(src_list), [s["alias"] for s in src_list[:5]])
 # ---------- 拉订阅合并频道 ----------
 raw_channels = []
 for s in src_list:
+    st, up_t = src_status(s["url"], src_body.get(s["url"]))
+    b.append(f"{s['alias']} {st} {up_t or '-'},dummy://status")
     try:
+        data = fetch(s["url"])
+        src_body[s["url"]] = data
         text = fetch(s["url"]).decode("utf-8", "ignore")
         print("DEBUG fetch OK", s["alias"], "len=", len(text), "head=", repr(text[:60]))
     except Exception as e:
@@ -371,7 +374,7 @@ for it in items:
 b.append(f"{stamp} ,#genre#")
 for s in src_list:
     st, up_t = src_status(s["url"])
-    b.append(f"{s['alias']} {st} {up_t or '-'},dummy://status")
+        b.append(f"{s['alias']} {up_t or '-'} {st}––,dummy://status")
 (OUT / "Boring.txt").write_text("\n".join(b), encoding="utf-8")
 
 STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
