@@ -1,14 +1,12 @@
 name: Build Boring
-
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'sources.txt'
+      - 'sources/**'
       - 'rules/**'
   schedule:
     - cron: '0 */6 * * *'
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,24 +17,24 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           persist-credentials: true
-
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Run Boring
+      - name: Run
         env:
           TZ: Asia/Shanghai
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python boring.py
-          python epg_patch.py
+          python python/boring.py
+          python python/epg_patch.py
+          python python/logo_fetch.py
       - name: Commit
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add output link_state.json
+          git add output state sources rules python .github
           git diff --cached --quiet && exit 0
-          git commit -m "chore(boring): $(date +'%Y%m%d-%H:%M')"
+          git commit -m "chore(boring): $(date +'%Y%m%d-%H:%M') [skip ci]"
           git push origin HEAD:${GITHUB_REF_NAME}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
