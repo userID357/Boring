@@ -1,8 +1,8 @@
-xymm(ysp) http://129.204.52.87:1800/
+xymm(ysp),http://129.204.52.87:1800/
 jsnzkpg https://iptv.445569.xyz/live.m3u
-iptvz https://raw.githubusercontent.com/q1017673817/iptvz/main/zubo_all.txt
-jn950 https://raw.githubusercontent.com/jn950/live/main/tv/pllive.txt
-CCSH https://raw.githubusercontent.com/CCSH/IPTV/main/live.txt
-vbskycn https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.txt
-cs3306 https://raw.githubusercontent.com/cs3306/IPTV-Sources/main/data/output/iptv_collection.m3u
-Sup0901 https://raw.githubusercontent.com/Supprise0901/TVBox_live/main/live.txt
+iptvz,https://raw.githubusercontent.com/q1017673817/iptvz/main/zubo_all.txt
+jn950,https://raw.githubusercontent.com/jn950/live/main/tv/pllive.txt
+CCSH,https://raw.githubusercontent.com/CCSH/IPTV/main/live.txt
+vbskycn,https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.txt
+cs3306,https://raw.githubusercontent.com/cs3306/IPTV-Sources/main/data/output/iptv_collection.m3u
+Sup0901,https://raw.githubusercontent.com/Supprise0901/TVBox_live/main/live.txt
