@@ -4,7 +4,6 @@ on:
   push:
     paths:
       - 'sources/**'
-      - 'rules/**'
   schedule:
     - cron: '0 */6 * * *'
 jobs:
