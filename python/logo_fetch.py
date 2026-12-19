@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # python/logo_fetch.py
-import re, json, gzip, hashlib, urllib.request, ssl, socket, os
+import re, json, gzip, hashlib, urllib.request, ssl, socket, os, unicodedata
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from urllib.parse import quote
@@ -63,6 +63,7 @@ def fetch(url, timeout=15):
     return data
 
 
+# ---------- alias / 归一 ----------
 alias_path = RULES / "alias.json"
 alias = json.loads(alias_path.read_text(encoding="utf-8")) if alias_path.exists() else {}
 clean_alias_map = {}
@@ -88,6 +89,7 @@ TPL = [x for x in LS("logo_sources.txt") if "{name}" in x]
 print("LOGO templates", len(TPL), TPL)
 
 
+# ---------- 图像判定 ----------
 def is_mostly_transparent(data):
     try:
         from PIL import Image
@@ -132,32 +134,69 @@ def need_redwhite(std, grp):
     return False
 
 
+# ---------- 文件名清洗 + 候选生成 ----------
+def _defull(s):
+    return unicodedata.normalize('NFKC', str(s or '')).strip()
+
+
+def _basekey(s):
+    s = _defull(s)
+    s = re.sub(r'[（(].*?[)）]', '', s)
+    s = re.sub(r'[\s\-_+．.]', '', s)
+    return s.upper()
+
+
+_REPAIR = [
+    ('PLUS', '+'), ('加', '+'), ('体育', 'Sports'), ('SPORTS', 'Sports'),
+    ('奥林匹克', 'Olympic'), ('OLYMPIC', 'Olympic'),
+    ('电影', 'Movie'), ('MOVIE', 'Movie'),
+    ('少儿', 'Kids'), ('KIDS', 'Kids'),
+    ('纪录', 'Documentary'), ('DOCUMENTARY', 'Documentary'),
+    ('新闻', 'News'), ('NEWS', 'News'),
+    ('财经', 'Finance'), ('FINANCE', 'Finance'),
+]
+
+
 def name_candidates(std):
-    s = str(std)
-    up = s.upper()
-    cands = [s]
-    if up.startswith("CCTV"):
-        m = re.match(r'(CCTV\d+)', up)
-        if m and s != m.group(1):
-            cands.insert(0, m.group(1))
-        cands.append(s.replace('-', ''))
-        cands.append(s.replace('-', ' '))
-    else:
-        cands.append(s.replace(' ', ''))
-        cands.append(clean(s))
-        base = re.sub(r'[（(].*?[)）]', '', s).strip()
-        base = re.sub(r'(高清|标清|4K|8K)$', '', base).strip()
-        if base and base != s:
-            cands.append(base)
+    s = _defull(std)
+    cands = [s,
+             s.replace('＋', '+'),
+             s.replace(' ', ''),
+             s.replace(' ', '+'),
+             s.replace('-', ''),
+             s.replace('-', '+'),
+             s.replace('_', '')]
+    base = re.sub(r'[（(].*?[)）]', '', s).strip()
+    if base != s:
+        cands.append(base)
+    for suf in ('高清', '标清', '超高清', 'UHD', '4K', '8K'):
+        if base.upper().endswith(suf.upper()):
+            cands.append(base[:-len(suf)].strip())
+    extra = []
+    for c in list(cands):
+        cc = c
+        for a, b in _REPAIR:
+            cc = re.sub(a, b, cc, flags=re.I)
+        if cc != c:
+            extra.append(cc)
+    cands += extra
+    cands += [c.lower() for c in list(cands)]
+    cands += [c.capitalize() for c in list(cands)]
     seen = set()
     out = []
     for c in cands:
-        if c and c not in seen:
-            seen.add(c)
-            out.append(c)
+        c = c.strip()
+        if not c:
+            continue
+        k = _basekey(c)
+        if k in seen:
+            continue
+        seen.add(k)
+        out.append(c)
     return out
 
 
+# ---------- 读 Boring.txt 取频道+组 ----------
 names = {}
 _bor = OUT.parent / "Boring.txt"
 cur_grp = None
@@ -192,7 +231,7 @@ for std in sorted(names):
     grp = names.get(std, "")
     for cand in name_candidates(std):
         for tpl in TPL:
-            url = tpl.format(name=quote(cand))
+            url = tpl.format(name=quote(cand, safe='+_.-~'))
             try:
                 data = fetch(url, 8)
                 if data[:4] != b'\x89PNG':
@@ -205,11 +244,10 @@ for std in sorted(names):
                     print("LOGO skip non-redwhite", std, "grp=", grp, "cand=", cand, "<-", url[:70])
                     continue
                 h = hashlib.md5(data).hexdigest()
+                bk = _basekey(std)
                 dup = None
                 for f in os.listdir(OUT):
-                    fp = OUT / f
-                    if f.endswith('.png') and fp.stat().st_size == len(data) \
-                       and hashlib.md5(fp.read_bytes()).hexdigest() == h:
+                    if f.endswith('.png') and _basekey(f[:-4]) == bk:
                         dup = f
                         break
                 if dup:
