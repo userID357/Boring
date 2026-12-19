@@ -1,5 +1,5 @@
 xymm(ysp),http://129.204.52.87:1800/
-jsnzkpg https://iptv.445569.xyz/live.m3u
+jsnzkpg,https://iptv.445569.xyz/live.m3u
 iptvz,https://raw.githubusercontent.com/q1017673817/iptvz/main/zubo_all.txt
 jn950,https://raw.githubusercontent.com/jn950/live/main/tv/pllive.txt
 CCSH,https://raw.githubusercontent.com/CCSH/IPTV/main/live.txt
