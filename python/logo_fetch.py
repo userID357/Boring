@@ -73,6 +73,8 @@ for std, arr in alias.items():
         clean_alias_map.setdefault(clean(a), std)
 
 EPG_DEAD = set(L("epg_dead_alias.txt"))
+ARC_DIGITAL = set(L("logo_redwhite_digital.txt"))
+print("LOGO redwhite-digital", len(ARC_DIGITAL), sorted(ARC_DIGITAL)[:5])
 
 
 def norm_name(s):
@@ -109,27 +111,34 @@ def is_redwhite(data):
         im = Image.open(io.BytesIO(data)).convert("RGBA")
         im.thumbnail((64, 64))
         px = list(im.getdata())
-        opaque = red = white = 0
+        opaque = red = white = colored = 0
         for r, g, b, a in px:
             if a < 40:
                 continue
             opaque += 1
-            if r > 150 and r > g + 40 and r > b + 40:
-                red += 1
-            if r > 230 and g > 230 and b > 230:
+            mx, mn = max(r, g, b), min(r, g, b)
+            if mx > 230 and mn > 230:
                 white += 1
+            elif r > 120 and r > g + 25 and r > b + 25:
+                red += 1
+            if mx - mn > 25:
+                colored += 1
         if opaque == 0:
             return False
-        return (red / opaque) > 0.05 and (white / opaque) > 0.15
+        if white / opaque > 0.92 and colored / opaque < 0.05:
+            return False
+        return (red / opaque) > 0.02 and (white / opaque) > 0.08
     except Exception:
         return True
 
 
 def need_redwhite(std, grp):
-    s = str(std).upper()
-    if grp in ("央视", "数字"):
+    s = str(std).strip()
+    if grp == "央视":
         return True
-    if grp == "超高清" and s.startswith("CCTV") and re.search(r'(4K|8K)(?!\d)', s):
+    if grp == "超高清" and s.upper().startswith("CCTV"):
+        return True
+    if grp == "数字" and s in ARC_DIGITAL:
         return True
     return False
 
@@ -159,19 +168,27 @@ _REPAIR = [
 
 def name_candidates(std):
     s = _defull(std)
-    cands = [s,
-             s.replace('＋', '+'),
-             s.replace(' ', ''),
-             s.replace(' ', '+'),
-             s.replace('-', ''),
-             s.replace('-', '+'),
-             s.replace('_', '')]
+    cands = [
+        s,
+        s.replace('＋', '+'),
+        s.replace('+', ' '),
+        s.replace(' ', ''),
+        s.replace(' ', '+'),
+        s.replace('-', ''),
+        s.replace('-', '+'),
+        s.replace('_', ''),
+        '-' + s,
+        '-' + s.replace('+', ' '),
+        '-' + s.replace(' ', ''),
+    ]
     base = re.sub(r'[（(].*?[)）]', '', s).strip()
     if base != s:
         cands.append(base)
+        cands.append('-' + base)
     for suf in ('高清', '标清', '超高清', 'UHD', '4K', '8K'):
         if base.upper().endswith(suf.upper()):
             cands.append(base[:-len(suf)].strip())
+            cands.append('-' + base[:-len(suf)].strip())
     extra = []
     for c in list(cands):
         cc = c
@@ -179,6 +196,7 @@ def name_candidates(std):
             cc = re.sub(a, b, cc, flags=re.I)
         if cc != c:
             extra.append(cc)
+            extra.append('-' + cc)
     cands += extra
     cands += [c.lower() for c in list(cands)]
     cands += [c.capitalize() for c in list(cands)]
@@ -240,7 +258,8 @@ for std in sorted(names):
                 if is_mostly_transparent(data):
                     print("LOGO skip transparent", std, "grp=", grp, "cand=", cand, "<-", url[:70])
                     continue
-                if need_redwhite(std, grp) and not is_redwhite(data):
+                is_mytv = ('myTVlogo' in tpl) or ('mytv-android' in tpl)
+                if need_redwhite(std, grp) and not is_mytv and not is_redwhite(data):
                     print("LOGO skip non-redwhite", std, "grp=", grp, "cand=", cand, "<-", url[:70])
                     continue
                 h = hashlib.md5(data).hexdigest()
