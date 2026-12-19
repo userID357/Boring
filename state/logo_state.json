@@ -918,5 +918,15 @@
     "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/%E4%B8%9C%E6%96%B9%E5%8D%AB%E8%A7%86.png",
     "t": "20261219-12:49",
     "md5": "3bbaa24fb8ff22de854e098c092e280a"
+  },
+  "CCTV4K": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/CCTV4K.png",
+    "t": "20261219-13:48",
+    "md5": "e0460a7e3a1d5b7211e537ca51ee57c2"
+  },
+  "CCTV8K": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/CCTV8K.png",
+    "t": "20261219-13:48",
+    "md5": "9ccac72dc953ec3b7450c35cfe6ebb8b"
   }
 }
