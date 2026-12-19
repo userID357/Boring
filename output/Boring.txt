@@ -1,4 +1,4 @@
-# Boring 重新分组  20261219-19:18
+# Boring 重新分组  20261219-19:52
 超高清,#genre#
 CCTV4K,http://113.101.245.150:9988/udp/239.77.0.194:5146
 CCTV4K,http://113.101.245.150:9988/udp/239.77.0.174:5146
@@ -10231,9 +10231,9 @@ CHC家庭影院,https://my9.ltd/tv/migu/?pid=644368373
 梨园,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/ydcmc/50/20251225/index.m3u8?msisdn=20261219040257e4ca726da4fd4150af208b17db433060&mdspid=&spid=600697&netType=0&sid=5910022344&pid=2028597139&timestamp=20261219040257&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=961930369&ParentNodeID=-99&assertID=5910022344&client_ip=218.28.233.106&SecurityKey=20261219040257&promotionId=&mvid=5900006785&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=ecc328bd2a359c528c0f01f347205dd8
 武术世界,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/wssj/50/20250915/index.m3u8?msisdn=20261219180248aab9c5130f7d461d8eb01cf21f2ab2e8&mdspid=&spid=600697&netType=0&sid=5910022201&pid=2028597139&timestamp=20261219180248&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=958475359&ParentNodeID=-99&assertID=5910022201&client_ip=218.28.233.106&SecurityKey=20261219180248&promotionId=&mvid=5900006724&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=d363a8295c788b2868badfa677b92462
 文物宝库,https://dxtx.hntv.tv/live/wwbk.m3u8?txSecret=317b89626134fd6bea6e129455b5ff18&txTime=7C4C635C&wsSecret=7c9961ddae4c1c02961bebe6e9767f25&wsTime=1797692645
-20261219-19:18 ,#genre#
+20261219-19:52 ,#genre#
 xymm(ysp) - 在线--,dummy://status
-jsnzkpg https://iptv.445569.xyz/live.m3u - 离线--,dummy://status
+jsnzkpg - 在线--,dummy://status
 iptvz - 离线--,dummy://status
 jn950 - 离线--,dummy://status
 CCSH - 离线--,dummy://status
