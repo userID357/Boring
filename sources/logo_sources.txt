@@ -1,3 +1,4 @@
+https://gitee.com/suxuang/epglogo/raw/master/cctv/{name}.png
 https://gitee.com/mytv-android/myTVlogo/raw/master/img/{name}.png
 https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/{name}.png
 https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/{name}.png
