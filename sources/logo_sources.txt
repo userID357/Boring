@@ -1,3 +1,4 @@
+https://raw.githubusercontent.com/CodeNimble2026/tvlogo/main/{name}.png
 https://gitee.com/suxuang/logo/raw/master/mylogo/{name}.png
 https://gitee.com/mytv-android/myTVlogo/raw/master/img/{name}.png
 https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/{name}.png
