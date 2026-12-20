@@ -171,14 +171,19 @@ def src_status(url, body, alias=None):
         if txt.strip():
             ok_now = True
         cur_md5 = hashlib.md5(body if isinstance(body, bytes) else txt.encode("utf-8")).hexdigest()
-
     up_t = None
 
     # raw 类：查该文件最后 commit 时间（北京时间）
     if "raw.githubusercontent" in low:
+        if "raw.githubusercontent" in low:
         try:
-            # raw.githubusercontent.com/OWNER/REPO/refs/heads/BRANCH/PATH
-            m = re.match(r'https?://raw\.githubusercontent\.com/([^/]+)/([^/]+)/refs/heads/([^/]+)/(.+)', url)
+            # 兼容两种写法：
+            #   .../OWNER/REPO/refs/heads/BRANCH/PATH
+            #   .../OWNER/REPO/BRANCH/PATH        ← 你现在这种
+            m = re.match(
+                r'https?://raw\.githubusercontent\.com/([^/]+)/([^/]+)/(?:refs/heads/)?([^/]+)/(.+)',
+                url
+            )
             if m:
                 owner, repo, branch, path = m.groups()
                 api = f"https://api.github.com/repos/{owner}/{repo}/commits"
@@ -192,17 +197,15 @@ def src_status(url, body, alias=None):
                 with urllib.request.urlopen(req, timeout=8, context=SSL_CTX) as r:
                     j = json.loads(r.read().decode("utf-8", "ignore"))
                 if isinstance(j, list) and j:
-                    dt = j[0]["commit"]["committer"]["date"]  # ISO UTC
-                    # 转北京时间
-                    from datetime import datetime, timezone, timedelta
+                    dt = j[0]["commit"]["committer"]["date"]
                     d = datetime.fromisoformat(dt.replace("Z", "+00:00"))
                     bjt = d.astimezone(timezone(timedelta(hours=8)))
                     up_t = bjt.strftime("%Y%m%d-%H:%M")
+            else:
+                print("DEBUG raw url not matched", url[:80])
         except Exception as e:
-            up_t = prev_t   # API 挂了回退上次
-        st = "在线" if ok_now else "离线"
-        state[url] = {"t": up_t, "md5": cur_md5, "st": st}
-        return st, up_t
+            print("DEBUG commits fail", url[:60], repr(e)[:120])
+            up_t = prev_t
 
     # 自建类（含未来其他格式）：首次空，再次比 md5
     if not prev_md5:
