@@ -1,4 +1,4 @@
-# Boring 重新分组  20261220-11:03
+# Boring 重新分组  20261220-12:56
 超高清,#genre#
 CCTV4K,http://106.57.0.156:55555/rtp/239.200.200.202:8784
 CCTV4K,http://106.59.3.189:55555/rtp/239.200.200.202:8784
@@ -593,7 +593,7 @@ CCTV1,http://120.237.39.10:9901/tsfile/live/1015_1.m3u8?key=txiptv&playlive=1&do
 CCTV1,http://206.187.210.30/sf/yt.php?l=0&type=play&id=cctv1
 CCTV1,http://206.187.210.30/sf/yt.php?l=1&type=play&id=cctv1
 CCTV1,http://104.152.209.49:8181/720p/cctv1.m3u8
-CCTV1,http://hlsztemgsplive.miguvideo.com:8080/wd_r2/cctv/cctv1hd/600/index.m3u8?msisdn=20261220073458dbbc28af724c4cf38ef58e3494442b29&mdspid=&spid=699004&netType=0&sid=2201057821&pid=2028597139&timestamp=20261220073458&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=608807420&ParentNodeID=-99&assertID=2201057821&client_ip=218.28.233.106&SecurityKey=20261220073458&promotionId=&mvid=2201057821&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=0e50c680bf44f43400d796bee5b203bd
+CCTV1,http://hlsztemgsplive.miguvideo.com:8080/wd_r2/cctv/cctv1hd/600/index.m3u8?msisdn=202612201050377a8f6bf6641543318e471c6bd481dd28&mdspid=&spid=699004&netType=0&sid=2201057821&pid=2028597139&timestamp=20261220105037&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=608807420&ParentNodeID=-99&assertID=2201057821&client_ip=218.28.233.106&SecurityKey=20261220105037&promotionId=&mvid=2201057821&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=d43d155d246c5bf2c74701488f568325
 CCTV2,http://121.237.244.105:8888/rtp/239.49.8.130:6000
 CCTV2,http://121.237.244.105:8888/rtp/239.49.8.50:9802
 CCTV2,http://121.237.245.211:8888/rtp/239.49.8.130:6000
@@ -790,7 +790,7 @@ CCTV2,http://223.78.65.165:9901/tsfile/live/0002_1.m3u8?key=txiptv&playlive=1&au
 CCTV2,http://206.187.210.30/sf/yt.php?l=1&type=play&id=cctv2
 CCTV2,http://112.27.5.218:9901/tsfile/live/0002_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV2,http://104.152.209.49:8181/720p/cctv2.m3u8
-CCTV2,http://hlsztemgsplive.miguvideo.com:8080/wd_r2/cctv/cctv2hd/600/index.m3u8?msisdn=202612200800507efdae9ac7b448fe8494f177f4ae17c8&mdspid=&spid=699004&netType=0&sid=5500346945&pid=2028597139&timestamp=20261220080050&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=631780532&ParentNodeID=-99&assertID=5500346945&client_ip=218.28.233.106&SecurityKey=20261220080050&promotionId=&mvid=5101064231&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=1ce1fb75233099c7856ad0dca0d2378b
+CCTV2,http://hlsztemgsplive.miguvideo.com:8080/wd_r2/cctv/cctv2hd/600/index.m3u8?msisdn=20261220120050783261e6c4ed41508dfb81f36ad2f025&mdspid=&spid=699004&netType=0&sid=5500346945&pid=2028597139&timestamp=20261220120050&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=631780532&ParentNodeID=-99&assertID=5500346945&client_ip=218.28.233.106&SecurityKey=20261220120050&promotionId=&mvid=5101064231&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=474bff9b8e9aeb66df3dc76246c342b1
 CCTV3,http://121.237.244.105:8888/rtp/239.49.1.3:6000
 CCTV3,http://121.237.245.211:8888/rtp/239.49.1.3:6000
 CCTV3,http://121.237.245.5:8888/rtp/239.49.1.3:6000
@@ -1166,7 +1166,7 @@ CCTV4,http://tv.cloudcdn.me:80/live.ts?channelId=133078&uid=10223&deviceMac=00:1
 CCTV4,http://206.187.210.30/sf/yt.php?l=1&type=play&id=cctv4o
 CCTV4,http://206.187.210.30/sf/yt.php?l=0&type=play&id=cctv4m
 CCTV4,http://206.187.210.30/sf/yt.php?l=0&type=play&id=cctv4o
-CCTV4,http://hlsztemgsplive.miguvideo.com:8080/wd_r2/cctv/cctv4hd/600/index.m3u8?msisdn=202612200800569e2870ef22e64fbb8c2a676f28dd3547&mdspid=&spid=699004&netType=0&sid=5500346947&pid=2028597139&timestamp=20261220080056&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=631780421&ParentNodeID=-99&assertID=5500346947&client_ip=218.28.233.106&SecurityKey=20261220080056&promotionId=&mvid=5101064235&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=8f171659d5a33f80559cd92218743216
+CCTV4,http://hlsztemgsplive.miguvideo.com:8080/wd_r2/cctv/cctv4hd/600/index.m3u8?msisdn=20261220110508c6c5e3b5cbe64b44b4d3dede3bd64ec0&mdspid=&spid=699004&netType=0&sid=5500346947&pid=2028597139&timestamp=20261220110508&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=631780421&ParentNodeID=-99&assertID=5500346947&client_ip=218.28.233.106&SecurityKey=20261220110508&promotionId=&mvid=5101064235&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=41b309913a4663b6858e71088e58958b
 CCTV5,http://121.237.244.105:8888/rtp/239.49.1.5:6000
 CCTV5,http://121.237.245.211:8888/rtp/239.49.1.5:6000
 CCTV5,http://121.237.245.5:8888/rtp/239.49.1.5:6000
@@ -1358,7 +1358,6 @@ CCTV5,http://38.75.136.137:98/gslb/dsdqbv/cctv5hd.m3u8?auth=test20251009
 CCTV5,http://kkk.888.3116598.xyz/api.php?n=tttt&id=Gd7JGa&tk=FgM0vQMejxvG
 CCTV5,http://38.75.136.137:98/gslb/dsdqpub/cctv5hd.m3u8?auth=testpub
 CCTV5,http://221.226.51.220:50081/newlive/live/hls/6/live.m3u8
-CCTV5,http://gmxw.7766.org:808/hls/93/index.m3u8
 CCTV5,http://112.64.108.59:7788/641886683
 CCTV5,http://114.228.118.207:7788/641886683
 CCTV5,http://124.90.45.52:9901/tsfile/live/1016_1.m3u8?key=txiptv&playlive=1&authid=0
@@ -1947,7 +1946,7 @@ CCTV7,http://114.241.110.52:85/tsfile/live/7/1007_1.m3u8?key=txiptv
 CCTV7,http://124.90.45.52:9901/tsfile/live/0007_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV7,http://122.136.195.178:8085/hls/7/index.m3u8
 CCTV7,http://221.7.175.154:8445/tsfile/live/1005_1.m3u8?key=txiptv&playlive=1&authid=0
-CCTV7,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/20200324/cctv7hd/50/index.m3u8?msisdn=20261220080106d20f2219a35e459298d2eac843a8221d&mdspid=&spid=699004&netType=0&sid=5501083622&pid=2028597139&timestamp=20261220080106&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=673168121&ParentNodeID=-99&assertID=5501083622&client_ip=218.28.233.106&SecurityKey=20261220080106&promotionId=&mvid=5102910278&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=3589519ed2cef11451f0b2b117ed1ec0
+CCTV7,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/20200324/cctv7hd/50/index.m3u8?msisdn=202612201138082264eab6d65a4247b3bd2498138b9abd&mdspid=&spid=699004&netType=0&sid=5501083622&pid=2028597139&timestamp=20261220113808&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=673168121&ParentNodeID=-99&assertID=5501083622&client_ip=218.28.233.106&SecurityKey=20261220113808&promotionId=&mvid=5102910278&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=531ebcc97a938c31e6a72fe486cb8578
 CCTV8,http://121.237.244.105:8888/rtp/239.49.1.8:6000
 CCTV8,http://121.237.245.211:8888/rtp/239.49.1.8:6000
 CCTV8,http://121.237.245.5:8888/rtp/239.49.1.8:6000
@@ -2129,7 +2128,6 @@ CCTV8,http://kkk.888.3116598.xyz/api.php?n=tttt&id=CQPTro&tk=FgM0vQMejxvG
 CCTV8,http://kkk.888.3116598.xyz/api.php?n=tttt&id=7aJTX8&tk=FgM0vQMejxvG
 CCTV8,http://kkk.888.3116598.xyz/api.php?n=tttt&id=c7lPNA&tk=FgM0vQMejxvG
 CCTV8,http://38.75.136.137:98/gslb/dsdqbv/cctv8hd.m3u8?auth=test20251009
-CCTV8,http://gmxw.7766.org:808/hls/96/index.m3u8
 CCTV8,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-8-HQ/G_CCTV-8-HQ.m3u8
 CCTV8,http://8.138.7.223/so/tool/live/20261201111447_00007.m3u8
 CCTV8,http://45.192.97.170:8880/play/265874.m3u8
@@ -2325,7 +2323,7 @@ CCTV9,http://60.13.52.236:65500/newlive/live/hls/9/live.m3u8
 CCTV9,http://112.123.243.37:50085/tsfile/live/0010_1.m3u8?key=txiptv&playlive=0&authid=0
 CCTV9,http://206.187.210.30/sf/yt.php?l=1&type=play&id=cctv9hd
 CCTV9,http://206.187.210.30/sf/yt.php?l=0&type=play&id=cctv9hd
-CCTV9,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/20200324/cctv9hd/50/index.m3u8?msisdn=20261220073421ec9578e7d5864eb89276da083a475520&mdspid=&spid=699004&netType=0&sid=5501083624&pid=2028597139&timestamp=20261220073421&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=673168140&ParentNodeID=-99&assertID=5501083624&client_ip=218.28.233.106&SecurityKey=20261220073421&promotionId=&mvid=5102910384&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=a621d35ff1c03f53bd419a3a6a9403f2
+CCTV9,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/20200324/cctv9hd/50/index.m3u8?msisdn=202612201113105bc7d1d4c3db4f68800aa24d276cdfb8&mdspid=&spid=699004&netType=0&sid=5501083624&pid=2028597139&timestamp=20261220111310&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=673168140&ParentNodeID=-99&assertID=5501083624&client_ip=218.28.233.106&SecurityKey=20261220111310&promotionId=&mvid=5102910384&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=6bc9662b4ba2ace993e950fc146f9d38
 CCTV10,http://121.237.244.105:8888/rtp/239.49.8.134:6000
 CCTV10,http://121.237.244.105:8888/rtp/239.49.8.54:9818
 CCTV10,http://121.237.245.211:8888/rtp/239.49.8.134:6000
@@ -2698,7 +2696,7 @@ CCTV11,http://206.187.210.30/sf/yt.php?l=1&type=play&id=cctv11hd
 CCTV11,http://116.77.33.98:44330/tsfile/live/0012_1.m3u8?key=txiptv&playlive=0&authid=0
 CCTV11,http://111.61.236.247:9081/hls/11/index.m3u8
 CCTV11,http://120.238.84.45:9901/tsfile/live/1029_1.m3u8?key=txiptv&playlive=1&authid=0
-CCTV11,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/cctv11hd/50/20200103/index.m3u8?msisdn=202612200717559fbded8acaad44599a4ca6419aebe816&mdspid=&spid=699004&netType=0&sid=5500988610&pid=2028597139&timestamp=20261220071755&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=667987558&ParentNodeID=-99&assertID=5500988610&client_ip=218.28.233.106&SecurityKey=20261220071755&promotionId=&mvid=5102751362&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=987a553c1cd8384514af91ce2f1703d4
+CCTV11,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/cctv11hd/50/20200103/index.m3u8?msisdn=20261220120244de2a0985ed6f42c28eb342e15c070812&mdspid=&spid=699004&netType=0&sid=5500988610&pid=2028597139&timestamp=20261220120244&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=667987558&ParentNodeID=-99&assertID=5500988610&client_ip=218.28.233.106&SecurityKey=20261220120244&promotionId=&mvid=5102751362&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=84ffc7c7c95b98e8ba3537ad3fac6d41
 CCTV12,http://121.237.244.105:8888/rtp/239.49.8.135:6000
 CCTV12,http://121.237.244.105:8888/rtp/239.49.8.55:9822
 CCTV12,http://121.237.245.211:8888/rtp/239.49.8.135:6000
@@ -2885,6 +2883,7 @@ CCTV12,http://kkk.888.3116598.xyz/api.php?n=tttt&id=BPTL7D&tk=FgM0vQMejxvG
 CCTV12,http://kkk.888.3116598.xyz/api.php?n=tttt&id=fMMDXe&tk=FgM0vQMejxvG
 CCTV12,http://kkk.888.3116598.xyz/api.php?n=tttt&id=KzUWhw&tk=FgM0vQMejxvG
 CCTV12,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv12hd
+CCTV12,http://124.165.251.82:85/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV12,http://60.13.52.236:65500/newlive/live/hls/12/live.m3u8
 CCTV12,http://114.241.110.52:85/tsfile/live/12/1012_1.m3u8?key=txiptv
 CCTV12,http://206.187.210.30/sf/yt.php?l=0&type=play&id=cctv12
@@ -3093,7 +3092,7 @@ CCTV13,http://206.187.210.30/sf/yt.php?l=1&type=play&id=cctv13
 CCTV13,http://206.187.210.30/sf/yt.php?l=0&type=play&id=cctv13
 CCTV13,https://epg.pw/stream/5d3d047c64e44d0a24dc33e5700e579457201d2960036b43819bd930a0bb76a7.m3u8
 CCTV13,http://hlsztemgsplive.miguvideo.com:8080/envivo_x/2018/SD/cctv13/1000/index.m3u8?msisdn=20261219220245dead21adba9c4a68bdb6a95a70f2f71c&mdspid=&spid=699004&netType=0&sid=2202208864&pid=2028597139&timestamp=20261219220245&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=608807423&ParentNodeID=-99&assertID=2202208864&client_ip=218.28.233.106&SecurityKey=20261219220245&promotionId=&mvid=2202208864&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=aceb1f0856098bd6c81343e0d9c62835
-CCTV13,http://hlsztemgsplive.miguvideo.com:8080/envivo_x/2018/SD/cctv13/1000/index.m3u8?msisdn=20261220080110f08f14f688a84178aadcaad06d9bf9fa&mdspid=&spid=699004&netType=0&sid=2202208864&pid=2028597139&timestamp=20261220080110&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=608807423&ParentNodeID=-99&assertID=2202208864&client_ip=218.28.233.106&SecurityKey=20261220080110&promotionId=&mvid=2202208864&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=ab75caec6e11ea1c210854ab51332b45
+CCTV13,http://hlsztemgsplive.miguvideo.com:8080/envivo_x/2018/SD/cctv13/1000/index.m3u8?msisdn=202612201114562f5ef468b0bd401cbe0551c1bccaa4e7&mdspid=&spid=699004&netType=0&sid=2202208864&pid=2028597139&timestamp=20261220111456&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=608807423&ParentNodeID=-99&assertID=2202208864&client_ip=218.28.233.106&SecurityKey=20261220111456&promotionId=&mvid=2202208864&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=5f42a58c446eeff5cc033167f82e2c37
 CCTV14,http://121.237.244.105:8888/rtp/239.49.8.136:6000
 CCTV14,http://121.237.244.105:8888/rtp/239.49.8.56:9826
 CCTV14,http://121.237.245.211:8888/rtp/239.49.8.136:6000
@@ -3287,7 +3286,7 @@ CCTV14,http://114.241.110.52:85/tsfile/live/14/1014_1.m3u8?key=txiptv
 CCTV14,http://122.136.195.178:8085/hls/14/index.m3u8
 CCTV14,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv14hd
 CCTV14,http://206.187.210.30/sf/yt.php?l=0&type=play&id=cctv14hd
-CCTV14,http://hlsztemgsplive.miguvideo.com:8080/wd_r2/2018/ocn/cctv14hd/1000/index.m3u8?msisdn=202612200801233acc705fe0fc44b3a2f836d0e7cf5b17&mdspid=&spid=699004&netType=0&sid=5500212875&pid=2028597139&timestamp=20261220080123&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=624878440&ParentNodeID=-99&assertID=5500212875&client_ip=218.28.233.106&SecurityKey=20261220080123&promotionId=&mvid=5100001697&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=09ac1ad6ea99fc8955a6c9b303dc314e
+CCTV14,http://hlsztemgsplive.miguvideo.com:8080/wd_r2/2018/ocn/cctv14hd/1000/index.m3u8?msisdn=20261220111528707cc7409082472297df7ec544b3c6f6&mdspid=&spid=699004&netType=0&sid=5500212875&pid=2028597139&timestamp=20261220111528&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=624878440&ParentNodeID=-99&assertID=5500212875&client_ip=218.28.233.106&SecurityKey=20261220111528&promotionId=&mvid=5100001697&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=6ebc0f0e58bf397ee4a92059bb6bdeb0
 CCTV15,http://121.237.244.105:8888/rtp/239.49.1.15:6000
 CCTV15,http://121.237.245.211:8888/rtp/239.49.1.15:6000
 CCTV15,http://121.237.245.5:8888/rtp/239.49.1.15:6000
@@ -3433,7 +3432,6 @@ CCTV15,http://123.117.173.7:8118/rtp/239.3.1.153:8136
 CCTV15,http://60.30.67.44:8834/rtp/225.1.2.194:5002
 CCTV15,http://60.30.67.45:8834/rtp/225.1.2.194:5002
 CCTV15,http://ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225601/index.m3u8
-CCTV15,hhttp://74.91.26.218:82/live/cctv15hd.m3u8
 CCTV15,https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/476901.m3u8
 CCTV15,http://38.75.136.137:98/gslb/dsdqca/cctv15hd.m3u8?auth=test20251009
 CCTV15,http://38.75.136.137:98/gslb/dsdqca/chcymdyhd.m3u8?auth=test20251009
@@ -3452,6 +3450,7 @@ CCTV15,http://kkk.888.3116598.xyz/api.php?n=tttt&id=ETisb8&tk=FgM0vQMejxvG
 CCTV15,http://kkk.888.3116598.xyz/api.php?n=tttt&id=Vy3kpu&tk=FgM0vQMejxvG
 CCTV15,http://38.75.136.137:98/gslb/dsdqbv/cctv15hd.m3u8?auth=test20251009
 CCTV15,http://kkk.888.3116598.xyz/api.php?n=tttt&id=igs71Z&tk=FgM0vQMejxvG
+CCTV15,http://gmxw.7766.org:808/hls/102/index.m3u8
 CCTV15,http://120.211.62.180:8000/hls/15/index.m3u8
 CCTV15,http://112.27.5.218:9901/tsfile/live/0015_1.m3u8?key=txiptv&playlive=1&authid=0
 CCTV15,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-15-HQ/G_CCTV-15-HQ.m3u8
@@ -4050,7 +4049,7 @@ CHC家庭影院,https://my9.ltd/tv/migu/?pid=644368373
 世界地理,http://dassby.qqff.top:99/live/世界地理/index.m3u8
 世界地理,http://206.187.210.30/sf/yt.php?l=1&type=play&id=sjdl
 世界地理,http://206.187.210.30/sf/yt.php?l=0&type=play&id=sjdl
-书画,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/ydcmxdm/50/20251225/index.m3u8?msisdn=20261220080255e19492cbcd5a44b1a23e6cfa5ccb268d&mdspid=&spid=600603&netType=0&sid=5910022524&pid=2028597139&timestamp=20261220080255&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=968663920&ParentNodeID=-99&assertID=5910022524&client_ip=218.28.233.106&SecurityKey=20261220080255&promotionId=&mvid=5900006894&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=ca556f430c44d2e3265ecce0e281ea75
+书画,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/ydcmxdm/50/20251225/index.m3u8?msisdn=202612201202532f10079cc7494b4ba9cb17a7fba0b981&mdspid=&spid=600603&netType=0&sid=5910022524&pid=2028597139&timestamp=20261220120253&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=968663920&ParentNodeID=-99&assertID=5910022524&client_ip=218.28.233.106&SecurityKey=20261220120253&promotionId=&mvid=5900006894&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=9ba4cdfb014f966e1c845766bcfc45a7
 兵器科技,http://36.106.104.2:8118/rtp/239.5.1.125:5000
 兵器科技,http://106.57.0.156:55555/rtp/239.200.200.91:8036
 兵器科技,http://106.59.3.189:55555/rtp/239.200.200.91:8036
@@ -4426,74 +4425,6 @@ CHC家庭影院,https://my9.ltd/tv/migu/?pid=644368373
 怀旧剧场,http://120.238.84.45:9901/tsfile/live/1091_1.m3u8?key=txiptv&playlive=1&authid=0
 怀旧剧场,http://206.187.210.30/sf/yt.php?l=1&type=play&id=hjjc
 怀旧剧场,http://206.187.210.30/sf/yt.php?l=0&type=play&id=hjjc
-文化精品,http://36.106.104.2:8118/rtp/239.5.1.126:5000
-文化精品,http://106.57.0.156:55555/rtp/239.200.200.92:8028
-文化精品,http://106.59.3.189:55555/rtp/239.200.200.92:8028
-文化精品,http://106.5.101.198:4022/udp/239.252.219.81:5140
-文化精品,http://113.101.245.219:9988/udp/239.253.43.13:5146
-文化精品,http://113.104.186.124:7088/udp/239.253.43.13:5146
-文化精品,http://14.154.179.162:4022/udp/239.253.43.13:5146
-文化精品,http://14.154.194.175:8188/udp/239.253.43.13:5146
-文化精品,http://14.154.194.242:4022/udp/239.253.43.13:5146
-文化精品,http://59.35.185.47:8188/udp/239.253.43.13:5146
-文化精品,http://124.112.188.208:4022/rtp/238.1.79.54:4568
-文化精品,http://111.122.65.130:4000/rtp/238.255.2.32:5999
-文化精品,http://116.233.67.80:8899/rtp/233.18.204.186:5140
-文化精品,http://180.154.73.87:58888/rtp/233.18.204.186:5140
-文化精品,http://180.165.47.217:4022/rtp/233.18.204.186:5140
-文化精品,http://180.165.56.206:4022/rtp/233.18.204.186:5140
-文化精品,http://180.165.58.191:4022/rtp/233.18.204.186:5140
-文化精品,http://111.226.232.87:10010/rtp/239.254.201.229:7260
-文化精品,http://111.227.173.10:4022/rtp/239.254.201.229:7260
-文化精品,http://111.227.202.189:4022/rtp/239.254.201.229:7260
-文化精品,http://118.248.156.76:8889/udp/239.76.254.56:9000
-文化精品,http://118.251.60.125:8888/udp/239.76.254.56:9000
-文化精品,http://175.15.14.46:4022/udp/239.76.254.56:9000
-文化精品,http://175.8.130.217:4000/udp/239.76.254.56:9000
-文化精品,http://220.169.100.41:10087/udp/239.76.254.56:9000
-文化精品,http://220.169.109.72:802/udp/239.76.254.56:9000
-文化精品,http://58.46.70.246:8188/udp/239.76.254.56:9000
-文化精品,http://110.178.145.113:8188/udp/239.1.1.91:8091
-文化精品,http://223.10.160.169:8459/udp/239.1.1.91:8091
-文化精品,http://223.8.183.65:8066/udp/239.1.1.91:8091
-文化精品,http://124.235.218.154:8800/rtp/239.37.0.83:5540
-文化精品,http://111.167.225.240:4022/rtp/225.1.2.177:5002
-文化精品,http://117.8.140.103:8834/rtp/225.1.2.177:5002
-文化精品,http://117.9.45.83:8188/rtp/225.1.2.177:5002
-文化精品,http://117.9.47.27:4022/rtp/225.1.2.177:5002
-文化精品,http://1.56.158.197:4022/rtp/229.58.190.189:5000
-文化精品,http://120.0.49.216:9999/rtp/239.253.93.175:6439
-文化精品,http://120.0.59.192:8188/rtp/239.253.93.175:6439
-文化精品,http://121.29.90.151:7077/rtp/239.253.93.175:6439
-文化精品,http://202.99.136.208:8188/rtp/239.253.93.175:6439
-文化精品,http://60.4.28.142:4000/rtp/239.253.93.175:6439
-文化精品,http://60.4.28.14:8077/rtp/239.253.93.175:6439
-文化精品,http://118.79.113.114:6000/rtp/226.0.2.219:9664
-文化精品,http://118.79.114.19:6000/rtp/226.0.2.219:9664
-文化精品,http://183.184.150.205:8001/rtp/226.0.2.219:9664
-文化精品,http://183.184.46.165:8001/rtp/226.0.2.219:9664
-文化精品,http://175.164.188.203:8188/rtp/232.0.0.56:1234
-文化精品,http://60.17.43.39:8089/rtp/232.0.0.56:1234
-文化精品,http://121.10.7.16:4000/udp/239.253.43.13:5146
-文化精品,http://61.145.188.90:50055/udp/239.253.43.13:5146
-文化精品,http://124.165.232.26:8085/rtp/226.0.2.219:9664
-文化精品,http://124.165.232.26:8084/rtp/226.0.2.219:9664
-文化精品,http://60.30.67.44:8834/rtp/225.1.2.177:5002
-文化精品,http://60.30.67.45:8834/rtp/225.1.2.177:5002
-文化精品,http://107.150.60.122/live/ysjp.m3u8
-文化精品,http://173.208.212.130:8181/720p/ysjp.m3u8
-文化精品,http://192.151.150.154/live/ysjp.m3u8
-文化精品,http://198.204.228.26/live/ysjp.m3u8
-文化精品,http://38.75.136.137:98/gslb/dsdqpub/ysjp.m3u8?auth=testpub
-文化精品,http://121.199.48.54/live1/jsbv2b.m3u8?id=ysjp&usign=v86cak0v3OACGPqNp9J4Nw
-文化精品,http://121.199.48.54/live1/jsbv1.m3u8?id=ysjp&usign=v86cak0v3OACGPqNp9J4Nw
-文化精品,http://183.11.239.36:808/hls/97/index.m3u8
-文化精品,http://47.97.252.137:8088/daili/ysjp.m3u8?line=0
-文化精品,http://120.87.19.109:80/PLTV/88888973/224/3221226630/10000100000000060000000001611768_0.smil/01.m3u8?fmt=ts2hls,244,01.m3u8&accountinfo=UoQbCSdhOfs+Fhzpjb+WON1faRQ9pU15SBx6EULzJM/q63EjPL5/UXSVfEKzDq3xt5UYK35obMahrReLP0ScLAWZ1F4+6A1eDkDeh5XZlpvpn23wIF+ldb6dnBPa8zHj,END&tenantId=8601
-文化精品,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ysjp
-文化精品,http://121.199.48.54/live1/jsbv2b.m3u8?id=ysjp&usign=_kA52R-gkmvizYuiJVUnFA
-文化精品,http://121.199.48.54/live1/jsbv1.m3u8?id=ysjp&usign=_kA52R-gkmvizYuiJVUnFA
-文化精品,https://live.264788.xyz/channel/yangshiwenhuajingpin?streamid=bc185d1ef1e528922e83efd845006277&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk
 环球奇观,http://124.235.218.154:8800/rtp/239.37.0.105:5540
 电视指南,http://36.106.104.2:8118/rtp/239.5.1.129:5000
 电视指南,http://106.57.0.156:55555/rtp/239.200.200.83:8000
@@ -5144,7 +5075,7 @@ CHC家庭影院,https://my9.ltd/tv/migu/?pid=644368373
 北京卫视,http://36.136.38.87:9901/tsfile/live/0122_1.m3u8?key=txiptv&playlive=1&authid=0
 北京卫视,http://111.61.236.247:9081/hls/28/index.m3u8
 北京卫视,http://120.237.39.10:9901/tsfile/live/1065_1.m3u8?key=txiptv&playlive=1&down=1
-北京卫视,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/bjws/50/20251127/index.m3u8?msisdn=20261220073454e9a9dec460d149e9959919fe7a326ff9&mdspid=&spid=600697&netType=0&sid=5910022306&pid=2028597139&timestamp=20261220073454&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=630287636&ParentNodeID=-99&assertID=5910022306&client_ip=218.28.233.106&SecurityKey=20261220073454&promotionId=&mvid=5101042960&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=6beec58346d7989469509310b32f1455
+北京卫视,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/bjws/50/20251127/index.m3u8?msisdn=20261220105033169910652c514d43bb02fa6760d43cac&mdspid=&spid=600697&netType=0&sid=5910022306&pid=2028597139&timestamp=20261220105033&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=630287636&ParentNodeID=-99&assertID=5910022306&client_ip=218.28.233.106&SecurityKey=20261220105033&promotionId=&mvid=5101042960&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=bf8618d2d9b0d62e67967f785e8c2441
 东方卫视,http://121.237.244.105:8888/rtp/239.49.8.140:6000
 东方卫视,http://121.237.244.105:8888/rtp/239.49.8.17:9606
 东方卫视,http://121.237.245.211:8888/rtp/239.49.8.140:6000
@@ -5328,8 +5259,8 @@ CHC家庭影院,https://my9.ltd/tv/migu/?pid=644368373
 东方卫视,http://204.12.221.218:8181/3m1080p/dfws.m3u8
 东方卫视,http://kkk.888.3116598.xyz/api.php?n=tttt&id=KpSK4i&tk=FgM0vQMejxvG
 东方卫视,http://kkk.888.3116598.xyz/api.php?n=tttt&id=FROX54&tk=FgM0vQMejxvG
-东方卫视,http://bp-resource-dfl.bestv.cn/148/3/video.m3u8
 东方卫视,http://bp-resource-dfl.bestv.cn/155/3/video.m3u8
+东方卫视,http://bp-resource-dfl.bestv.cn/148/3/video.m3u8
 东方卫视,http://124.90.45.52:9901/tsfile/live/0107_1.m3u8?key=txiptv&playlive=1&authid=0
 东方卫视,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_DONGFANG-HQ/G_DONGFANG-HQ.m3u8
 东方卫视,http://45.192.97.170:8880/play/265903.m3u8
@@ -6616,13 +6547,12 @@ CHC家庭影院,https://my9.ltd/tv/migu/?pid=644368373
 黑龙江卫视,http://36.110.54.118:866/hls/25/index.m3u8
 黑龙江卫视,http://121.199.48.54/live1/jsbv1.m3u8?id=hljwshd&usign=v86cak0v3OACGPqNp9J4Nw
 黑龙江卫视,http://221.226.51.220:50081/newlive/live/hls/31/live.m3u8
-黑龙江卫视,https://idclive.hljtv.com:4430/live/hljws_own.m3u8
 黑龙江卫视,http://60.13.52.236:65500/newlive/live/hls/25/live.m3u8
 黑龙江卫视,http://go.kdsvip.top/ysp/hljws
 黑龙江卫视,http://111.61.236.247:9081/hls/34/index.m3u8
 黑龙江卫视,http://120.40.39.246:352/newlive/live/hls/38/live.m3u8
 黑龙江卫视,http://l.cztvcloud.com/channels/lantian/SXyuyao3/720p.m3u8
-黑龙江卫视,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/nxjj/50/20251225/index.m3u8?msisdn=20261220080245ef375603fe29413bb046881da795f6bc&mdspid=&spid=600697&netType=0&sid=5910022409&pid=2028597139&timestamp=20261220080245&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=738906901&ParentNodeID=-99&assertID=5910022409&client_ip=218.28.233.106&SecurityKey=20261220080245&promotionId=&mvid=5900004349&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=c3dd5b732749fbf279f8638b75fa73e9
+黑龙江卫视,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/nxjj/50/20251225/index.m3u8?msisdn=20261220120245b14a6d10fff84cb8b17e09b38435fc5f&mdspid=&spid=600697&netType=0&sid=5910022409&pid=2028597139&timestamp=20261220120245&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=738906901&ParentNodeID=-99&assertID=5910022409&client_ip=218.28.233.106&SecurityKey=20261220120245&promotionId=&mvid=5900004349&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=8c21db9189a86f4003384dc08681b731
 江苏卫视,http://121.237.244.105:8888/rtp/239.49.8.138:6000
 江苏卫视,http://121.237.244.105:8888/rtp/239.49.8.16:9602
 江苏卫视,http://121.237.245.211:8888/rtp/239.49.8.138:6000
@@ -6821,7 +6751,7 @@ CHC家庭影院,https://my9.ltd/tv/migu/?pid=644368373
 江苏卫视,http://45.192.97.170:8880/play/265894.m3u8
 江苏卫视,https://stream2.jlntv.cn/sytv/sd/live.m3u8
 江苏卫视,http://45.192.97.170:8880/play/1561.m3u8
-江苏卫视,http://hlsztemgsplive.miguvideo.com:8080/wd_r2/cctv/jiangsuhd/600/index.m3u8?msisdn=20261220071759165491bfb5fd49539dd9247c85e7172e&mdspid=&spid=699067&netType=0&sid=5500199408&pid=2028597139&timestamp=20261220071759&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=623899368&ParentNodeID=-99&assertID=5500199408&client_ip=218.28.233.106&SecurityKey=20261220071759&promotionId=&mvid=5100156802&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=96576bda5d8a8ae08b678a4391a0ba47
+江苏卫视,http://hlsztemgsplive.miguvideo.com:8080/wd_r2/cctv/jiangsuhd/600/index.m3u8?msisdn=202612201201221a55b69f8f4c471c9a7d929fb442584f&mdspid=&spid=699067&netType=0&sid=5500199408&pid=2028597139&timestamp=20261220120122&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=623899368&ParentNodeID=-99&assertID=5500199408&client_ip=218.28.233.106&SecurityKey=20261220120122&promotionId=&mvid=5100156802&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=47d4bbb65c8feb720eb74cb7c1320db9
 浙江卫视,http://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8
 浙江卫视,http://121.237.244.105:8888/rtp/239.49.8.139:6000
 浙江卫视,http://121.237.244.105:8888/rtp/239.49.8.20:9618
@@ -7009,10 +6939,10 @@ CHC家庭影院,https://my9.ltd/tv/migu/?pid=644368373
 浙江卫视,http://kkk.888.3116598.xyz/api.php?n=tttt&id=nHn2gE&tk=FgM0vQMejxvG
 浙江卫视,http://38.75.136.137:98/gslb/dsdqbv/zjwshd.m3u8?auth=test20251009
 浙江卫视,http://kkk.888.3116598.xyz/api.php?n=tttt&id=6Wckpl&tk=FgM0vQMejxvG
+浙江卫视,https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8?
 浙江卫视,https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8
 浙江卫视,http://ali-m-l.cztv.com/channels/lantian/channel01/1080p.m3u8
-浙江卫视,http://ali-vl.cztv.com/channels/lantian/channel001/360p.m3u8
-浙江卫视,https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8?
+浙江卫视,http://ali-m-l.cztv.com:80/channels/lantian/channel001/1080p.m3u8
 浙江卫视,http://222.90.21.30:9901/hls/21/index.m3u8
 浙江卫视,https://ali-xwl.cztv.com/live/channel01720Pnew.m3u8
 浙江卫视,http://206.187.210.30/sf/yt.php?l=1&type=play&id=zjws
@@ -7202,7 +7132,6 @@ CHC家庭影院,https://my9.ltd/tv/migu/?pid=644368373
 安徽卫视,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ahwshd
 安徽卫视,http://kkk.888.3116598.xyz/api.php?n=tttt&id=CRZX5H&tk=FgM0vQMejxvG
 安徽卫视,http://38.75.136.137:98/gslb/dsdqbv/ahwshd.m3u8?auth=test20251009
-安徽卫视,http://gmxw.7766.org:808/hls/40/index.m3u8
 安徽卫视,http://114.241.110.52:85/tsfile/live/29/1029_1.m3u8?key=txiptv
 安徽卫视,http://124.90.45.52:9901/tsfile/live/0130_1.m3u8?key=txiptv&playlive=1&authid=0
 安徽卫视,http://206.187.210.30/sf/yt.php?l=1&type=play&id=ahws
@@ -7772,7 +7701,7 @@ CHC家庭影院,https://my9.ltd/tv/migu/?pid=644368373
 湖北卫视,http://121.199.48.54/live1/jsbv2b.m3u8?id=hbwshd&usign=v86cak0v3OACGPqNp9J4Nw
 湖北卫视,http://206.187.210.30/sf/yt.php?l=1&type=play&id=hbws
 湖北卫视,http://60.13.52.236:65500/newlive/live/hls/26/live.m3u8
-湖北卫视,http://hlsztemgsplive.miguvideo.com:8080/wd_r2/2018/ocn/hubeiwshd/1000/index.m3u8?msisdn=20261220073417160744849d704a48b3a5203d7e4425bb&mdspid=&spid=600633&netType=0&sid=5910022163&pid=2028597139&timestamp=20261220073417&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=947472496&ParentNodeID=-99&assertID=5910022163&client_ip=218.28.233.106&SecurityKey=20261220073417&promotionId=&mvid=5900004355&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=ba51261f4ae766ec21d26cce80aa5ae2
+湖北卫视,http://hlsztemgsplive.miguvideo.com:8080/wd_r2/2018/ocn/hubeiwshd/1000/index.m3u8?msisdn=2026122011133027a905a7e0cb4857b33e73f6acf69a3b&mdspid=&spid=600633&netType=0&sid=5910022163&pid=2028597139&timestamp=20261220111330&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=947472496&ParentNodeID=-99&assertID=5910022163&client_ip=218.28.233.106&SecurityKey=20261220111330&promotionId=&mvid=5900004355&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=b24ad3329c2ad5e71f4d0fe5b3193c2a
 湖南卫视,http://121.237.244.105:8888/rtp/239.49.8.142:6000
 湖南卫视,http://121.237.244.105:8888/rtp/239.49.8.12:9418
 湖南卫视,http://121.237.245.211:8888/rtp/239.49.8.142:6000
@@ -8191,7 +8120,7 @@ CHC家庭影院,https://my9.ltd/tv/migu/?pid=644368373
 广东卫视,http://221.7.175.154:8445/tsfile/live/0125_1.m3u8?key=txiptv&playlive=1&authid=0
 广东卫视,http://206.187.210.30/sf/yt.php?l=1&type=play&id=gdws
 广东卫视,http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gdwshd
-广东卫视,http://hlsztemgsplive.miguvideo.com:8080/ws_w/2018/gdws/gdws711/1000/index.m3u8?msisdn=20261220080244f04a58139e4840efad09ae2f4677a832&mdspid=&spid=699054&netType=0&sid=2202428795&pid=2028597139&timestamp=20261220080244&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=608831231&ParentNodeID=-99&assertID=2202428795&client_ip=218.28.233.106&SecurityKey=20261220080244&promotionId=&mvid=2202428795&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=ea24dd3851f8a69016af365cd299df7b
+广东卫视,http://hlsztemgsplive.miguvideo.com:8080/ws_w/2018/gdws/gdws711/1000/index.m3u8?msisdn=20261220110456077c1cb2511f4c8eb4c42fc96c992485&mdspid=&spid=699054&netType=0&sid=2202428795&pid=2028597139&timestamp=20261220110456&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=608831231&ParentNodeID=-99&assertID=2202428795&client_ip=218.28.233.106&SecurityKey=20261220110456&promotionId=&mvid=2202428795&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=d33730255e6a7f28c2f14c67e8c9ec35
 海南卫视,http://121.237.244.105:8888/rtp/239.49.1.41:6000
 海南卫视,http://121.237.245.211:8888/rtp/239.49.1.41:6000
 海南卫视,http://121.237.245.5:8888/rtp/239.49.1.41:6000
@@ -9016,7 +8945,7 @@ CHC家庭影院,https://my9.ltd/tv/migu/?pid=644368373
 陕西卫视,http://45.192.97.170:8880/play/265898.m3u8
 陕西卫视,http://222.89.19.120:808/hls/40/index.m3u8
 陕西卫视,http://120.238.84.45:9901/tsfile/live/1070_1.m3u8?key=txiptv&playlive=1&authid=0
-陕西卫视,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/shan3xiws/50/20220809/index.m3u8?msisdn=202612200801537a04f12193aa4b239c029583ad2c253b&mdspid=&spid=600633&netType=0&sid=5910020475&pid=2028597139&timestamp=20261220080153&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=738910838&ParentNodeID=-99&assertID=5910020475&client_ip=218.28.233.106&SecurityKey=20261220080153&promotionId=&mvid=5900004331&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=34a76b49543af7d51ebfdc5a086bf21b
+陕西卫视,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/shan3xiws/50/20220809/index.m3u8?msisdn=2026122011150084b80fa8a4d6407e916780f59f750c5e&mdspid=&spid=600633&netType=0&sid=5910020475&pid=2028597139&timestamp=20261220111500&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=738910838&ParentNodeID=-99&assertID=5910020475&client_ip=218.28.233.106&SecurityKey=20261220111500&promotionId=&mvid=5900004331&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=0a11b115ff97eb109a8f29fc0f87ccd6
 甘肃卫视,http://106.57.0.156:55555/udp/239.200.200.186:8356
 甘肃卫视,http://106.59.3.189:55555/udp/239.200.200.186:8356
 甘肃卫视,http://1.83.120.180:8888/rtp/239.112.205.48:5140
@@ -9806,7 +9735,7 @@ CHC家庭影院,https://my9.ltd/tv/migu/?pid=644368373
 宁夏卫视,http://206.187.210.30/sf/yt.php?l=1&type=play&id=nxws
 宁夏卫视,http://120.238.84.45:9901/tsfile/live/1076_1.m3u8?key=txiptv&playlive=1&authid=0
 宁夏卫视,http://118.193.115.2:9901/tsfile/live/0112_1.m3u8?key=txiptv
-宁夏卫视,http://hlsztemgsplive.miguvideo.com:8080/envivo_x/2018/SD/ningxia/1000/index.m3u8?msisdn=20261220080245d81a4778a5a14f75a653be9761ec2c40&mdspid=&spid=600697&netType=0&sid=5910022262&pid=2028597139&timestamp=20261220080245&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=738910535&ParentNodeID=-99&assertID=5910022262&client_ip=218.28.233.106&SecurityKey=20261220080245&promotionId=&mvid=5900004337&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=5b66b13a3ed63199eb85ec5b3a66fecb
+宁夏卫视,http://hlsztemgsplive.miguvideo.com:8080/envivo_x/2018/SD/ningxia/1000/index.m3u8?msisdn=2026122012024508d3b9a2e5b4499b9d0141b3e7281aec&mdspid=&spid=600697&netType=0&sid=5910022262&pid=2028597139&timestamp=20261220120245&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=738910535&ParentNodeID=-99&assertID=5910022262&client_ip=218.28.233.106&SecurityKey=20261220120245&promotionId=&mvid=5900004337&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=ddc9de8f4abcf816c2cc2326e516eeac
 新疆卫视,http://106.57.0.156:55555/rtp/239.200.200.62:8316
 新疆卫视,http://106.59.3.189:55555/rtp/239.200.200.62:8316
 新疆卫视,http://1.83.120.180:8888/rtp/239.112.205.56:5140
@@ -10094,7 +10023,7 @@ CHC家庭影院,https://my9.ltd/tv/migu/?pid=644368373
 河南卫视,http://121.199.48.54/live1/hatv.m3u8?id=hawshd&usign=v86cak0v3OACGPqNp9J4Nw
 河南卫视,http://58.57.40.22:9901/tsfile/live/1048_1.m3u8
 河南卫视,http://114.228.118.207:7788/790187291
-河南卫视,http://tvcdn.stream3.hndt.com/tv/65c4a6d5017e1000b2b6ea2500000000_transios/playlist.m3u8?wsSecret=caff40c3d0e669f365c27b675736777b&wsTime=1797746672
+河南卫视,http://tvcdn.stream3.hndt.com/tv/65c4a6d5017e1000b2b6ea2500000000_transios/playlist.m3u8?wsSecret=ed9d1f9b3e4c61c638310b71a8b52984&wsTime=1797753793
 河南卫视,https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=985ebb910dd1e9ad9603ffd7670bd155&wsTime=1791183481
 河南卫视,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HENAN-HQ/G_HENAN-HQ.m3u8
 河南卫视,http://119.39.9.8:9901/tsfile/live/0139_1.m3u8?key=txiptv&playlive=0&authid=0
@@ -10141,13 +10070,13 @@ CHC家庭影院,https://my9.ltd/tv/migu/?pid=644368373
 梨园,http://xch819.cn:7788/961930369
 梨园,https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=409057f830f972fad9df36b38c761223&wsTime=1797732210
 梨园,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/ydcmc/50/20251225/index.m3u8?msisdn=20261220040256bc45c07e4d534a4fa562442f98b4df84&mdspid=&spid=600697&netType=0&sid=5910022344&pid=2028597139&timestamp=20261220040256&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=961930369&ParentNodeID=-99&assertID=5910022344&client_ip=218.28.233.106&SecurityKey=20261220040256&promotionId=&mvid=5900006785&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=7915d56b861b480e335317af3ffd00d8
-文物宝库,https://dxtx.hntv.tv/live/wwbk.m3u8?txSecret=317b89626134fd6bea6e129455b5ff18&txTime=7C4C635C&wsSecret=d2fb645f91b69952d3f30a2a1bc3611d&wsTime=1797746672
-20261220-11:03 ,#genre#
+文物宝库,https://dxtx.hntv.tv/live/wwbk.m3u8?txSecret=317b89626134fd6bea6e129455b5ff18&txTime=7C4C635C&wsSecret=52c6e96d7fa0f3cc860ecc6b341c6ce3&wsTime=1797753793
+20261220-12:56--,#genre#
 xymm(ysp) - 在线--,dummy://status
 jsnzkpg - 在线--,dummy://status
-iptvz - 离线--,dummy://status
-jn950 - 离线--,dummy://status
-CCSH - 离线--,dummy://status
-vbskycn - 离线--,dummy://status
+iptvz - 在线--,dummy://status
+jn950 - 在线--,dummy://status
+CCSH - 在线--,dummy://status
+vbskycn - 在线--,dummy://status
 cs3306 - 在线--,dummy://status
-Sup0901 - 离线--,dummy://status
+Sup0901 - 在线--,dummy://status
