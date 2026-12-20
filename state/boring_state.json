@@ -1,1 +1,42 @@
-{}
+{
+  "http://129.204.52.87:1800/": {
+    "t": null,
+    "md5": "744c97bb2c2f7177f28da027238f8160",
+    "st": "在线"
+  },
+  "https://iptv.445569.xyz/live.m3u": {
+    "t": null,
+    "md5": "d21fe32dc370fa9233ec921acd5f0870",
+    "st": "在线"
+  },
+  "https://raw.githubusercontent.com/q1017673817/iptvz/main/zubo_all.txt": {
+    "t": null,
+    "md5": "c9804aa75144285385ea0ccd0e20e47b",
+    "st": "在线"
+  },
+  "https://raw.githubusercontent.com/jn950/live/main/tv/pllive.txt": {
+    "t": null,
+    "md5": "79ce3e5d07253f919375c156ee4952c0",
+    "st": "在线"
+  },
+  "https://raw.githubusercontent.com/CCSH/IPTV/main/live.txt": {
+    "t": null,
+    "md5": "d092cb82ff70743cdccfbb98ce0e0708",
+    "st": "在线"
+  },
+  "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.txt": {
+    "t": null,
+    "md5": "de294597883d12cc1f8605e11d9b179e",
+    "st": "在线"
+  },
+  "https://raw.githubusercontent.com/cs3306/IPTV-Sources/main/data/output/iptv_collection.m3u": {
+    "t": null,
+    "md5": "534201b30728a7a1d818fda50c635b83",
+    "st": "在线"
+  },
+  "https://raw.githubusercontent.com/Supprise0901/TVBox_live/main/live.txt": {
+    "t": null,
+    "md5": "4c81a1d36096c0e6832f253cab7532d6",
+    "st": "在线"
+  }
+}

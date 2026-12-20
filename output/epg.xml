@@ -2756,6 +2756,9 @@
   <channel id="CHC家庭影院">
     <display-name lang="zh">CHC家庭影院</display-name>
   </channel>
+  <channel id="CHC影迷电影">
+    <display-name lang="zh">CHC影迷电影</display-name>
+  </channel>
   <channel id="东方卫视">
     <display-name lang="zh">东方卫视</display-name>
   </channel>
@@ -3047,6 +3050,9 @@
   <channel id="345">
     <display-name lang="zh">CHC家庭影院</display-name>
   </channel>
+  <channel id="346">
+    <display-name lang="zh">CHC影迷电影</display-name>
+  </channel>
   <channel id="353">
     <display-name lang="zh">书画</display-name>
   </channel>
@@ -3157,6 +3163,9 @@
   </channel>
   <channel id="1864">
     <display-name lang="zh">CCTV16</display-name>
+  </channel>
+  <channel id="1969">
+    <display-name lang="zh">CHC影迷电影</display-name>
   </channel>
   <channel id="兵器科技">
     <display-name lang="zh">兵器科技</display-name>
@@ -22532,6 +22541,318 @@
   </programme>
   <programme channel="CHC家庭影院" start="20261220234000 +0800" stop="20261220235900 +0800">
     <title lang="zh">年会不能停</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261214000000 +0800" stop="20261214013500 +0800">
+    <title lang="zh">精彩呈现</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261214013500 +0800" stop="20261214060000 +0800">
+    <title lang="zh">回廊亭</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261214060000 +0800" stop="20261214074000 +0800">
+    <title lang="zh">李茂扮太子</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261214074000 +0800" stop="20261214093600 +0800">
+    <title lang="zh">天使陷落</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261214093600 +0800" stop="20261214111100 +0800">
+    <title lang="zh">新同学</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261214111100 +0800" stop="20261214124900 +0800">
+    <title lang="zh">冰下的鱼</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261214124900 +0800" stop="20261214143000 +0800">
+    <title lang="zh">爸我一定行的</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261214143000 +0800" stop="20261214162700 +0800">
+    <title lang="zh">地火</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261214162700 +0800" stop="20261214183700 +0800">
+    <title lang="zh">孤注一掷</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261214183700 +0800" stop="20261214202300 +0800">
+    <title lang="zh">追捕</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261214202300 +0800" stop="20261214220000 +0800">
+    <title lang="zh">铁血江桥</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261214220000 +0800" stop="20261214233200 +0800">
+    <title lang="zh">特警云豹</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261214233200 +0800" stop="20261214235900 +0800">
+    <title lang="zh">史前怪兽</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261215010000 +0800" stop="20261215060000 +0800">
+    <title lang="zh">长津湖之水门桥</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261215060000 +0800" stop="20261215074900 +0800">
+    <title lang="zh">这个杀手不太冷静</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261215074900 +0800" stop="20261215075000 +0800">
+    <title lang="zh">2024影迷频道形象片</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261215075000 +0800" stop="20261215094400 +0800">
+    <title lang="zh">坚强</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261215094400 +0800" stop="20261215114600 +0800">
+    <title lang="zh">黑日危机</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261215114600 +0800" stop="20261215131500 +0800">
+    <title lang="zh">大雪冬至</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261215131500 +0800" stop="20261215151800 +0800">
+    <title lang="zh">最长的旅程</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261215151800 +0800" stop="20261215165100 +0800">
+    <title lang="zh">过昭关</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261215165100 +0800" stop="20261215165200 +0800">
+    <title lang="zh">2024影迷频道形象片</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261215165200 +0800" stop="20261215183400 +0800">
+    <title lang="zh">谁hold住谁</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261215183400 +0800" stop="20261215200500 +0800">
+    <title lang="zh">情况不妙</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261215200500 +0800" stop="20261215200700 +0800">
+    <title lang="zh">2024影迷频道形象片</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261215200700 +0800" stop="20261215220000 +0800">
+    <title lang="zh">第八个嫌疑人</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261215220000 +0800" stop="20261215233500 +0800">
+    <title lang="zh">游戏玩家规则</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261215233500 +0800" stop="20261215233600 +0800">
+    <title lang="zh">2024影迷频道形象片</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261215233600 +0800" stop="20261216000000 +0800">
+    <title lang="zh">后会无期</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261216012000 +0800" stop="20261216060000 +0800">
+    <title lang="zh">搜救</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261216060000 +0800" stop="20261216074400 +0800">
+    <title lang="zh">乌伯林根之殇</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261216074400 +0800" stop="20261216074500 +0800">
+    <title lang="zh">2024影迷频道形象片</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261216074500 +0800" stop="20261216092000 +0800">
+    <title lang="zh">所有梦想都开花</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261216092000 +0800" stop="20261216105700 +0800">
+    <title lang="zh">我的特工爷爷</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261216105700 +0800" stop="20261216105800 +0800">
+    <title lang="zh">2024影迷频道形象片</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261216105800 +0800" stop="20261216130500 +0800">
+    <title lang="zh">镖人-风起大漠</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261216130500 +0800" stop="20261216143700 +0800">
+    <title lang="zh">冼夫人之浩气英风</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261216143700 +0800" stop="20261216143800 +0800">
+    <title lang="zh">2024影迷频道形象片</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261216143800 +0800" stop="20261216170600 +0800">
+    <title lang="zh">封神-朝歌风云</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261216170600 +0800" stop="20261216184400 +0800">
+    <title lang="zh">勃沙特的长征</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261216184400 +0800" stop="20261216202400 +0800">
+    <title lang="zh">羞羞的铁拳</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261216202400 +0800" stop="20261216202600 +0800">
+    <title lang="zh">2024影迷频道形象片</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261216202600 +0800" stop="20261216220000 +0800">
+    <title lang="zh">美术老师的放羊班</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261216220000 +0800" stop="20261216232900 +0800">
+    <title lang="zh">圣何塞谋杀案</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261216232900 +0800" stop="20261216233000 +0800">
+    <title lang="zh">2024影迷频道形象片</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261216233000 +0800" stop="20261217000000 +0800">
+    <title lang="zh">点点星光</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261217010000 +0800" stop="20261217060000 +0800">
+    <title lang="zh">角斗士</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261217060000 +0800" stop="20261217075300 +0800">
+    <title lang="zh">走出尘埃</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261217075300 +0800" stop="20261217075400 +0800">
+    <title lang="zh">2024影迷频道形象片</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261217075400 +0800" stop="20261217100400 +0800">
+    <title lang="zh">孤注一掷</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261217100400 +0800" stop="20261217113200 +0800">
+    <title lang="zh">烈马争锋上海滩</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261217113200 +0800" stop="20261217130400 +0800">
+    <title lang="zh">特警云豹</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261217130400 +0800" stop="20261217145900 +0800">
+    <title lang="zh">巨齿鲨</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261217145900 +0800" stop="20261217162900 +0800">
+    <title lang="zh">何延川之1946</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261217162900 +0800" stop="20261217163000 +0800">
+    <title lang="zh">2024影迷频道形象片</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261217163000 +0800" stop="20261217181400 +0800">
+    <title lang="zh">武林怪兽</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261217181400 +0800" stop="20261217202000 +0800">
+    <title lang="zh">镖人-风起大漠</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261217202000 +0800" stop="20261217202200 +0800">
+    <title lang="zh">2024影迷频道形象片</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261217202200 +0800" stop="20261217220000 +0800">
+    <title lang="zh">惊天动地</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261217220000 +0800" stop="20261217232000 +0800">
+    <title lang="zh">西部慢调</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261217232000 +0800" stop="20261217232100 +0800">
+    <title lang="zh">2024影迷频道形象片</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261217232100 +0800" stop="20261218000000 +0800">
+    <title lang="zh">天堂门票</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261218005900 +0800" stop="20261218060000 +0800">
+    <title lang="zh">死侍-我爱我家</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261218060000 +0800" stop="20261218080300 +0800">
+    <title lang="zh">黑日危机</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261218080300 +0800" stop="20261218093900 +0800">
+    <title lang="zh">绝地重生</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261218093900 +0800" stop="20261218125300 +0800">
+    <title lang="zh">长征</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261218125300 +0800" stop="20261218144800 +0800">
+    <title lang="zh">谍影重重</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261218144800 +0800" stop="20261218163200 +0800">
+    <title lang="zh">柳林的故事</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261218163200 +0800" stop="20261218163300 +0800">
+    <title lang="zh">2024影迷频道形象片</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261218163300 +0800" stop="20261218181100 +0800">
+    <title lang="zh">没有过不去的年</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261218181100 +0800" stop="20261218201100 +0800">
+    <title lang="zh">前任-再见前任</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261218201100 +0800" stop="20261218201300 +0800">
+    <title lang="zh">2024影迷频道形象片</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261218201300 +0800" stop="20261218220000 +0800">
+    <title lang="zh">我愿意</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261218220000 +0800" stop="20261218234900 +0800">
+    <title lang="zh">心迷宫</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261218234900 +0800" stop="20261218235100 +0800">
+    <title lang="zh">2024影迷频道形象片</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261218235100 +0800" stop="20261219000000 +0800">
+    <title lang="zh">长津湖之水门桥</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261219022000 +0800" stop="20261219060000 +0800">
+    <title lang="zh">淘气的小乌鸦-寻宝记</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261219060000 +0800" stop="20261219075000 +0800">
+    <title lang="zh">扎西1935</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261219075000 +0800" stop="20261219093000 +0800">
+    <title lang="zh">战火中的芭蕾</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261219093000 +0800" stop="20261219093100 +0800">
+    <title lang="zh">2024影迷频道形象片</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261219093100 +0800" stop="20261219110000 +0800">
+    <title lang="zh">火烧圆明园</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261219110000 +0800" stop="20261219131900 +0800">
+    <title lang="zh">霍比特人-五军之战</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261219131900 +0800" stop="20261219155400 +0800">
+    <title lang="zh">霍比特人-史矛革之战</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261219155400 +0800" stop="20261219183700 +0800">
+    <title lang="zh">霍比特人-意外之旅</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261219183700 +0800" stop="20261219203400 +0800">
+    <title lang="zh">八角笼中</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261219203400 +0800" stop="20261219220000 +0800">
+    <title lang="zh">辣警狂花2</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261219220000 +0800" stop="20261219234900 +0800">
+    <title lang="zh">宾虚</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261219234900 +0800" stop="20261219235000 +0800">
+    <title lang="zh">2024影迷频道形象片</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261219235000 +0800" stop="20261220000000 +0800">
+    <title lang="zh">爸，我一定行的</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261220013000 +0800" stop="20261220060000 +0800">
+    <title lang="zh">无名之辈</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261220060000 +0800" stop="20261220080600 +0800">
+    <title lang="zh">镖人-风起大漠</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261220080600 +0800" stop="20261220094200 +0800">
+    <title lang="zh">长征一家人</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261220094200 +0800" stop="20261220094400 +0800">
+    <title lang="zh">2024影迷频道形象片</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261220094400 +0800" stop="20261220114600 +0800">
+    <title lang="zh">最长的旅程</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261220114600 +0800" stop="20261220132100 +0800">
+    <title lang="zh">菜园街醒狮会</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261220132100 +0800" stop="20261220144800 +0800">
+    <title lang="zh">又见莲花</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261220144800 +0800" stop="20261220161100 +0800">
+    <title lang="zh">澳门十月</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261220161100 +0800" stop="20261220181600 +0800">
+    <title lang="zh">龙马精神</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261220181600 +0800" stop="20261220203000 +0800">
+    <title lang="zh">抓娃娃</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261220203000 +0800" stop="20261220203100 +0800">
+    <title lang="zh">2024影迷频道形象片</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261220203100 +0800" stop="20261220220000 +0800">
+    <title lang="zh">火烧圆明园</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261220220000 +0800" stop="20261220234900 +0800">
+    <title lang="zh">特警队</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261220234900 +0800" stop="20261220235000 +0800">
+    <title lang="zh">2024影迷频道形象片</title>
+  </programme>
+  <programme channel="CHC影迷电影" start="20261220235000 +0800" stop="20261221000000 +0800">
+    <title lang="zh">舞出我人生-全员上阵</title>
   </programme>
   <programme channel="东方卫视" start="20261214000000 +0800" stop="20261214002300 +0800">
     <title lang="zh">听，谁在唱歌2(10)</title>
@@ -99810,6 +100131,273 @@
   <programme start="20261220234000 +0800" stop="20261220235959 +0800" channel="345">
     <title lang="zh">年会不能停</title>
   </programme>
+  <programme start="20261214000000 +0800" stop="20261214013500 +0800" channel="346">
+    <title lang="zh">精彩呈现</title>
+  </programme>
+  <programme start="20261214013500 +0800" stop="20261214060000 +0800" channel="346">
+    <title lang="zh">回廊亭</title>
+  </programme>
+  <programme start="20261214060000 +0800" stop="20261214074000 +0800" channel="346">
+    <title lang="zh">李茂扮太子</title>
+  </programme>
+  <programme start="20261214074000 +0800" stop="20261214093600 +0800" channel="346">
+    <title lang="zh">天使陷落</title>
+  </programme>
+  <programme start="20261214093600 +0800" stop="20261214111100 +0800" channel="346">
+    <title lang="zh">新同学</title>
+  </programme>
+  <programme start="20261214111100 +0800" stop="20261214124900 +0800" channel="346">
+    <title lang="zh">冰下的鱼</title>
+  </programme>
+  <programme start="20261214124900 +0800" stop="20261214143000 +0800" channel="346">
+    <title lang="zh">爸我一定行的</title>
+  </programme>
+  <programme start="20261214143000 +0800" stop="20261214162700 +0800" channel="346">
+    <title lang="zh">地火</title>
+  </programme>
+  <programme start="20261214162700 +0800" stop="20261214183700 +0800" channel="346">
+    <title lang="zh">孤注一掷</title>
+  </programme>
+  <programme start="20261214183700 +0800" stop="20261214202300 +0800" channel="346">
+    <title lang="zh">追捕</title>
+  </programme>
+  <programme start="20261214202300 +0800" stop="20261214220000 +0800" channel="346">
+    <title lang="zh">铁血江桥</title>
+  </programme>
+  <programme start="20261214220000 +0800" stop="20261214233200 +0800" channel="346">
+    <title lang="zh">特警云豹</title>
+  </programme>
+  <programme start="20261214233200 +0800" stop="20261214235959 +0800" channel="346">
+    <title lang="zh">史前怪兽</title>
+  </programme>
+  <programme start="20261215000000 +0800" stop="20261215010000 +0800" channel="346">
+    <title lang="zh">精彩呈现</title>
+  </programme>
+  <programme start="20261215010000 +0800" stop="20261215060000 +0800" channel="346">
+    <title lang="zh">长津湖之水门桥</title>
+  </programme>
+  <programme start="20261215060000 +0800" stop="20261215075000 +0800" channel="346">
+    <title lang="zh">这个杀手不太冷静</title>
+  </programme>
+  <programme start="20261215075000 +0800" stop="20261215094400 +0800" channel="346">
+    <title lang="zh">坚强</title>
+  </programme>
+  <programme start="20261215094400 +0800" stop="20261215114600 +0800" channel="346">
+    <title lang="zh">黑日危机</title>
+  </programme>
+  <programme start="20261215114600 +0800" stop="20261215131500 +0800" channel="346">
+    <title lang="zh">大雪冬至</title>
+  </programme>
+  <programme start="20261215131500 +0800" stop="20261215151800 +0800" channel="346">
+    <title lang="zh">最长的旅程</title>
+  </programme>
+  <programme start="20261215151800 +0800" stop="20261215165200 +0800" channel="346">
+    <title lang="zh">过昭关</title>
+  </programme>
+  <programme start="20261215165200 +0800" stop="20261215183400 +0800" channel="346">
+    <title lang="zh">谁hold住谁</title>
+  </programme>
+  <programme start="20261215183400 +0800" stop="20261215200700 +0800" channel="346">
+    <title lang="zh">情况不妙</title>
+  </programme>
+  <programme start="20261215200700 +0800" stop="20261215220000 +0800" channel="346">
+    <title lang="zh">第八个嫌疑人</title>
+  </programme>
+  <programme start="20261215220000 +0800" stop="20261215233600 +0800" channel="346">
+    <title lang="zh">游戏玩家规则</title>
+  </programme>
+  <programme start="20261215233600 +0800" stop="20261215235959 +0800" channel="346">
+    <title lang="zh">后会无期</title>
+  </programme>
+  <programme start="20261216000000 +0800" stop="20261216012000 +0800" channel="346">
+    <title lang="zh">精彩呈现</title>
+  </programme>
+  <programme start="20261216012000 +0800" stop="20261216060000 +0800" channel="346">
+    <title lang="zh">搜救</title>
+  </programme>
+  <programme start="20261216060000 +0800" stop="20261216074500 +0800" channel="346">
+    <title lang="zh">乌伯林根之殇</title>
+  </programme>
+  <programme start="20261216074500 +0800" stop="20261216092000 +0800" channel="346">
+    <title lang="zh">所有梦想都开花</title>
+  </programme>
+  <programme start="20261216092000 +0800" stop="20261216105800 +0800" channel="346">
+    <title lang="zh">我的特工爷爷</title>
+  </programme>
+  <programme start="20261216105800 +0800" stop="20261216130500 +0800" channel="346">
+    <title lang="zh">镖人风起大漠</title>
+  </programme>
+  <programme start="20261216130500 +0800" stop="20261216143800 +0800" channel="346">
+    <title lang="zh">冼夫人之浩气英风</title>
+  </programme>
+  <programme start="20261216143800 +0800" stop="20261216170600 +0800" channel="346">
+    <title lang="zh">封神第一部朝歌风云</title>
+  </programme>
+  <programme start="20261216170600 +0800" stop="20261216184400 +0800" channel="346">
+    <title lang="zh">勃沙特的长征</title>
+  </programme>
+  <programme start="20261216184400 +0800" stop="20261216202600 +0800" channel="346">
+    <title lang="zh">羞羞的铁拳</title>
+  </programme>
+  <programme start="20261216202600 +0800" stop="20261216220000 +0800" channel="346">
+    <title lang="zh">美术老师的放羊班</title>
+  </programme>
+  <programme start="20261216220000 +0800" stop="20261216233000 +0800" channel="346">
+    <title lang="zh">圣何塞谋杀案</title>
+  </programme>
+  <programme start="20261216233000 +0800" stop="20261216235959 +0800" channel="346">
+    <title lang="zh">点点星光</title>
+  </programme>
+  <programme start="20261217000000 +0800" stop="20261217010000 +0800" channel="346">
+    <title lang="zh">精彩呈现</title>
+  </programme>
+  <programme start="20261217010000 +0800" stop="20261217060000 +0800" channel="346">
+    <title lang="zh">角斗士</title>
+  </programme>
+  <programme start="20261217060000 +0800" stop="20261217075400 +0800" channel="346">
+    <title lang="zh">走出尘埃</title>
+  </programme>
+  <programme start="20261217075400 +0800" stop="20261217100400 +0800" channel="346">
+    <title lang="zh">孤注一掷</title>
+  </programme>
+  <programme start="20261217100400 +0800" stop="20261217113200 +0800" channel="346">
+    <title lang="zh">烈马争锋上海滩</title>
+  </programme>
+  <programme start="20261217113200 +0800" stop="20261217130400 +0800" channel="346">
+    <title lang="zh">特警云豹</title>
+  </programme>
+  <programme start="20261217130400 +0800" stop="20261217145900 +0800" channel="346">
+    <title lang="zh">巨齿鲨</title>
+  </programme>
+  <programme start="20261217145900 +0800" stop="20261217163000 +0800" channel="346">
+    <title lang="zh">何延川之1946</title>
+  </programme>
+  <programme start="20261217163000 +0800" stop="20261217181400 +0800" channel="346">
+    <title lang="zh">武林怪兽</title>
+  </programme>
+  <programme start="20261217181400 +0800" stop="20261217202200 +0800" channel="346">
+    <title lang="zh">镖人风起大漠</title>
+  </programme>
+  <programme start="20261217202200 +0800" stop="20261217220000 +0800" channel="346">
+    <title lang="zh">惊天动地</title>
+  </programme>
+  <programme start="20261217220000 +0800" stop="20261217232100 +0800" channel="346">
+    <title lang="zh">西部慢调</title>
+  </programme>
+  <programme start="20261217232100 +0800" stop="20261217235959 +0800" channel="346">
+    <title lang="zh">天堂门票</title>
+  </programme>
+  <programme start="20261218000000 +0800" stop="20261218005900 +0800" channel="346">
+    <title lang="zh">精彩呈现</title>
+  </programme>
+  <programme start="20261218005900 +0800" stop="20261218060000 +0800" channel="346">
+    <title lang="zh">死侍2我爱我家</title>
+  </programme>
+  <programme start="20261218060000 +0800" stop="20261218080300 +0800" channel="346">
+    <title lang="zh">黑日危机</title>
+  </programme>
+  <programme start="20261218080300 +0800" stop="20261218093900 +0800" channel="346">
+    <title lang="zh">绝地重生</title>
+  </programme>
+  <programme start="20261218093900 +0800" stop="20261218125300 +0800" channel="346">
+    <title lang="zh">长征</title>
+  </programme>
+  <programme start="20261218125300 +0800" stop="20261218144800 +0800" channel="346">
+    <title lang="zh">谍影重重</title>
+  </programme>
+  <programme start="20261218144800 +0800" stop="20261218163300 +0800" channel="346">
+    <title lang="zh">柳林的故事</title>
+  </programme>
+  <programme start="20261218163300 +0800" stop="20261218181100 +0800" channel="346">
+    <title lang="zh">没有过不去的年</title>
+  </programme>
+  <programme start="20261218181100 +0800" stop="20261218201300 +0800" channel="346">
+    <title lang="zh">前任3再见前任</title>
+  </programme>
+  <programme start="20261218201300 +0800" stop="20261218220000 +0800" channel="346">
+    <title lang="zh">我愿意</title>
+  </programme>
+  <programme start="20261218220000 +0800" stop="20261218235100 +0800" channel="346">
+    <title lang="zh">心迷宫</title>
+  </programme>
+  <programme start="20261218235100 +0800" stop="20261218235959 +0800" channel="346">
+    <title lang="zh">长津湖之水门桥</title>
+  </programme>
+  <programme start="20261219000000 +0800" stop="20261219022000 +0800" channel="346">
+    <title lang="zh">精彩呈现</title>
+  </programme>
+  <programme start="20261219022000 +0800" stop="20261219060000 +0800" channel="346">
+    <title lang="zh">淘气的小乌鸦寻宝记</title>
+  </programme>
+  <programme start="20261219060000 +0800" stop="20261219075000 +0800" channel="346">
+    <title lang="zh">扎西1935</title>
+  </programme>
+  <programme start="20261219075000 +0800" stop="20261219093100 +0800" channel="346">
+    <title lang="zh">战火中的芭蕾</title>
+  </programme>
+  <programme start="20261219093100 +0800" stop="20261219110000 +0800" channel="346">
+    <title lang="zh">火烧圆明园</title>
+  </programme>
+  <programme start="20261219110000 +0800" stop="20261219131900 +0800" channel="346">
+    <title lang="zh">霍比特人五军之战</title>
+  </programme>
+  <programme start="20261219131900 +0800" stop="20261219155400 +0800" channel="346">
+    <title lang="zh">霍比特人史矛革之战</title>
+  </programme>
+  <programme start="20261219155400 +0800" stop="20261219183700 +0800" channel="346">
+    <title lang="zh">霍比特人意外之旅</title>
+  </programme>
+  <programme start="20261219183700 +0800" stop="20261219203400 +0800" channel="346">
+    <title lang="zh">八角笼中</title>
+  </programme>
+  <programme start="20261219203400 +0800" stop="20261219220000 +0800" channel="346">
+    <title lang="zh">辣警狂花(2)</title>
+  </programme>
+  <programme start="20261219220000 +0800" stop="20261219235000 +0800" channel="346">
+    <title lang="zh">宾虚</title>
+  </programme>
+  <programme start="20261219235000 +0800" stop="20261219235959 +0800" channel="346">
+    <title lang="zh">爸我一定行的</title>
+  </programme>
+  <programme start="20261220000000 +0800" stop="20261220013000 +0800" channel="346">
+    <title lang="zh">精彩呈现</title>
+  </programme>
+  <programme start="20261220013000 +0800" stop="20261220060000 +0800" channel="346">
+    <title lang="zh">无名之辈</title>
+  </programme>
+  <programme start="20261220060000 +0800" stop="20261220080600 +0800" channel="346">
+    <title lang="zh">镖人风起大漠</title>
+  </programme>
+  <programme start="20261220080600 +0800" stop="20261220094400 +0800" channel="346">
+    <title lang="zh">长征一家人</title>
+  </programme>
+  <programme start="20261220094400 +0800" stop="20261220114600 +0800" channel="346">
+    <title lang="zh">最长的旅程</title>
+  </programme>
+  <programme start="20261220114600 +0800" stop="20261220132100 +0800" channel="346">
+    <title lang="zh">菜园街醒狮会</title>
+  </programme>
+  <programme start="20261220132100 +0800" stop="20261220144800 +0800" channel="346">
+    <title lang="zh">又见莲花</title>
+  </programme>
+  <programme start="20261220144800 +0800" stop="20261220161100 +0800" channel="346">
+    <title lang="zh">澳门十月</title>
+  </programme>
+  <programme start="20261220161100 +0800" stop="20261220181600 +0800" channel="346">
+    <title lang="zh">龙马精神</title>
+  </programme>
+  <programme start="20261220181600 +0800" stop="20261220203100 +0800" channel="346">
+    <title lang="zh">抓娃娃</title>
+  </programme>
+  <programme start="20261220203100 +0800" stop="20261220220000 +0800" channel="346">
+    <title lang="zh">火烧圆明园</title>
+  </programme>
+  <programme start="20261220220000 +0800" stop="20261220235000 +0800" channel="346">
+    <title lang="zh">特警队</title>
+  </programme>
+  <programme start="20261220235000 +0800" stop="20261220235959 +0800" channel="346">
+    <title lang="zh">舞出我人生5全员上阵</title>
+  </programme>
   <programme start="20261214000000 +0800" stop="20261214005000 +0800" channel="353">
     <title lang="zh">何加林山水画教学(52)</title>
   </programme>
@@ -109400,6 +109988,51 @@
   </programme>
   <programme start="20261220220500 +0800" stop="20261221000300 +0800" channel="1643">
     <title>第五元素</title>
+  </programme>
+  <programme start="20261220013000 +0800" stop="20261220060000 +0800" channel="1969">
+    <title>无名之辈</title>
+  </programme>
+  <programme start="20261220060000 +0800" stop="20261220080600 +0800" channel="1969">
+    <title>镖人-风起大漠</title>
+  </programme>
+  <programme start="20261220080600 +0800" stop="20261220094200 +0800" channel="1969">
+    <title>长征一家人</title>
+  </programme>
+  <programme start="20261220094200 +0800" stop="20261220094400 +0800" channel="1969">
+    <title>2024影迷频道形象片</title>
+  </programme>
+  <programme start="20261220094400 +0800" stop="20261220114600 +0800" channel="1969">
+    <title>最长的旅程</title>
+  </programme>
+  <programme start="20261220114600 +0800" stop="20261220132100 +0800" channel="1969">
+    <title>菜园街醒狮会</title>
+  </programme>
+  <programme start="20261220132100 +0800" stop="20261220144800 +0800" channel="1969">
+    <title>又见莲花</title>
+  </programme>
+  <programme start="20261220144800 +0800" stop="20261220161100 +0800" channel="1969">
+    <title>澳门十月</title>
+  </programme>
+  <programme start="20261220161100 +0800" stop="20261220181600 +0800" channel="1969">
+    <title>龙马精神</title>
+  </programme>
+  <programme start="20261220181600 +0800" stop="20261220203000 +0800" channel="1969">
+    <title>抓娃娃</title>
+  </programme>
+  <programme start="20261220203000 +0800" stop="20261220203100 +0800" channel="1969">
+    <title>2024影迷频道形象片</title>
+  </programme>
+  <programme start="20261220203100 +0800" stop="20261220220000 +0800" channel="1969">
+    <title>火烧圆明园</title>
+  </programme>
+  <programme start="20261220220000 +0800" stop="20261220234900 +0800" channel="1969">
+    <title>特警队</title>
+  </programme>
+  <programme start="20261220234900 +0800" stop="20261220235000 +0800" channel="1969">
+    <title>2024影迷频道形象片</title>
+  </programme>
+  <programme start="20261220235000 +0800" stop="20261221013700 +0800" channel="1969">
+    <title>舞出我人生-全员上阵</title>
   </programme>
   <programme start="20261220002300 +0800" stop="20261220004800 +0800" channel="1649">
     <title>活力·源2025-210</title>
@@ -133481,6 +134114,46 @@
   <programme start="20261221053500 +0800" stop="20261221072600 +0800" channel="CHC家庭影院">
     <title lang="zh">我不是药神</title>
     <desc lang="zh">一位不速之客的意外到访，打破了神油店老板程勇的平凡人生，他从一个交不起房租的男性保健品商贩，一跃成为印度仿制药“格列宁”的独家代理商。收获巨额利润的他，生活剧烈变化，被病患们冠以“药神”的称号。但是，一场关于救赎的拉锯战也在波涛暗涌中慢慢展开......</desc>
+  </programme>
+  <programme start="20261219155400 +0800" stop="20261219183600 +0800" channel="CHC影迷电影">
+    <title lang="zh">霍比特人-意外之旅</title>
+    <desc lang="zh">根据英国作家J.R.R·托尔金1937年出版的同名长篇小说改编。又名《哈比特人历险记》或《去而复返-一个霍比特人的故事》。（原著中由比尔博本人亲自撰写。）因此书而延伸出的《 魔戒 》和其后的故事，托尔金因此一举成名。故事讲述记述霍比特人比尔博.巴金斯与巫师甘道夫和十三名矮人向东旅行横越中土大陆，寻找被恶龙抢占的属于矮人珍贵宝物的探险故事。</desc>
+  </programme>
+  <programme start="20261219183600 +0800" stop="20261219183700 +0800" channel="CHC影迷电影">
+    <title lang="zh">2024影迷电影宣传片</title>
+    <desc lang="zh">这是一个关于替身的故事。替身自古有之，人称“影子”。有刺杀，就有影子，影子必须在危急关头挺身而出，替主人博回一命；影子又必须与真身互为一体，令旁人真假难辨如同孪生。若无真身，影子何在？关于影子的来龙去脉，真身从来忌讳莫深，不愿提及而令真相扑朔迷离。是愿做真身，还是愿做影子？是明处做人，还是暗处做鬼，换作是你，如何选择？</desc>
+  </programme>
+  <programme start="20261219203400 +0800" stop="20261219215900 +0800" channel="CHC影迷电影">
+    <title lang="zh">辣警狂花Ⅱ</title>
+  </programme>
+  <programme start="20261219215900 +0800" stop="20261219220000 +0800" channel="CHC影迷电影">
+    <title lang="zh">2024影迷电影宣传片</title>
+    <desc lang="zh">这是一个关于替身的故事。替身自古有之，人称“影子”。有刺杀，就有影子，影子必须在危急关头挺身而出，替主人博回一命；影子又必须与真身互为一体，令旁人真假难辨如同孪生。若无真身，影子何在？关于影子的来龙去脉，真身从来忌讳莫深，不愿提及而令真相扑朔迷离。是愿做真身，还是愿做影子？是明处做人，还是暗处做鬼，换作是你，如何选择？</desc>
+  </programme>
+  <programme start="20261219235000 +0800" stop="20261220013000 +0800" channel="CHC影迷电影">
+    <title lang="zh">爸,我一定行的</title>
+  </programme>
+  <programme start="20261220094200 +0800" stop="20261220094300 +0800" channel="CHC影迷电影">
+    <title lang="zh">2024影迷频道形象片</title>
+    <desc lang="zh">拍摄旨在“塑造和提升中国繁荣发展、民主进步、文明开放、和平和谐的国家形象”的宣传片</desc>
+  </programme>
+  <programme start="20261220094300 +0800" stop="20261220094400 +0800" channel="CHC影迷电影">
+    <title lang="zh">2024影迷电影宣传片</title>
+    <desc lang="zh">这是一个关于替身的故事。替身自古有之，人称“影子”。有刺杀，就有影子，影子必须在危急关头挺身而出，替主人博回一命；影子又必须与真身互为一体，令旁人真假难辨如同孪生。若无真身，影子何在？关于影子的来龙去脉，真身从来忌讳莫深，不愿提及而令真相扑朔迷离。是愿做真身，还是愿做影子？是明处做人，还是暗处做鬼，换作是你，如何选择？</desc>
+  </programme>
+  <programme start="20261220144800 +0800" stop="20261220161000 +0800" channel="CHC影迷电影">
+    <title lang="zh">澳门十月</title>
+  </programme>
+  <programme start="20261220161000 +0800" stop="20261220161100 +0800" channel="CHC影迷电影">
+    <title lang="zh">2024影迷电影宣传片</title>
+    <desc lang="zh">这是一个关于替身的故事。替身自古有之，人称“影子”。有刺杀，就有影子，影子必须在危急关头挺身而出，替主人博回一命；影子又必须与真身互为一体，令旁人真假难辨如同孪生。若无真身，影子何在？关于影子的来龙去脉，真身从来忌讳莫深，不愿提及而令真相扑朔迷离。是愿做真身，还是愿做影子？是明处做人，还是暗处做鬼，换作是你，如何选择？</desc>
+  </programme>
+  <programme start="20261220235000 +0800" stop="20261221013700 +0800" channel="CHC影迷电影">
+    <title lang="zh">舞出我人生-全员上阵</title>
+    <desc lang="zh">《舞出我人生》是CCTV-1 2013年推出的一档大型舞蹈真人秀节目，是央视综合频道与《中国好声音》制作团队联手打造的创新型节目，由国内顶尖明星与普通百姓结成对子，通过比舞，由明星帮助平民完成梦想挑战。目前确定参加的明星包括张柏芝、撒贝宁、陈冲、王姬、容祖儿、阿Sa等。</desc>
+  </programme>
+  <programme start="20261221013700 +0800" stop="20261221060000 +0800" channel="CHC影迷电影">
+    <title lang="zh">纵情起舞</title>
   </programme>
   <programme start="20261219060500 +0800" stop="20261219064000 +0800" channel="河南都市">
     <title lang="zh">《精彩剧场:硬骨头之绝地归途(26)》</title>
