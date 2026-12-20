@@ -168,6 +168,8 @@ _REPAIR = [
 
 def name_candidates(std):
     s = _defull(std)
+    if _basekey(std) == "CCTV164K":
+        return ["CCTV16-4K", "CCTV164K", "-CCTV16-4K", "cctv16-4k", "cctv164k"]
     cands = [
         s,
         s.replace('＋', '+'),
@@ -258,8 +260,7 @@ for std in sorted(names):
                 if is_mostly_transparent(data):
                     print("LOGO skip transparent", std, "grp=", grp, "cand=", cand, "<-", url[:70])
                     continue
-                is_mytv = ('myTVlogo' in tpl) or ('mytv-android' in tpl)
-                if need_redwhite(std, grp) and not is_mytv and not is_redwhite(data):
+                if need_redwhite(std, grp) and not is_redwhite(data):
                     print("LOGO skip non-redwhite", std, "grp=", grp, "cand=", cand, "<-", url[:70])
                     continue
                 h = hashlib.md5(data).hexdigest()
