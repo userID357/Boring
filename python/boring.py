@@ -154,49 +154,66 @@ def norm_name(s, url=""):
 
 # ---------- 状态：在线判定 + 更新时间（恢复原逻辑） ----------
 def src_status(url, body, alias=None):
+    low = (url or "").lower()
+    prev = state.get(url) or state.get(alias) or {}
+    prev_t = prev.get("t")
+    prev_md5 = prev.get("md5")
+
+    # 在线判定：body 非 None 且 strip 非空即在线（m3u/txt/其他通用）
     ok_now = False
-    up_t = None
+    txt = ""
+    cur_md5 = None
     if body is not None:
         try:
             txt = body.decode("utf-8", "ignore") if isinstance(body, bytes) else str(body)
         except Exception:
-            txt = ""
-        strip = txt.strip()
-        # 非空即视为拉到内容；m3u 额外认 #EXTM3U，txt/纯列表只要非空就算在线
-        if strip:
+            txt = str(body)
+        if txt.strip():
             ok_now = True
-        if "#EXTM3U" in txt or strip.startswith("#EXTINF"):
-            ok_now = True
-        m = re.search(r'#EXTINF:[^\n]*tvg-(?:updated|time)="([^"]+)"', txt)
-        if m:
-            up_t = m.group(1)
+        cur_md5 = hashlib.md5(body if isinstance(body, bytes) else txt.encode("utf-8")).hexdigest()
 
-    # raw.githubusercontent 类：查 commits API 拿最后更新（m3u/txt 通用）
-    if not up_t and "raw.githubusercontent" in url:
+    up_t = None
+
+    # raw 类：查该文件最后 commit 时间（北京时间）
+    if "raw.githubusercontent" in low:
         try:
-            api = url.replace("raw.githubusercontent.com/", "api.github.com/repos/") \
-                     .replace("/refs/heads/", "/commits/")
-            api = re.sub(r'/[^/]+$', '', api)
-            req = urllib.request.Request(
-                api,
-                headers={"User-Agent": "Mozilla/5.0", "Accept": "application/vnd.github+json"},
-            )
-            if os.environ.get("GH_TOKEN"):
-                req.add_header("Authorization", "Bearer " + os.environ["GH_TOKEN"])
-            with urllib.request.urlopen(req, timeout=8, context=SSL_CTX) as r:
-                j = json.loads(r.read().decode("utf-8", "ignore"))
-            if isinstance(j, list) and j:
-                up_t = j[0]["commit"]["committer"]["date"][:16].replace("T", " ")
-        except Exception:
-            pass
+            # raw.githubusercontent.com/OWNER/REPO/refs/heads/BRANCH/PATH
+            m = re.match(r'https?://raw\.githubusercontent\.com/([^/]+)/([^/]+)/refs/heads/([^/]+)/(.+)', url)
+            if m:
+                owner, repo, branch, path = m.groups()
+                api = f"https://api.github.com/repos/{owner}/{repo}/commits"
+                params = f"?sha={branch}&path={path}&per_page=1"
+                req = urllib.request.Request(api + params, headers={
+                    "User-Agent": "Mozilla/5.0",
+                    "Accept": "application/vnd.github+json",
+                })
+                if os.environ.get("GH_TOKEN"):
+                    req.add_header("Authorization", "Bearer " + os.environ["GH_TOKEN"])
+                with urllib.request.urlopen(req, timeout=8, context=SSL_CTX) as r:
+                    j = json.loads(r.read().decode("utf-8", "ignore"))
+                if isinstance(j, list) and j:
+                    dt = j[0]["commit"]["committer"]["date"]  # ISO UTC
+                    # 转北京时间
+                    from datetime import datetime, timezone, timedelta
+                    d = datetime.fromisoformat(dt.replace("Z", "+00:00"))
+                    bjt = d.astimezone(timezone(timedelta(hours=8)))
+                    up_t = bjt.strftime("%Y%m%d-%H:%M")
+        except Exception as e:
+            up_t = prev_t   # API 挂了回退上次
+        st = "在线" if ok_now else "离线"
+        state[url] = {"t": up_t, "md5": cur_md5, "st": st}
+        return st, up_t
 
-    if not up_t:
-        prev = state.get(url) or state.get(alias) or {}
-        up_t = prev.get("t")
-
+    # 自建类（含未来其他格式）：首次空，再次比 md5
+    if not prev_md5:
+        up_t = None                      # 首次：空
+    else:
+        if cur_md5 and cur_md5 != prev_md5:
+            up_t = stamp                 # 内容变了 → 本次跑批时间
+        else:
+            up_t = prev_t                # 没变 → 沿用
     st = "在线" if ok_now else "离线"
-    if up_t:
-        state[url] = {"t": up_t, "st": st}
+    state[url] = {"t": up_t, "md5": cur_md5, "st": st}
     return st, up_t
 
 # ---------- 拉订阅（m3u + txt 双兼容）----------
