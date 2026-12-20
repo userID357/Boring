@@ -14,6 +14,8 @@ CCTV1	央视
 CCTV2	央视
 CCTV3	央视
 CCTV4	央视
+CCTV4欧洲	央视
+CCTV4美洲	央视
 CCTV5	央视
 CCTV5+	央视
 CCTV6	央视
