@@ -111,11 +111,14 @@ for ln in LS("sources.txt"):
             alias_name, url = parts[0], parts[1]
         else:
             alias_name, url = ln, ln
+    alias_name = alias_name.strip()
     url = url.strip()
     if not url.lower().startswith(('http://', 'https://')):
         print("DEBUG bad source line (skipped):", ln)
         continue
-    src_list.append({"alias": alias_name.strip(), "url": url})
+    src_list.append({"alias": alias_name or url, "url": url})
+
+print("DEBUG src_list", len(src_list))
 
 
 # ---------- 归一：16/16-4K + 4K/8K URL 强判 ----------
@@ -152,16 +155,14 @@ def norm_name(s, url=""):
     return s
 
 
-# ---------- 状态：在线判定 + 更新时间（恢复原逻辑） ----------
+# ---------- 状态：双轨时间 ----------
 def src_status(url, body, alias=None):
     low = (url or "").lower()
     prev = state.get(url) or state.get(alias) or {}
     prev_t = prev.get("t")
     prev_md5 = prev.get("md5")
 
-    # 在线判定：body 非 None 且 strip 非空即在线（m3u/txt/其他通用）
     ok_now = False
-    txt = ""
     cur_md5 = None
     if body is not None:
         try:
@@ -171,14 +172,12 @@ def src_status(url, body, alias=None):
         if txt.strip():
             ok_now = True
         cur_md5 = hashlib.md5(body if isinstance(body, bytes) else txt.encode("utf-8")).hexdigest()
+
     up_t = None
 
-    # raw 类：查该文件最后 commit 时间（北京时间）
-    if "raw.githubusercontent" in low:       
+    # raw.githubusercontent：时间 = 该 raw 文件最后一次 commit（北京时间）
+    if "raw.githubusercontent" in low:
         try:
-            # 兼容两种写法：
-            #   .../OWNER/REPO/refs/heads/BRANCH/PATH
-            #   .../OWNER/REPO/BRANCH/PATH        ← 你现在这种
             m = re.match(
                 r'https?://raw\.githubusercontent\.com/([^/]+)/([^/]+)/(?:refs/heads/)?([^/]+)/(.+)',
                 url
@@ -198,25 +197,28 @@ def src_status(url, body, alias=None):
                 if isinstance(j, list) and j:
                     dt = j[0]["commit"]["committer"]["date"]
                     d = datetime.fromisoformat(dt.replace("Z", "+00:00"))
-                    bjt = d.astimezone(timezone(timedelta(hours=8)))
-                    up_t = bjt.strftime("%Y%m%d-%H:%M")
+                    up_t = d.astimezone(timezone(timedelta(hours=8))).strftime("%Y%m%d-%H:%M")
             else:
                 print("DEBUG raw url not matched", url[:80])
         except Exception as e:
             print("DEBUG commits fail", url[:60], repr(e)[:120])
             up_t = prev_t
+        st = "在线" if ok_now else "离线"
+        state[url] = {"t": up_t, "md5": cur_md5, "st": st}
+        return st, up_t
 
-    # 自建类（含未来其他格式）：首次空，再次比 md5
+    # 自建源：首次空；再次比 md5，变记 stamp，不变沿用
     if not prev_md5:
-        up_t = None                      # 首次：空
+        up_t = None
     else:
         if cur_md5 and cur_md5 != prev_md5:
-            up_t = stamp                 # 内容变了 → 本次跑批时间
+            up_t = stamp
         else:
-            up_t = prev_t                # 没变 → 沿用
+            up_t = prev_t
     st = "在线" if ok_now else "离线"
     state[url] = {"t": up_t, "md5": cur_md5, "st": st}
     return st, up_t
+
 
 # ---------- 拉订阅（m3u + txt 双兼容）----------
 raw_channels = []
@@ -226,7 +228,6 @@ for s in src_list:
         body = fetch(s["url"], 12)
         src_body[s["url"]] = body
         txt = body.decode("utf-8", "ignore") if isinstance(body, bytes) else str(body)
-
         for line in txt.splitlines():
             line = line.strip()
             if not line:
@@ -237,7 +238,6 @@ for s in src_list:
                 tag, url = line.split(",", 1)
                 tag, url = tag.strip(), url.strip()
             else:
-                # txt 纯 URL 行：末段当临时 tag，后面 norm_name+白名单筛
                 url = line
                 tag = line.rstrip('/').split('/')[-1]
             if url.lower().startswith(('http://', 'https://')):
@@ -248,11 +248,12 @@ for s in src_list:
 
 print("DEBUG raw_channels", len(raw_channels))
 
+
 # ---------- 过滤 + 分组 ----------
 items = []
 seen = set()
 for tag, url, src_alias in raw_channels:
-    ch = norm_name(tag, url)          # ★ url 传进去做 4K 强判
+    ch = norm_name(tag, url)
     grp = WHITE.get(ch)
     if not grp:
         continue
@@ -269,6 +270,7 @@ uh   = L("uhdt_order.txt")
 sat  = L("satellite_order.txt")
 hn   = L("henan_order.txt")
 cctv = L("cctv_order.txt")
+dig  = L("digital_order.txt")
 
 
 def sort_key(it):
@@ -278,6 +280,7 @@ def sort_key(it):
     elif it["grp"] == "卫视":   s = sat.index(c)  if c in sat  else 99
     elif it["grp"] == "河南":   s = hn.index(c)   if c in hn   else 99
     elif it["grp"] == "央视":   s = cctv.index(c) if c in cctv else 99
+    elif it["grp"] == "数字":   s = dig.index(c)  if c in dig  else 999
     else: s = 0
     return (g, s, c)
 
@@ -291,8 +294,8 @@ for it in items:
         cur = it["grp"]
     b.append(f"{it['ch']},{it['url']}")
 
-# 状态区：单组、组头=跑批时间+空格、行内 别名 时间 在线--,dummy://status
-b.append(f"{stamp}--,#genre#")
+# 状态区：组头=跑批时间+空格，行=别名 时间 在线/离线--
+b.append(f"{stamp} ,#genre#")
 for s in src_list:
     st, up_t = src_status(s["url"], src_body.get(s["url"]), s["alias"])
     b.append(f"{s['alias']} {up_t or '-'} {st}--,dummy://status")
