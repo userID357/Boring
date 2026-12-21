@@ -156,19 +156,19 @@ _REPAIR = [('PLUS','+'),('加','+'),('体育','Sports'),('SPORTS','Sports'),
 
 def name_candidates(std):
     s = _defull(std)
-    # 16-4K 短路：只认带4K文件名，绝不回退 CCTV16
     if _basekey(std) == "CCTV164K":
         return ["CCTV16-4K", "CCTV164K", "-CCTV16-4K", "cctv16-4k", "cctv164k"]
-    # 数字组 suxuang 缩写注入
-    cands = [s, s.replace('＋','+'), s.replace('+',' '), s.replace(' ',''), s.replace(' ','+'),
-             s.replace('-',''), s.replace('-','+'), s.replace('_',''),
-             '-'+s, '-'+s.replace('+',' '), '-'+s.replace(' ','')]
-    cands += [std, "CCTV"+std, "-CCTV"+std, "CCTV-"+std]
-    # alias 反向别名注入
+    cands = [s, s.replace('＋','+'), s.replace('+',' '), s.replace(' ',''),
+             s.replace(' ','+'), s.replace('-',''), s.replace('-','+'),
+             s.replace('_',''), '-'+s, '-'+s.replace('+',' '), '-'+s.replace(' ','')]
+    # alias 反向：归一名 -> 所有别名原样 + CCTV-+短名
     bk = _basekey(std)
-    for k,v in clean_alias_map.items():
+    for k, v in clean_alias_map.items():
         if v == std or _basekey(v) == bk:
             cands.append(k)
+            short = re.sub(r'^CCTV[-_\s]*', '', k, flags=re.I)
+            if short and short != k:
+                cands += [short, 'CCTV-'+short, '-CCTV-'+short, 'CCTV'+short]
     base = re.sub(r'[（(].*?[)）]', '', s).strip()
     if base != s:
         cands += [base, '-'+base]
