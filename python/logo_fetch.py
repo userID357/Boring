@@ -83,55 +83,47 @@ def is_mostly_transparent(data):
         return False
 
 def is_redwhite(data):
+    """
+    透明底矢量央视标：透明区当白底，不透明区只要有红（哪怕只有红C）就算红白；
+    不透明区里出现大面积蓝/绿/黄/黑等真彩色才毙。
+    """
     try:
+        from PIL import Image
+        import io
         im = Image.open(io.BytesIO(data)).convert("RGBA")
+        im.thumbnail((96, 96))
         px = list(im.getdata())
-        red = white = dark = gray = colorful = opaque = 0
+        total = len(px)
+        trans = red = white = gray = color3 = opaque = 0
         for r, g, b, a in px:
-            if a < 100:          # 透明底（如图1绿底透明）跳过，不稀释
+            if a < 100:
+                trans += 1
                 continue
             opaque += 1
             mx, mn = max(r, g, b), min(r, g, b)
-            # 单红C判定（放宽一点）
-            if r > 130 and r > g + 40 and r > b + 40:
+            if r > 110 and r > g + 35 and r > b + 35:
                 red += 1
-            # 白（底色或字）
-            elif r > 220 and g > 220 and b > 220:
+            elif r > 210 and g > 210 and b > 210:
                 white += 1
-            # 近黑（描边）
-            elif mx < 70:
-                dark += 1
-            # 灰/银（如图2立体字、图1抗锯齿）
-            elif mx - mn < 30 and mx > 70:
+            elif mx - mn <= 30:          # 银灰/深灰，算“白系”不算脏色
                 gray += 1
-            # 明显彩色（绿底、蓝、黄、橙等）
-            else:
-                colorful += 1
-
-        if opaque < 30:
+            else:                         # 蓝绿黄紫等真彩色
+                color3 += 1
+        if total == 0:
             return False
-        rt = red / opaque
-        wt = white / opaque
-        # 图1绿底很大，图2灰字，所以 third 放宽到 0.45，但彩色（非灰黑）要低
-        third = (dark + gray + colorful) / opaque
-        # 核心：必须有红（单C即可，>=1%），必须有白（>=10%）
-        # 允许绿底/灰底，但：如果是“纯绿/蓝/黄”无白底，colorful会高；图1有白字+绿底，colorful(绿)约40%+dark10%=50%
-        # 因此：放过“有红+有白+非纯彩（colorful<0.5）”
-        has_red = rt >= 0.01
-        has_white = wt >= 0.10
-        # 排除纯色（无红/无白）和 强杂色（如蓝底白字无红，或五颜六色）
-        not_pure_color = (rt + wt) >= 0.15  # 红+白总量不能太低
-        allow_bg = colorful <= 0.55         # 允许绿底(图1)或灰底，但不能全屏杂色
-        return has_red and has_white and not_pure_color and allow_bg
+        trans_ratio = trans / total
+        if opaque == 0:
+            return False                  # 全透明，不是 logo
+        rt   = red / opaque
+        base = (white + gray) / opaque    # 不透明里的白灰占比
+        c3   = color3 / opaque
+        # 透明底够大（>=40%）→ 透明即白底；或不透明里白灰够多（>=50%）→ 白底成立
+        white_ok = (trans_ratio >= 0.40) or (base >= 0.50)
+        # 红：不透明里至少 0.5% 是红（一个红C抗锯齿后也够）
+        # 真彩色不超过 10%
+        return rt >= 0.005 and white_ok and c3 <= 0.10
     except Exception:
         return False
-
-def need_redwhite(std, grp):
-    s = str(std).strip()
-    if grp == "央视": return True
-    if grp == "超高清" and s.upper().startswith("CCTV"): return True
-    if grp == "数字" and s in ARC_DIGITAL: return True
-    return False
 
 # ---------- 名字工具 ----------
 def _defull(s):
