@@ -174,8 +174,7 @@ def src_status(url, body, alias=None):
     up_t = None
 
     # raw 类：查该文件最后 commit 时间（北京时间）
-    if "raw.githubusercontent" in low:
-        if "raw.githubusercontent" in low:
+    if "raw.githubusercontent" in low:       
         try:
             # 兼容两种写法：
             #   .../OWNER/REPO/refs/heads/BRANCH/PATH
