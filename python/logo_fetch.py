@@ -254,8 +254,10 @@ for std in sorted(names):
                 dst.write_bytes(data)
                 state[std] = {"src":url, "t":bj(), "md5":h}
             except Exception as e:
-    if ok: break
-if not ok: print("LOGO miss", std, "grp=", grp)
+                continue
+        if ok: break
+    if not ok:
+        print("LOGO miss", std, "grp=", grp)
 
 STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
 FP.write_text(json.dumps({"sources":src_fp, "channels":chan_fp, "force":FORCE, "t":bj()}, ensure_ascii=False, indent=2), encoding="utf-8")
