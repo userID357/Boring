@@ -295,7 +295,7 @@ for it in items:
     b.append(f"{it['ch']},{it['url']}")
 
 # 状态区：组头=跑批时间+空格，行=别名 时间 在线/离线--
-b.append(f"{stamp} ,#genre#")
+b.append(f"{stamp}-- ,#genre#")
 for s in src_list:
     st, up_t = src_status(s["url"], src_body.get(s["url"]), s["alias"])
     b.append(f"{s['alias']} {up_t or '-'} {st}--,dummy://status")
