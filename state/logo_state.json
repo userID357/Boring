@@ -1,0 +1,302 @@
+{
+  "CETV1": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/CETV1.png",
+    "t": "20261221-17:30",
+    "md5": "e7306cb529bef7caa46eec582752d736"
+  },
+  "CETV2": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/CETV2.png",
+    "t": "20261221-17:30",
+    "md5": "c68bd4df128afe2fdec802a03d917286"
+  },
+  "CHC动作电影": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/CHC%E5%8A%A8%E4%BD%9C%E7%94%B5%E5%BD%B1.png",
+    "t": "20261221-17:30",
+    "md5": "67f1853066f81314fda5b76162cd6935"
+  },
+  "CHC家庭影院": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/CHC%E5%AE%B6%E5%BA%AD%E5%BD%B1%E9%99%A2.png",
+    "t": "20261221-17:30",
+    "md5": "72e33f10db8dddeb962ed431c955875c"
+  },
+  "CHC影迷电影": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/CHC%E5%BD%B1%E8%BF%B7%E7%94%B5%E5%BD%B1.png",
+    "t": "20261221-17:30",
+    "md5": "bacda5c53965e5d8f2c35d8b84101987"
+  },
+  "世界地理": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/%E4%B8%96%E7%95%8C%E5%9C%B0%E7%90%86.png",
+    "t": "20261221-17:30",
+    "md5": "0f6897df465643be35061b36ff57a557"
+  },
+  "东方卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E4%B8%9C%E6%96%B9%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:30",
+    "md5": "a34ae6691f23dee4719f18cee865ca51"
+  },
+  "书画": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/%E4%B9%A6%E7%94%BB.png",
+    "t": "20261221-17:30",
+    "md5": "3aa2f28f4d128f08a86108177a98fe5e"
+  },
+  "云南卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E4%BA%91%E5%8D%97%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:30",
+    "md5": "3d3d053c54bed3deb6f7bc2e30437426"
+  },
+  "兵器科技": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/%E5%85%B5%E5%99%A8%E7%A7%91%E6%8A%80.png",
+    "t": "20261221-17:30",
+    "md5": "6d8ebb0ef69cce1d0ee934f00bdc1013"
+  },
+  "内蒙古卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E5%86%85%E8%92%99%E5%8F%A4%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:30",
+    "md5": "7b3413710671da64815ad66952061308"
+  },
+  "北京卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:30",
+    "md5": "593a384731abdeee715c0c5868baef73"
+  },
+  "北京卫视4K": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864K.png",
+    "t": "20261221-17:30",
+    "md5": "980bdae30e9111cdad81c22f94066632"
+  },
+  "卫生健康": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/%E5%8D%AB%E7%94%9F%E5%81%A5%E5%BA%B7.png",
+    "t": "20261221-17:30",
+    "md5": "efbf85b2b248a4dfc1c44de14501aedc"
+  },
+  "发现之旅": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/%E5%8F%91%E7%8E%B0%E4%B9%8B%E6%97%85.png",
+    "t": "20261221-17:30",
+    "md5": "92bf00224b6b7755940cd6b206dffd64"
+  },
+  "吉林卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E5%90%89%E6%9E%97%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:30",
+    "md5": "927e4105154f71402a8af7c0f689161e"
+  },
+  "四川卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E5%9B%9B%E5%B7%9D%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:30",
+    "md5": "89f5c0ceb631ee4897e97fface87b3dc"
+  },
+  "天元围棋": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/%E5%A4%A9%E5%85%83%E5%9B%B4%E6%A3%8B.png",
+    "t": "20261221-17:30",
+    "md5": "192ec33eb58c8607005c2ec9ef71e54d"
+  },
+  "天津卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E5%A4%A9%E6%B4%A5%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:30",
+    "md5": "807026ac9cf9fbf8ca6f6d59c341b5fc"
+  },
+  "央视台球": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/%E5%A4%AE%E8%A7%86%E5%8F%B0%E7%90%83.png",
+    "t": "20261221-17:30",
+    "md5": "aa5e7c3362354d890ed2a3b3f5bd4492"
+  },
+  "女性时尚": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/%E5%A5%B3%E6%80%A7%E6%97%B6%E5%B0%9A.png",
+    "t": "20261221-17:30",
+    "md5": "d09b2a3c7c5a2f42060310758140ad72"
+  },
+  "宁夏卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E5%AE%81%E5%A4%8F%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:30",
+    "md5": "7b8dbeccd0a4cb134530f779c1c78679"
+  },
+  "安徽卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E5%AE%89%E5%BE%BD%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:30",
+    "md5": "54669173c39c9ab20ec0243948ba1446"
+  },
+  "山东卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E5%B1%B1%E4%B8%9C%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:30",
+    "md5": "4231fc2c9d56a7556c168e4166a4e53f"
+  },
+  "山东卫视4K": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E5%B1%B1%E4%B8%9C%E5%8D%AB%E8%A7%864K.png",
+    "t": "20261221-17:30",
+    "md5": "7e55fcebd8e85597fc4359532899e6dc"
+  },
+  "山西卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E5%B1%B1%E8%A5%BF%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:30",
+    "md5": "6976f48383d7fd0f8dc11a0dfc66446b"
+  },
+  "广东卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E5%B9%BF%E4%B8%9C%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:30",
+    "md5": "1234f46531b0ec8eee9ead62e413d436"
+  },
+  "广东卫视4K": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E5%B9%BF%E4%B8%9C%E5%8D%AB%E8%A7%864K.png",
+    "t": "20261221-17:30",
+    "md5": "b3cae0a64bbe8d5600c276f9133dd662"
+  },
+  "广西卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E5%B9%BF%E8%A5%BF%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:30",
+    "md5": "ae8dec3501bbc2130934a09428d27e69"
+  },
+  "怀旧剧场": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/%E6%80%80%E6%97%A7%E5%89%A7%E5%9C%BA.png",
+    "t": "20261221-17:30",
+    "md5": "c6381b3fb74a30446a6949a461a9cc7d"
+  },
+  "文物宝库": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/%E6%96%87%E7%89%A9%E5%AE%9D%E5%BA%93.png",
+    "t": "20261221-17:30",
+    "md5": "05252db44517271f4d52d54e46d5e696"
+  },
+  "新疆卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E6%96%B0%E7%96%86%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:30",
+    "md5": "0615d946e6708f8da44219b1dca5a036"
+  },
+  "江苏卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E6%B1%9F%E8%8B%8F%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:30",
+    "md5": "599342614d91205689eeb56489e5a5e5"
+  },
+  "江苏卫视4K": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E6%B1%9F%E8%8B%8F%E5%8D%AB%E8%A7%864K.png",
+    "t": "20261221-17:30",
+    "md5": "0bc502e75812a5ccebaca9ff81342f7f"
+  },
+  "江西卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E6%B1%9F%E8%A5%BF%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:30",
+    "md5": "4129d2811d6962c8fa257f8856710745"
+  },
+  "河北卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E6%B2%B3%E5%8C%97%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:30",
+    "md5": "4b71bd34f551f345e26c10fa5ee52e42"
+  },
+  "河南卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E6%B2%B3%E5%8D%97%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:30",
+    "md5": "ece75b782ffacdf93dbdc48aae517201"
+  },
+  "河南民生": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/%E6%B2%B3%E5%8D%97%E6%B0%91%E7%94%9F.png",
+    "t": "20261221-17:30",
+    "md5": "92be052b454ee40a8751f199736503fe"
+  },
+  "河南都市": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/%E6%B2%B3%E5%8D%97%E9%83%BD%E5%B8%82.png",
+    "t": "20261221-17:30",
+    "md5": "4e6aa0de4e0c2e8f14700fe5185304a4"
+  },
+  "浙江卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E6%B5%99%E6%B1%9F%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:30",
+    "md5": "c49d161dd6cef2f588ca9a4c07d307cb"
+  },
+  "浙江卫视4K": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E6%B5%99%E6%B1%9F%E5%8D%AB%E8%A7%864K.png",
+    "t": "20261221-17:30",
+    "md5": "0ceb31ba4f418e95fad4540ac952bf8e"
+  },
+  "海南卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E6%B5%B7%E5%8D%97%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:30",
+    "md5": "6eb8a5bd64e9f3e2f4a4a093f0919f26"
+  },
+  "湖北卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E6%B9%96%E5%8C%97%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:30",
+    "md5": "04c231fe885020ff9fd2607a903a45c3"
+  },
+  "湖南卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E6%B9%96%E5%8D%97%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:30",
+    "md5": "9edc03e1d598cbf9eaffc83b1916d2b3"
+  },
+  "环球奇观": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/%E7%8E%AF%E7%90%83%E5%A5%87%E8%A7%82.png",
+    "t": "20261221-17:31",
+    "md5": "5d1e4fcb618cc17883ce54b942df21de"
+  },
+  "甘肃卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E7%94%98%E8%82%83%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:31",
+    "md5": "cc17023f4a441c9af1fcd0741cd3ea57"
+  },
+  "电视指南": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/%E7%94%B5%E8%A7%86%E6%8C%87%E5%8D%97.png",
+    "t": "20261221-17:31",
+    "md5": "5f552ea329005c582273854b4012d533"
+  },
+  "第一剧场": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/%E7%AC%AC%E4%B8%80%E5%89%A7%E5%9C%BA.png",
+    "t": "20261221-17:31",
+    "md5": "15bb716d4eb05ac2bb1bfb960f18411f"
+  },
+  "老故事": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/%E8%80%81%E6%95%85%E4%BA%8B.png",
+    "t": "20261221-17:31",
+    "md5": "1e69b062032334978c23a911d3468689"
+  },
+  "西藏卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E8%A5%BF%E8%97%8F%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:31",
+    "md5": "158eacf1911b2d5df62a92821cd65b8f"
+  },
+  "贵州卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E8%B4%B5%E5%B7%9E%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:31",
+    "md5": "4b1a19ff02ff5116249b794209ba6832"
+  },
+  "辽宁卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E8%BE%BD%E5%AE%81%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:31",
+    "md5": "dd4fa53650112747218907004b8c6f32"
+  },
+  "重庆卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E9%87%8D%E5%BA%86%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:31",
+    "md5": "8741fc6f3076ecbb358bb88d6ee1f353"
+  },
+  "陕西卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E9%99%95%E8%A5%BF%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:31",
+    "md5": "5514e14258935f1d9e2654d3e9850272"
+  },
+  "青海卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E9%9D%92%E6%B5%B7%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:31",
+    "md5": "431e971a763be9a01c21c646eadc0952"
+  },
+  "风云剧场": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/%E9%A3%8E%E4%BA%91%E5%89%A7%E5%9C%BA.png",
+    "t": "20261221-17:31",
+    "md5": "5a4e73e5543f4ae2f1c30a4b837fd02b"
+  },
+  "风云足球": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/%E9%A3%8E%E4%BA%91%E8%B6%B3%E7%90%83.png",
+    "t": "20261221-17:31",
+    "md5": "7084d81106fbeee3a606074f01dfc9d8"
+  },
+  "风云音乐": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/%E9%A3%8E%E4%BA%91%E9%9F%B3%E4%B9%90.png",
+    "t": "20261221-17:31",
+    "md5": "702ca51ec16b7fb6f6d22a2c60803321"
+  },
+  "高尔夫网球": {
+    "src": "https://raw.githubusercontent.com/fanmingming/live/refs/heads/main/tv/%E9%AB%98%E5%B0%94%E5%A4%AB%E7%BD%91%E7%90%83.png",
+    "t": "20261221-17:31",
+    "md5": "fcbed343aa461ddfe8240b88b34912bc"
+  },
+  "黑龙江卫视": {
+    "src": "https://raw.githubusercontent.com/CodeNimble2026/tvlogo/refs/heads/main/%E9%BB%91%E9%BE%99%E6%B1%9F%E5%8D%AB%E8%A7%86.png",
+    "t": "20261221-17:31",
+    "md5": "c6677d4c9ae5e2b6bce99e48df3cb264"
+  }
+}
