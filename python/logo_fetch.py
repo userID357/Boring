@@ -68,15 +68,9 @@ for std, arr in alias.items():
 
 EPG_DEAD = set(L("epg_dead_alias.txt"))
 ARC_DIGITAL = set(L("logo_redwhite_digital.txt"))
-SUX_DIG = {}
-for ln in L("suxuang_digital_alias.txt"):
-    if "\t" in ln:
-        a,b = ln.split("\t",1); SUX_DIG[a.strip()] = b.strip()
-
 TPL = [x for x in LS("logo_sources.txt") if "{name}" in x]
 print("LOGO templates", len(TPL), TPL)
 print("LOGO redwhite-digital", len(ARC_DIGITAL))
-print("LOGO suxuang-digital-alias", len(SUX_DIG))
 
 # ---------- 图像判定 ----------
 def is_mostly_transparent(data):
@@ -259,9 +253,7 @@ for std in sorted(names):
                     print("LOGO dup", std, "==", dup); ok=True; break
                 dst.write_bytes(data)
                 state[std] = {"src":url, "t":bj(), "md5":h}
-                print("LOGO ok", std, "grp=", grp, "<-", url[:70]); ok=True; got+=1; break
             except Exception as e:
-                print("LOGO err", std, "grp=", grp, "cand=", cand, url[:60], repr(e)[:60]); continue
         if ok: break
     if not ok: print("LOGO miss", std, "grp=", grp)
 
