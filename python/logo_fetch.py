@@ -89,37 +89,46 @@ def is_mostly_transparent(data):
         return False
 
 def is_redwhite(data):
-    """
-    央视红白标判定：白/透明为底，红色为点缀（哪怕只有字母 C 一块红），
-    不允许出现大面积蓝/绿/黄/黑等第三色。
-    """
     try:
-        from PIL import Image
-        import io
         im = Image.open(io.BytesIO(data)).convert("RGBA")
-        im.thumbnail((96, 96))
         px = list(im.getdata())
-        red = white = dark = color3 = opaque = 0
+        red = white = dark = gray = colorful = opaque = 0
         for r, g, b, a in px:
-            if a < 100:          # 透明底不算
+            if a < 100:          # 透明底（如图1绿底透明）跳过，不稀释
                 continue
             opaque += 1
             mx, mn = max(r, g, b), min(r, g, b)
-            if r > 130 and r > g + 50 and r > b + 50:
+            # 单红C判定（放宽一点）
+            if r > 130 and r > g + 40 and r > b + 40:
                 red += 1
+            # 白（底色或字）
             elif r > 220 and g > 220 and b > 220:
                 white += 1
-            elif mx < 70:                      # 近黑
+            # 近黑（描边）
+            elif mx < 70:
                 dark += 1
-            elif mx - mn > 40:                 # 蓝/绿/黄等彩色
-                color3 += 1
-            # 其余（浅灰抗锯齿）不计入 color3
+            # 灰/银（如图2立体字、图1抗锯齿）
+            elif mx - mn < 30 and mx > 70:
+                gray += 1
+            # 明显彩色（绿底、蓝、黄、橙等）
+            else:
+                colorful += 1
+
         if opaque < 30:
             return False
-        rt, wt = red/opaque, white/opaque
-        third = (dark + color3) / opaque
-        # 红：有就行（>=1%）；白：底或字都行（>=15%）；第三色大面积毙
-        return rt >= 0.01 and wt >= 0.15 and third <= 0.20
+        rt = red / opaque
+        wt = white / opaque
+        # 图1绿底很大，图2灰字，所以 third 放宽到 0.45，但彩色（非灰黑）要低
+        third = (dark + gray + colorful) / opaque
+        # 核心：必须有红（单C即可，>=1%），必须有白（>=10%）
+        # 允许绿底/灰底，但：如果是“纯绿/蓝/黄”无白底，colorful会高；图1有白字+绿底，colorful(绿)约40%+dark10%=50%
+        # 因此：放过“有红+有白+非纯彩（colorful<0.5）”
+        has_red = rt >= 0.01
+        has_white = wt >= 0.10
+        # 排除纯色（无红/无白）和 强杂色（如蓝底白字无红，或五颜六色）
+        not_pure_color = (rt + wt) >= 0.15  # 红+白总量不能太低
+        allow_bg = colorful <= 0.55         # 允许绿底(图1)或灰底，但不能全屏杂色
+        return has_red and has_white and not_pure_color and allow_bg
     except Exception:
         return False
 
