@@ -89,24 +89,39 @@ def is_mostly_transparent(data):
         return False
 
 def is_redwhite(data):
+    """
+    央视红白标判定：白/透明为底，红色为点缀（哪怕只有字母 C 一块红），
+    不允许出现大面积蓝/绿/黄/黑等第三色。
+    """
     try:
-        from PIL import Image; import io
+        from PIL import Image
+        import io
         im = Image.open(io.BytesIO(data)).convert("RGBA")
-        im.thumbnail((64,64))
+        im.thumbnail((96, 96))
         px = list(im.getdata())
-        opaque = red = white = colored = 0
-        for r,g,b,a in px:
-            if a < 40: continue
+        red = white = dark = color3 = opaque = 0
+        for r, g, b, a in px:
+            if a < 100:          # 透明底不算
+                continue
             opaque += 1
-            mx,mn = max(r,g,b), min(r,g,b)
-            if mx > 230 and mn > 230: white += 1
-            elif r > 120 and r > g+25 and r > b+25: red += 1
-            if mx-mn > 25: colored += 1
-        if opaque == 0: return False
-        if white/opaque > 0.92 and colored/opaque < 0.05: return False
-        return (red/opaque) > 0.02 and (white/opaque) > 0.08
+            mx, mn = max(r, g, b), min(r, g, b)
+            if r > 130 and r > g + 50 and r > b + 50:
+                red += 1
+            elif r > 220 and g > 220 and b > 220:
+                white += 1
+            elif mx < 70:                      # 近黑
+                dark += 1
+            elif mx - mn > 40:                 # 蓝/绿/黄等彩色
+                color3 += 1
+            # 其余（浅灰抗锯齿）不计入 color3
+        if opaque < 30:
+            return False
+        rt, wt = red/opaque, white/opaque
+        third = (dark + color3) / opaque
+        # 红：有就行（>=1%）；白：底或字都行（>=15%）；第三色大面积毙
+        return rt >= 0.01 and wt >= 0.15 and third <= 0.20
     except Exception:
-        return True
+        return False
 
 def need_redwhite(std, grp):
     s = str(std).strip()
