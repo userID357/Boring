@@ -1,12 +1,12 @@
 {
   "http://129.204.52.87:1800/": {
-    "t": "20261222-07:57",
-    "md5": "2d7a1ef3b4c93bb2d72dc989e0ee94a9",
+    "t": "20261222-09:43",
+    "md5": "ed442bc7196c4d51944dbf38ab385b85",
     "st": "在线"
   },
   "https://iptv.445569.xyz/live.m3u": {
-    "t": "20261222-07:57",
-    "md5": "bbe00d3fe61a7c747e233c11cd7954d1",
+    "t": "20261222-09:43",
+    "md5": "8b62141606448aeeac6cd7ed324af650",
     "st": "在线"
   },
   "https://raw.githubusercontent.com/q1017673817/iptvz/main/zubo_all.txt": {
@@ -36,7 +36,7 @@
   },
   "https://raw.githubusercontent.com/Supprise0901/TVBox_live/main/live.txt": {
     "t": "20261222-07:05",
-    "md5": "c90cdb5c86a8265aba39dcf7eb8d29f5",
+    "md5": "9f00ae599ffcdee1e38ed4c7143df930",
     "st": "在线"
   }
 }
