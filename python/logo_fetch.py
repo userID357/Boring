@@ -3,6 +3,7 @@ import io
 import json
 import requests
 from pathlib import Path
+from urllib.parse import quote
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,19 +21,28 @@ RED_RATIO_THRESHOLD = 0.06
 RED_DOMINANCE_MIN = 1.8
 
 
+def clean_name(x):
+    return re.sub(r"\s+", " ", str(x).replace("\t", " ")).strip()
+
+
 def load_text(p):
     if not p.exists():
         return []
-    return [
-        l.strip()
-        for l in p.read_text(encoding="utf-8").splitlines()
-        if l.strip() and not l.strip().startswith("#")
-    ]
+    out = []
+    for l in p.read_text(encoding="utf-8").splitlines():
+        l = l.strip()
+        if not l or l.startswith("#"):
+            continue
+        l = l.split("\t")[0].strip()
+        l = clean_name(l)
+        if l:
+            out.append(l)
+    return out
 
 
 def norm(s):
-    s = re.sub(r"[\s_\-]+", "", s).lower()
-    # 只去非4K修饰；4k/8k/超高清 保留为身份
+    s = clean_name(s).lower()
+    s = re.sub(r"[\s_\-]+", "", s)
     s = re.sub(
         r"(hd|sd|高清|综合|新闻|财经|体育|电影|纪录|科教|少儿|军事|音乐|戏曲|综艺|中文国际|英语)",
         "",
@@ -41,12 +51,12 @@ def norm(s):
     return s
 
 
-def has_4K(x):
-    return "4K" in x or "8K" in x or "超高清" in x
+def has_4k(x):
+    return "4k" in x or "8k" in x or "超高清" in x
 
 
 def match_ok(src_norm, want_norm):
-    if has_4K(src_norm) or has_4K(want_norm):
+    if has_4k(src_norm) or has_4k(want_norm):
         return src_norm == want_norm
     return src_norm == want_norm or want_norm in src_norm or src_norm in want_norm
 
@@ -55,17 +65,18 @@ def load_alias():
     data = json.loads((RULES / "alias.json").read_text(encoding="utf-8"))
     alias_to_std = {}
     for std, aliases in data.items():
+        s = clean_name(std)
+        alias_to_std[s] = s
         for a in aliases:
-            alias_to_std[a] = std
+            alias_to_std[clean_name(a)] = s
     return alias_to_std
 
 
 def load_templates():
-    """logo_sources.txt 里带 {name} 的模板；也兼容直接以 .png 结尾的直链"""
     tpls = []
     for line in load_text(SOURCES / "logo_sources.txt"):
         if "{name}" in line:
-            tpls.append(line)
+            tpls.append(line.strip())
     return tpls
 
 
@@ -130,7 +141,8 @@ def need_force_red(std_name, group_name, red_digital_set):
     return False
 
 
-def fetch_pick(cand_urls, prefer_red, session):
+def fetch_pick_quiet(cand_urls, prefer_red, session):
+    """静默尝试所有候选；内部 404/异常不打印。返回 (url,bytes,red_ok,ratio) 或 (None,None,False,0)"""
     best = None
     first = None
     for u in cand_urls:
@@ -145,8 +157,8 @@ def fetch_pick(cand_urls, prefer_red, session):
                 return u, data, ok, ratio
             if ok and (best is None or ratio > best[3]):
                 best = (u, data, ok, ratio)
-        except Exception as e:
-            print(f"  [WARN] {u} {e}")
+        except Exception:
+            continue  # 静默吞掉，一个别名 404 不刷屏
     if prefer_red and best:
         return best
     if first:
@@ -174,52 +186,56 @@ def main():
     session = requests.Session()
 
     print(f"templates={len(templates)} whitelist={len(valid_std)} alias={len(alias_to_std)}")
-    if templates:
-        print(f"sample_tpl={templates[0]}")
 
     hit = skip = miss = 0
     for std in sorted(valid_std):
-        want = norm(std)
-        # 标准名 + 所有指向它的别名，拿去填 {name}
-        names_to_try = [std] + [a for a, s in alias_to_std.items() if s == std]
+        std_clean = clean_name(std)
+        want = norm(std_clean)
+
+        # 标准名 + 所有指回它的别名
+        names_to_try = [std_clean]
+        for a, s in alias_to_std.items():
+            if s == std:
+                names_to_try.append(clean_name(a))
+        seen_n = set()
+        names_to_try = [x for x in names_to_try if not (x in seen_n or seen_n.add(x))]
+
+        # 先原文 norm 过滤，通过再 quote 进 URL
         cand_urls = []
         for tpl in templates:
             for nm in names_to_try:
-                url = tpl.replace("{name}", nm)
-                sn = src_name_from_url(url)
-                if sn and match_ok(norm(sn), want):
-                    cand_urls.append(url)
-        # 去重保序
+                if match_ok(norm(nm), want):
+                    cand_urls.append(tpl.replace("{name}", quote(nm, safe="")))
         seen = set()
         cand_urls = [u for u in cand_urls if not (u in seen or seen.add(u))]
 
         prefer_red = need_force_red(std, std_group.get(std, ""), red_digital)
         out_path = OUTPUT_LOGO / f"{std}.png"
-
-        # 缺失补图：文件在且 state 记录的 URL 仍在候选里 → 跳过重下
         old_url = fetched.get(std)
+
+        # 缺失补图：文件在且旧 URL 还在候选里、非强制重红 → 跳过
         if out_path.exists() and old_url in cand_urls and not prefer_red:
             skip += 1
-            print(f"[SKIP] {std} (exists, url unchanged)")
+            print(f"[SKIP] {std}")
             continue
 
         if not cand_urls:
             miss += 1
-            print(f"[MISS] {std} (no template match; tried names={names_to_try})")
+            print(f"[MISS] {std}  (标准名+别名都没生成候选，去改 alias.json)")
             continue
 
-        url, data, red_ok, ratio = fetch_pick(cand_urls, prefer_red, session)
+        url, data, red_ok, ratio = fetch_pick_quiet(cand_urls, prefer_red, session)
         if data:
             out_path.write_bytes(data)
             fetched[std] = url
             tag = ""
             if prefer_red:
                 tag = "[RED-OK]" if red_ok else "[RED-MISS]"
-            print(f"[OK] {std} ratio={ratio:.3f} {tag} {url}")
+            print(f"[OK] {std} {tag} <- {url}")
             hit += 1
         else:
             miss += 1
-            print(f"[MISS] {std} (download failed, tried={cand_urls[:2]})")
+            print(f"[MISS] {std}  (试了{len(cand_urls)}个候选全404，标准名/别名没对上源文件名，改 alias.json)")
 
     state["fetched"] = fetched
     STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
