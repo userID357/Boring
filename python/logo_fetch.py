@@ -41,7 +41,7 @@ def norm(s):
     return s
 
 
-def has_4k(x):
+def has_4K(x):
     return "4K" in x or "8K" in x or "超高清" in x
 
 
