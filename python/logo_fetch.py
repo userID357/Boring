@@ -241,10 +241,11 @@ for std in sorted(names):
                 dup=None
                 for f in os.listdir(OUT):
                     if f.endswith('.png') and _basekey(f[:-4])==bk: dup=f; break
-                if dup:
-                    print("LOGO dup", std, "==", dup); ok=True; break
+                if dup and dup != f"{std}.png":
+                    (OUT/dup).unlink()
                 dst.write_bytes(data)
                 state[std] = {"src":url, "t":bj(), "md5":h}
+                ok=True; got+=1; break
             except Exception as e:
                 continue
         if ok: break
