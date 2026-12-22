@@ -83,45 +83,22 @@ def is_mostly_transparent(data):
         return False
 
 def is_redwhite(data):
-    """
-    透明底矢量央视标：透明区当白底，不透明区只要有红（哪怕只有红C）就算红白；
-    不透明区里出现大面积蓝/绿/黄/黑等真彩色才毙。
-    """
     try:
         from PIL import Image
         import io
         im = Image.open(io.BytesIO(data)).convert("RGBA")
-        im.thumbnail((96, 96))
+        im.thumbnail((96,96))
         px = list(im.getdata())
-        total = len(px)
-        trans = red = white = gray = color3 = opaque = 0
-        for r, g, b, a in px:
+        total=len(px); trans=red=opaque=0
+        for r,g,b,a in px:
             if a < 100:
-                trans += 1
-                continue
+                trans += 1; continue
             opaque += 1
-            mx, mn = max(r, g, b), min(r, g, b)
-            if r > 110 and r > g + 35 and r > b + 35:
+            if r > 100 and r > g+25 and r > b+25:
                 red += 1
-            elif r > 210 and g > 210 and b > 210:
-                white += 1
-            elif mx - mn <= 30:          # 银灰/深灰，算“白系”不算脏色
-                gray += 1
-            else:                         # 蓝绿黄紫等真彩色
-                color3 += 1
-        if total == 0:
-            return False
-        trans_ratio = trans / total
-        if opaque == 0:
-            return False                  # 全透明，不是 logo
-        rt   = red / opaque
-        base = (white + gray) / opaque    # 不透明里的白灰占比
-        c3   = color3 / opaque
-        # 透明底够大（>=40%）→ 透明即白底；或不透明里白灰够多（>=50%）→ 白底成立
-        white_ok = (trans_ratio >= 0.40) or (base >= 0.50)
-        # 红：不透明里至少 0.5% 是红（一个红C抗锯齿后也够）
-        # 真彩色不超过 10%
-        return rt >= 0.005 and white_ok and c3 <= 0.10
+        if opaque==0: return False
+        # 透明底够多 或 不透明里红够明显 → 过
+        return (trans/total >= 0.30) or (red/opaque >= 0.02)
     except Exception:
         return False
 
