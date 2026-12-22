@@ -7,15 +7,25 @@ on:
   push:
     paths:
       - 'sources/sources.txt'
-      - 'sources/epg_sources.txt'      
+      - 'sources/epg_sources.txt'
       - 'sources/logo_sources.txt'
       - 'rules/channel_name_whitelist.txt'
       - 'rules/logo_redwrite_digital.txt'
-      - '.github/workflows/build.yml'
+      - 'output/logo/**.png'
   schedule:
-    # 每 4 小时整点跑一次：Boring + EPG（上游每天变，靠定时拉最新）
     - cron: '0 */4 * * *'
   workflow_dispatch:
+    inputs:
+      target:
+        description: '手动跑哪个'
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - boring
+          - epg
+          - logo
 
 concurrency:
   group: build-${{ github.ref }}
@@ -23,14 +33,10 @@ concurrency:
 
 jobs:
   boring:
-    # push 改了 sources/rules 或 定时 或 手动 → 跑
-    if: |
+    if: >
       github.event_name == 'schedule' ||
-      github.event_name == 'workflow_dispatch' ||
-      contains(github.event.head_commit.modified, 'sources/sources.txt') ||
-      contains(github.event.head_commit.modified, 'rules/alias.json') ||
-      contains(github.event.head_commit.modified, 'rules/group_order.txt') ||
-      contains(github.event.head_commit.modified, 'python/boring.py')
+      (github.event_name == 'workflow_dispatch' && (inputs.target == 'all' || inputs.target == 'boring')) ||
+      contains(github.event.head_commit.modified, 'sources/sources.txt')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -41,16 +47,21 @@ jobs:
       - run: python python/boring.py
       - name: Commit Boring.txt
         run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add output/Boring.txt
-          git diff --staged --quiet || git commit -m "chore(boring): scheduled rebuild Boring.txt [skip ci]"
-          git push
+          if git diff --staged --quiet; then
+            echo "✅ no diff, nothing to push (boring)"
+          else
+            git commit -m "chore(boring): auto rebuild Boring.txt [skip ci]"
+            git push
+            echo "📦 pushed: output/Boring.txt"
+          fi
 
   epg:
-    if: |
+    if: >
       github.event_name == 'schedule' ||
-      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_dispatch' && (inputs.target == 'all' || inputs.target == 'epg')) ||
       contains(github.event.head_commit.modified, 'sources/epg_sources.txt') ||
       contains(github.event.head_commit.modified, 'python/epg_patch.py')
     runs-on: ubuntu-latest
@@ -63,22 +74,24 @@ jobs:
       - run: python python/epg_patch.py
       - name: Commit epg outputs
         run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add output/epg.xml output/epg.xml.gz
-          git diff --staged --quiet || git commit -m "chore(epg): scheduled rebuild epg.xml(.gz) [skip ci]"
-          git push
+          if git diff --staged --quiet; then
+            echo "✅ no diff, nothing to push (epg)"
+          else
+            git commit -m "chore(epg): auto rebuild epg.xml(.gz) [skip ci]"
+            git push
+            echo "📦 pushed: output/epg.xml output/epg.xml.gz"
+          fi
 
   logo:
-    # 定时不跑 logo；只认 push 路径变更 或 手动
-    if: |
-      github.event_name == 'workflow_dispatch' ||
+    if: >
+      (github.event_name == 'workflow_dispatch' && (inputs.target == 'all' || inputs.target == 'logo')) ||
       contains(github.event.head_commit.modified, 'sources/logo_sources.txt') ||
       contains(github.event.head_commit.modified, 'rules/channel_name_whitelist.txt') ||
       contains(github.event.head_commit.modified, 'rules/logo_redwrite_digital.txt') ||
-      contains(github.event.head_commit.modified, 'rules/alias.json') ||
-      contains(github.event.head_commit.modified, 'rules/group_order.txt') ||
-      contains(github.event.head_commit.modified, 'python/logo_fetch.py')
+      contains(github.event.head_commit.modified, 'output/logo/')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -89,8 +102,13 @@ jobs:
       - run: python python/logo_fetch.py
       - name: Commit logo outputs
         run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add output/logo state/logo_state.json
-          git diff --staged --quiet || git commit -m "chore(logo): refetch logos [skip ci]"
-          git push
+          if git diff --staged --quiet; then
+            echo "✅ no diff, nothing to push (logo)"
+          else
+            git commit -m "chore(logo): refetch logos [skip ci]"
+            git push
+            echo "📦 pushed: output/logo state/logo_state.json"
+          fi
