@@ -14,10 +14,10 @@ STATE = ROOT / "state"
 OUTPUT_LOGO = OUTPUT / "logo"
 STATE_FILE = STATE / "logo_state.json"
 
-OUTPUT_LOGO.mkdir(parents=True, ensure_ok=True) if False else OUTPUT_LOGO.mkdir(parents=True, exist_ok=True)
+OUTPUT_LOGO.mkdir(parents=True, exist_ok=True)
 STATE.mkdir(parents=True, exist_ok=True)
 
-# 硬红判参数（矢量/位图通用）
+# 硬红判参数
 RED_MIN_R = 150
 RED_DOM_G = 2.2
 RED_DOM_B = 2.2
@@ -98,6 +98,22 @@ def load_groups():
     return chan_group
 
 
+def load_boring_channels():
+    """output/Boring.txt: #分组行跳过；数据行 频道名,链接 取逗号前第一段"""
+    p = OUTPUT / "Boring.txt"
+    if not p.exists():
+        return None
+    s = set()
+    for l in p.read_text(encoding="utf-8").splitlines():
+        l = l.strip()
+        if not l or l.startswith("#"):
+            continue
+        name = clean_name(l.split(",")[0])
+        if name:
+            s.add(name)
+    return s
+
+
 def is_cctv(name):
     return bool(re.match(r"cctv", name, re.I))
 
@@ -108,7 +124,6 @@ def cctv_num(name):
 
 
 def is_red_enough(img_bytes):
-    """硬判红：银灰/白/半红边都过不来；矢量平滑图给细红边一点余地但纯度卡死"""
     try:
         im = Image.open(io.BytesIO(img_bytes)).convert("RGBA")
         im.thumbnail((96, 96))
@@ -154,10 +169,6 @@ def need_force_red(std_name, group_name, red_digital_set):
 
 
 def fetch_pick_quiet(cand_urls, prefer_red, session):
-    """
-    非强制：第一张能下的就收（不判红）
-    强制红：只收 is_red_enough 为真的，挑 ratio 最大；非红绝不返回
-    """
     best_red = None
     for u in cand_urls:
         try:
@@ -181,7 +192,7 @@ def main():
     alias_to_std = load_alias()
     templates = load_templates()
     whitelist = load_text(RULES / "channel_name_whitelist.txt")
-    red_digital = set(load_text(RULES / "channel_name_whitelist.txt")) if False else set(load_text(RULES / "logo_redwrite_digital.txt"))
+    red_digital = set(load_text(RULES / "logo_redwrite_digital.txt"))
     chan_group = load_groups()
 
     valid_std = {alias_to_std.get(w, w) for w in whitelist}
@@ -192,14 +203,17 @@ def main():
         if s in valid_std and s not in std_group:
             std_group[s] = g
 
+    boring_set = load_boring_channels()
+    if boring_set is None:
+        targets = sorted(valid_std)
+    else:
+        targets = sorted({alias_to_std.get(x, x) for x in boring_set} & valid_std)
+
     state = json.loads(STATE_FILE.read_text(encoding="utf-8")) if STATE_FILE.exists() else {}
     fetched = dict(state.get("fetched", {}))
     session = requests.Session()
 
-    print(f"templates={len(templates)} whitelist={len(valid_std)} alias={len(alias_to_std)}")
-
-    hit = skip = miss = 0
-    for std in sorted(valid_std):
+    for std in targets:
         std_clean = clean_name(std)
         want = norm(std_clean)
 
@@ -222,42 +236,30 @@ def main():
         out_path = OUTPUT_LOGO / f"{std}.png"
         old_url = fetched.get(std)
 
-        # 非强制 + 文件在 + 旧URL还在候选 → SKIP（不重下）
+        # 非强制 + 文件在 + 旧URL还在候选 → 静默 SKIP
         if (not prefer_red) and out_path.exists() and old_url in cand_urls:
-            skip += 1       
             continue
 
-        # 强制红标：无论本地有没有旧图，先删，杜绝白图残留冒充
+        # 强制红标：先删旧图，杜绝白图残留
         if prefer_red and out_path.exists():
             out_path.unlink(missing_ok=True)
 
         if not cand_urls:
-            miss += 1
-            print(f"[MISS] {std}  (标准名+别名都没生成候选)")
+            if prefer_red:
+                print(f"[MISS-RED] {std}")
             continue
 
         url, data, red_ok, ratio = fetch_pick_quiet(cand_urls, prefer_red, session)
 
-        if data:
-            # 双保险：强制红但 red_ok 假 → 不写盘
-            if prefer_red and not red_ok:
-                data = None
-            else:
-                out_path.write_bytes(data)
-                fetched[std] = url
-                tag = "[RED-OK]" if prefer_red else ""               
-                hit += 1
-
-        if not data:
-            miss += 1
+        if data and not (prefer_red and not red_ok):
+            out_path.write_bytes(data)
+            fetched[std] = url
+        else:
             if prefer_red:
-                print(f"[MISS] {std}")
-            else:
-                print(f"[MISS] {std}  (试了{len(cand_urls)}个候选全404)")
+                print(f"[MISS-RED] {std}")
 
     state["fetched"] = fetched
     STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"\ndone hit={hit} skip={skip} miss={miss} total={len(valid_std)}")
 
 
 if __name__ == "__main__":
