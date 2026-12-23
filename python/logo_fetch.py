@@ -102,38 +102,34 @@ def cctv_num(name):
     m = re.search(r"cctv[\-\s]*(\d+)", name, re.I)
     return int(m.group(1)) if m else None
 
-
 def is_red_enough(img_bytes):
-    """严判：不透明像素里，强红像素占比>=阈值 且 整体R对G/B明显占优"""
     try:
         im = Image.open(io.BytesIO(img_bytes)).convert("RGBA")
-        im.thumbnail((80, 80))
+        im.thumbnail((96, 96))
         px = im.load()
         w, h = im.size
         opaque = red = 0
-        sr = sg = sb = 0
+        red_dom_sum = 0.0
         for y in range(h):
             for x in range(w):
                 r, g, b, a = px[x, y]
                 if a < 32:
                     continue
                 opaque += 1
-                sr += r
-                sg += g
-                sb += b
-                if r >= RED_MIN_CHANNEL and r > g * RED_DOMINANCE_MIN and r > b * RED_DOMINANCE_MIN:
+                # 强红：R高、且明显压过G和B
+                if r >= 140 and r > g * 2.0 and r > b * 2.0:
                     red += 1
+                    red_dom_sum += r / max(g, b, 1)
         if opaque == 0:
             return False, 0.0
         ratio = red / opaque
-        avg_r = sr / opaque
-        avg_g = sg / opaque + 1
-        avg_b = sb / opaque + 1
-        dom = (avg_r / avg_g) * (avg_r / avg_b)
-        return (ratio >= RED_RATIO_THRESHOLD and dom >= RED_DOMINANCE_MIN), ratio
+        if ratio < 0.12:
+            return False, ratio
+        avg_dom = red_dom_sum / red if red else 0
+        # 红像素本身也得够“纯红”，不能是粉/橙灰
+        return avg_dom >= 2.2, ratio
     except Exception:
         return False, 0.0
-
 
 def need_force_red(std_name, group_name, red_digital_set):
     if not group_name:
@@ -146,15 +142,9 @@ def need_force_red(std_name, group_name, red_digital_set):
         return True
     return False
 
-
 def fetch_pick_quiet(cand_urls, prefer_red, session):
-    """
-    静默尝试候选；别名 404 不打印。
-    强制红标：只收真红，白图不兜底，全失败返回 (None,None,False,0)
-    非强制：第一张能下的就存
-    """
-    first_any = None
     best_red = None
+    first_any = None
     for u in cand_urls:
         try:
             r = session.get(u, timeout=15)
@@ -162,18 +152,19 @@ def fetch_pick_quiet(cand_urls, prefer_red, session):
             data = r.content
             ok, ratio = is_red_enough(data)
             if not prefer_red:
+                # 非强制：第一张能下的就收
                 return u, data, ok, ratio
+            # 强制红标：只收 ok 的，挑 ratio 最大；不 ok 一律丢
             if ok:
                 if best_red is None or ratio > best_red[3]:
                     best_red = (u, data, True, ratio)
-            if first_any is None:
-                first_any = (u, data, False, ratio)
+            elif first_any is None:
+                first_any = (u, data, False, ratio)  # 仅留作调试，不返回
         except Exception:
             continue
     if prefer_red:
         return best_red if best_red else (None, None, False, 0.0)
     return first_any if first_any else (None, None, False, 0.0)
-
 
 def main():
     alias_to_std = load_alias()
