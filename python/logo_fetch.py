@@ -14,13 +14,17 @@ STATE = ROOT / "state"
 OUTPUT_LOGO = OUTPUT / "logo"
 STATE_FILE = STATE / "logo_state.json"
 
-OUTPUT_LOGO.mkdir(parents=True, exist_ok=True)
+OUTPUT_LOGO.mkdir(parents=True, ensure_ok=True) if False else OUTPUT_LOGO.mkdir(parents=True, exist_ok=True)
 STATE.mkdir(parents=True, exist_ok=True)
 
-# 严判红标：比例门槛抬高，红色通道必须明显占优，避免银灰/白字边缘浅红误过
-RED_RATIO_THRESHOLD = 0.18
-RED_DOMINANCE_MIN = 2.5
-RED_MIN_CHANNEL = 150
+# 硬红判参数（矢量/位图通用）
+RED_MIN_R = 150
+RED_DOM_G = 2.2
+RED_DOM_B = 2.2
+RED_RATIO_HARD = 0.15
+RED_RATIO_VECTOR_LOOSE = 0.10
+VECTOR_DOM_LOOSE = 2.5
+SEMI_TRANS_VECTOR_MAX = 0.15
 
 
 def clean_name(x):
@@ -102,46 +106,40 @@ def cctv_num(name):
     m = re.search(r"cctv[\-\s]*(\d+)", name, re.I)
     return int(m.group(1)) if m else None
 
+
 def is_red_enough(img_bytes):
+    """硬判红：银灰/白/半红边都过不来；矢量平滑图给细红边一点余地但纯度卡死"""
     try:
         im = Image.open(io.BytesIO(img_bytes)).convert("RGBA")
         im.thumbnail((96, 96))
         px = im.load()
         w, h = im.size
-        opaque = red = 0
-        red_dom_sum = 0.0
-        semi_trans = 0
-        
+        opaque = red = semi = 0
+        dom_sum = 0.0
         for y in range(h):
             for x in range(w):
                 r, g, b, a = px[x, y]
                 if a < 32:
                     continue
                 opaque += 1
-                # 统计抗锯齿/半透明（矢量图此值低，位图/截图高）
                 if 32 <= a < 240:
-                    semi_trans += 1
-                # 强红：R高，且显著压过G/B（银灰 r≈g≈b 会被过滤）
-                if r >= 150 and r > g * 2.2 and r > b * 2.2:
+                    semi += 1
+                if r >= RED_MIN_R and r > g * RED_DOM_G and r > b * RED_DOM_B:
                     red += 1
-                    red_dom_sum += r / max(g, b, 1)
-        
+                    dom_sum += r / max(g, b, 1)
         if opaque == 0:
             return False, 0.0
-        
         ratio = red / opaque
-        avg_dom = red_dom_sum / red if red else 0
-        is_vector = (semi_trans / opaque) < 0.15  # 矢量平滑度判定
-        
-        # 条件A：强红占比够（图2世界地理命中此条）
-        # 条件B：矢量图+红纯度高+占比略低（防细红边矢量漏网）
-        if ratio >= 0.15 and avg_dom >= 2.2:
+        avg_dom = dom_sum / red if red else 0.0
+        is_vec = (semi / opaque) < SEMI_TRANS_VECTOR_MAX
+        if ratio >= RED_RATIO_HARD and avg_dom >= RED_DOM_G:
             return True, ratio
-        elif is_vector and ratio >= 0.10 and avg_dom >= 2.5:
+        if is_vec and ratio >= RED_RATIO_VECTOR_LOOSE and avg_dom >= VECTOR_DOM_LOOSE:
             return True, ratio
         return False, ratio
     except Exception:
         return False, 0.0
+
 
 def need_force_red(std_name, group_name, red_digital_set):
     if not group_name:
@@ -154,9 +152,13 @@ def need_force_red(std_name, group_name, red_digital_set):
         return True
     return False
 
+
 def fetch_pick_quiet(cand_urls, prefer_red, session):
+    """
+    非强制：第一张能下的就收（不判红）
+    强制红：只收 is_red_enough 为真的，挑 ratio 最大；非红绝不返回
+    """
     best_red = None
-    first_any = None
     for u in cand_urls:
         try:
             r = session.get(u, timeout=15)
@@ -164,25 +166,22 @@ def fetch_pick_quiet(cand_urls, prefer_red, session):
             data = r.content
             ok, ratio = is_red_enough(data)
             if not prefer_red:
-                # 非强制：第一张能下的就收
-                return u, data, ok, ratio
-            # 强制红标：只收 ok 的，挑 ratio 最大；不 ok 一律丢
+                return u, data, False, ratio
             if ok:
                 if best_red is None or ratio > best_red[3]:
                     best_red = (u, data, True, ratio)
-            elif first_any is None:
-                first_any = (u, data, False, ratio)  # 仅留作调试，不返回
         except Exception:
             continue
     if prefer_red:
         return best_red if best_red else (None, None, False, 0.0)
-    return first_any if first_any else (None, None, False, 0.0)
+    return (None, None, False, 0.0)
+
 
 def main():
     alias_to_std = load_alias()
     templates = load_templates()
     whitelist = load_text(RULES / "channel_name_whitelist.txt")
-    red_digital = set(load_text(RULES / "logo_redwrite_digital.txt"))
+    red_digital = set(load_text(RULES / "channel_name_whitelist.txt")) if False else set(load_text(RULES / "logo_redwrite_digital.txt"))
     chan_group = load_groups()
 
     valid_std = {alias_to_std.get(w, w) for w in whitelist}
@@ -223,36 +222,38 @@ def main():
         out_path = OUTPUT_LOGO / f"{std}.png"
         old_url = fetched.get(std)
 
-        # 缺失补图：文件在 + 旧URL还在候选 + 非强制红 → SKIP
-        if out_path.exists() and old_url in cand_urls and not prefer_red:
-            skip += 1            
+        # 非强制 + 文件在 + 旧URL还在候选 → SKIP（不重下）
+        if (not prefer_red) and out_path.exists() and old_url in cand_urls:
+            skip += 1       
             continue
 
-        # 强制红标且本地已有旧图：先清掉，避免白图残留冒充
-        if prefer_red and not ok and out_path.exists():
-            out_path.unlink(missing_ok=True) # 删旧白图
-        if prefer_red and not ok:
-            print(f"[MISS] {std}  (强制红标：无真红矢量/位图，已丢弃)")
+        # 强制红标：无论本地有没有旧图，先删，杜绝白图残留冒充
+        if prefer_red and out_path.exists():
+            out_path.unlink(missing_ok=True)
 
         if not cand_urls:
             miss += 1
-            print(f"[MISS] {std}")
+            print(f"[MISS] {std}  (标准名+别名都没生成候选)")
             continue
 
         url, data, red_ok, ratio = fetch_pick_quiet(cand_urls, prefer_red, session)
+
         if data:
-            out_path.write_bytes(data)
-            fetched[std] = url
-            tag = ""
-            if prefer_red:
-                tag = "[RED-OK]" if red_ok else "[RED-MISS]"           
-            hit += 1
-        else:
+            # 双保险：强制红但 red_ok 假 → 不写盘
+            if prefer_red and not red_ok:
+                data = None
+            else:
+                out_path.write_bytes(data)
+                fetched[std] = url
+                tag = "[RED-OK]" if prefer_red else ""               
+                hit += 1
+
+        if not data:
             miss += 1
             if prefer_red:
-                print(f"[MISS] {std}  (强制红标：{len(cand_urls)}个候选无真红图，白图已丢弃")
-            else:
                 print(f"[MISS] {std}")
+            else:
+                print(f"[MISS] {std}  (试了{len(cand_urls)}个候选全404)")
 
     state["fetched"] = fetched
     STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
