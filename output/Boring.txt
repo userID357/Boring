@@ -1,4 +1,4 @@
-# Boring 重新分组  20261223-19:00
+# Boring 重新分组  20261223-19:05
 超高清,#genre#
 CCTV4K,http://106.57.1.45:55555/rtp/239.200.200.202:8784
 CCTV4K,http://106.59.3.189:55555/rtp/239.200.200.202:8784
@@ -10417,7 +10417,7 @@ CETV2,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/cetv2/50/20240709/inde
 河南卫视,http://121.199.48.54/live1/hatv.m3u8?id=hawshd&usign=v86cak0v3OACGPqNp9J4Nw
 河南卫视,http://58.57.40.22:9901/tsfile/live/1048_1.m3u8
 河南卫视,http://114.228.118.207:7788/790187291
-河南卫视,http://tvcdn.stream3.hndt.com/tv/65c4a6d5017e1000b2b6ea2500000000_transios/playlist.m3u8?wsSecret=02b319c92b8d474a9ac37f15c7c1710e&wsTime=1798034650
+河南卫视,http://tvcdn.stream3.hndt.com/tv/65c4a6d5017e1000b2b6ea2500000000_transios/playlist.m3u8?wsSecret=d8390f9c5b07e27faa8b867eef6d4896&wsTime=1798038258
 河南卫视,http://206.187.210.30/sf/yt.php?l=1&type=play&id=haws
 河南卫视,https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=985ebb910dd1e9ad9603ffd7670bd155&wsTime=1791183481
 河南卫视,http://124.90.45.52:9901/tsfile/live/0113_1.m3u8?key=txiptv&playlive=1&authid=0
@@ -10520,16 +10520,16 @@ CETV2,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/cetv2/50/20240709/inde
 梨园,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/ydcmc/50/20251225/index.m3u8?msisdn=202612230402559b706d2e55514e3c94daf92058231208&mdspid=&spid=600697&netType=0&sid=5910022344&pid=2028597139&timestamp=20261223040255&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=961930369&ParentNodeID=-99&assertID=5910022344&client_ip=218.28.233.106&SecurityKey=20261223040255&promotionId=&mvid=5900006785&mcid=500020&playurlVersion=ZQ-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=88c47f001bd1e27c71db2726c72cba56
 梨园,http://1.94.31.214/php/hntv.php?id=hnly
 梨园,https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=0022259e056a78ac3f7afcdbba1ea563&wsTime=1797426242
-梨园,https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=32b74bbaf3ae474913aa3f1a140922c8&wsTime=1798034650
+梨园,https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=6c12c62018c8dd4ae57585887ee75142&wsTime=1798038258
 梨园,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/ydcmc/50/20251225/index.m3u8?msisdn=202612231602545f0ed21f191e405282d8b1dcd8807e3b&mdspid=&spid=600697&netType=0&sid=5910022344&pid=2028597139&timestamp=20261223160254&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=961930369&ParentNodeID=-99&assertID=5910022344&client_ip=218.28.233.106&SecurityKey=20261223160254&promotionId=&mvid=5900006785&mcid=500020&playurlVersion=WX-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=a6972c156356fdb361316429633daf59
 武术世界,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/wssj/50/20250915/index.m3u8?msisdn=202612231802468818e90e282d404e99cb12c61bc58948&mdspid=&spid=600697&netType=0&sid=5910022201&pid=2028597139&timestamp=20261223180246&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=958475359&ParentNodeID=-99&assertID=5910022201&client_ip=218.28.233.106&SecurityKey=20261223180246&promotionId=&mvid=5900006724&mcid=500020&playurlVersion=WX-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=580a777380c6b14862839ccd75368a9d
-文物宝库,https://dxtx.hntv.tv/live/wwbk.m3u8?txSecret=317b89626134fd6bea6e129455b5ff18&txTime=7C4C635C&wsSecret=06803d259e3f37adebd99d7e483d4222&wsTime=1798034650
-20261223-19:00-- ,#genre#
-xymm(ysp) 20261223-19:00 在线--,dummy://status
-jsnzkpg 20261223-19:00 在线--,dummy://status
+文物宝库,https://dxtx.hntv.tv/live/wwbk.m3u8?txSecret=317b89626134fd6bea6e129455b5ff18&txTime=7C4C635C&wsSecret=46bf5dbafa9813c1af442af33e7cd1a6&wsTime=1798038258
+20261223-19:05-- ,#genre#
+xymm(ysp) 20261223-19:05 在线--,dummy://status
+jsnzkpg 20261223-19:05 在线--,dummy://status
 iptvz 20261223-02:14 在线--,dummy://status
 jn950 20261223-14:25 在线--,dummy://status
 CCSH 20261223-07:59 在线--,dummy://status
 vbskycn 20261223-18:06 在线--,dummy://status
 cs3306 20261223-03:41 在线--,dummy://status
-Sup0901 20261223-18:05 在线--,dummy://status
+Sup0901 20261223-19:05 在线--,dummy://status
