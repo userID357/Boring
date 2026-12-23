@@ -60,6 +60,7 @@ jobs:
           fi
 
   epg:
+    needs: boring
     if: >
       github.event_name == 'schedule' ||
       (github.event_name == 'workflow_dispatch' && (inputs.target == 'all' || inputs.target == 'epg')) ||
@@ -89,6 +90,7 @@ jobs:
           fi
 
   logo:
+    needs: epg
     if: >
       (github.event_name == 'workflow_dispatch' && (inputs.target == 'all' || inputs.target == 'logo')) ||
       contains(github.event.head_commit.modified, 'sources/logo_sources.txt') ||
