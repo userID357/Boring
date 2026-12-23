@@ -30,7 +30,6 @@ on:
 concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
-
 jobs:
   boring:
     if: >
@@ -54,6 +53,7 @@ jobs:
             echo "✅ no diff, nothing to push (boring)"
           else
             git commit -m "chore(boring): auto rebuild Boring.txt [skip ci]"
+            git stash push -u -m "wip-before-rebase" || true
             git pull --rebase origin main
             git push origin main
             echo "📦 pushed: output/Boring.txt"
@@ -82,6 +82,7 @@ jobs:
             echo "✅ no diff, nothing to push (epg)"
           else
             git commit -m "chore(epg): auto rebuild epg.xml(.gz) [skip ci]"
+            git stash push -u -m "wip-before-rebase" || true
             git pull --rebase origin main
             git push origin main
             echo "📦 pushed: output/epg.xml output/epg.xml.gz"
@@ -111,6 +112,7 @@ jobs:
             echo "✅ no diff, nothing to push (logo)"
           else
             git commit -m "chore(logo): refetch logos [skip ci]"
+            git stash push -u -m "wip-before-rebase" || true
             git pull --rebase origin main
             git push origin main
             echo "📦 pushed: output/logo state/logo_state.json"
