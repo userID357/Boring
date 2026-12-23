@@ -110,24 +110,36 @@ def is_red_enough(img_bytes):
         w, h = im.size
         opaque = red = 0
         red_dom_sum = 0.0
+        semi_trans = 0
+        
         for y in range(h):
             for x in range(w):
                 r, g, b, a = px[x, y]
                 if a < 32:
                     continue
                 opaque += 1
-                # 强红：R高、且明显压过G和B
-                if r >= 140 and r > g * 2.0 and r > b * 2.0:
+                # 统计抗锯齿/半透明（矢量图此值低，位图/截图高）
+                if 32 <= a < 240:
+                    semi_trans += 1
+                # 强红：R高，且显著压过G/B（银灰 r≈g≈b 会被过滤）
+                if r >= 150 and r > g * 2.2 and r > b * 2.2:
                     red += 1
                     red_dom_sum += r / max(g, b, 1)
+        
         if opaque == 0:
             return False, 0.0
+        
         ratio = red / opaque
-        if ratio < 0.12:
-            return False, ratio
         avg_dom = red_dom_sum / red if red else 0
-        # 红像素本身也得够“纯红”，不能是粉/橙灰
-        return avg_dom >= 2.2, ratio
+        is_vector = (semi_trans / opaque) < 0.15  # 矢量平滑度判定
+        
+        # 条件A：强红占比够（图2世界地理命中此条）
+        # 条件B：矢量图+红纯度高+占比略低（防细红边矢量漏网）
+        if ratio >= 0.15 and avg_dom >= 2.2:
+            return True, ratio
+        elif is_vector and ratio >= 0.10 and avg_dom >= 2.5:
+            return True, ratio
+        return False, ratio
     except Exception:
         return False, 0.0
 
@@ -213,17 +225,18 @@ def main():
 
         # 缺失补图：文件在 + 旧URL还在候选 + 非强制红 → SKIP
         if out_path.exists() and old_url in cand_urls and not prefer_red:
-            skip += 1
-            print(f"[SKIP] {std}")
+            skip += 1            
             continue
 
         # 强制红标且本地已有旧图：先清掉，避免白图残留冒充
-        if prefer_red and out_path.exists():
-            out_path.unlink(missing_ok=True)
+        if prefer_red and not ok and out_path.exists():
+            out_path.unlink(missing_ok=True) # 删旧白图
+        if prefer_red and not ok:
+            print(f"[MISS] {std}  (强制红标：无真红矢量/位图，已丢弃)")
 
         if not cand_urls:
             miss += 1
-            print(f"[MISS] {std}  (标准名+别名都没生成候选，改 alias.json)")
+            print(f"[MISS] {std}")
             continue
 
         url, data, red_ok, ratio = fetch_pick_quiet(cand_urls, prefer_red, session)
@@ -232,15 +245,14 @@ def main():
             fetched[std] = url
             tag = ""
             if prefer_red:
-                tag = "[RED-OK]" if red_ok else "[RED-MISS]"
-            print(f"[OK] {std} {tag} <- {url}")
+                tag = "[RED-OK]" if red_ok else "[RED-MISS]"           
             hit += 1
         else:
             miss += 1
             if prefer_red:
-                print(f"[MISS] {std}  (强制红标：{len(cand_urls)}个候选无真红图，白图已丢弃，改 alias.json 或源侧补红标)")
+                print(f"[MISS] {std}  (强制红标：{len(cand_urls)}个候选无真红图，白图已丢弃")
             else:
-                print(f"[MISS] {std}  (试了{len(cand_urls)}个候选全404，改 alias.json)")
+                print(f"[MISS] {std}")
 
     state["fetched"] = fetched
     STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
