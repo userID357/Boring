@@ -2,16 +2,13 @@ name: Build Boring
 
 permissions:
   contents: write
-  
+
 on:
   push:
     paths:
       - 'sources/sources.txt'
       - 'sources/epg_sources.txt'
       - 'sources/logo_sources.txt'
-      - 'rules/channel_name_whitelist.txt'
-      - 'rules/logo_redwrite_digital.txt'
-      - 'output/logo/**.png'
   schedule:
     - cron: '0 */4 * * *'
   workflow_dispatch:
@@ -30,11 +27,12 @@ on:
 concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
+
 jobs:
   boring:
     if: >
       github.event_name == 'schedule' ||
-      (github.event_name == 'workflow_dispatch' && (inputs.target == 'all' || inputs.target == 'boring')) ||
+      github.event_name == 'workflow_dispatch' ||
       contains(github.event.head_commit.modified, 'sources/sources.txt')
     runs-on: ubuntu-latest
     steps:
@@ -49,23 +47,26 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add output/Boring.txt
-          if git diff --staged --quiet; then
+          if git diff --cached --quiet; then
             echo "✅ no diff, nothing to push (boring)"
-          else
-            git commit -m "chore(boring): auto rebuild Boring.txt [skip ci]"
-            git stash push -u -m "wip-before-rebase" || true
-            git pull --rebase origin main
-            git push origin main
-            echo "📦 pushed: output/Boring.txt"
+            exit 0
           fi
+          git commit -m "chore(boring): auto rebuild Boring.txt [skip ci]"
+          git pull --rebase origin main
+          git push origin main
+          echo "📦 pushed: output/Boring.txt"
 
   epg:
-    needs: boring
+    needs: [boring]
     if: >
-      github.event_name == 'schedule' ||
-      (github.event_name == 'workflow_dispatch' && (inputs.target == 'all' || inputs.target == 'epg')) ||
-      contains(github.event.head_commit.modified, 'sources/epg_sources.txt') ||
-      contains(github.event.head_commit.modified, 'python/epg_patch.py')
+      always() &&
+      (needs.boring.result == 'success' || needs.boring.result == 'skipped') &&
+      (
+        github.event_name == 'schedule' ||
+        (github.event_name == 'workflow_dispatch' && (inputs.target == 'all' || inputs.target == 'epg')) ||
+        contains(github.event.head_commit.modified, 'sources/epg_sources.txt') ||
+        contains(github.event.head_commit.modified, 'python/epg_patch.py')
+      )
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -79,24 +80,28 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add output/epg.xml output/epg.xml.gz
-          if git diff --staged --quiet; then
+          if git diff --cached --quiet; then
             echo "✅ no diff, nothing to push (epg)"
-          else
-            git commit -m "chore(epg): auto rebuild epg.xml(.gz) [skip ci]"
-            git stash push -u -m "wip-before-rebase" || true
-            git pull --rebase origin main
-            git push origin main
-            echo "📦 pushed: output/epg.xml output/epg.xml.gz"
+            exit 0
           fi
+          git commit -m "chore(epg): auto rebuild epg.xml(.gz) [skip ci]"
+          git pull --rebase origin main
+          git push origin main
+          echo "📦 pushed: output/epg.xml output/epg.xml.gz"
 
   logo:
-    needs: epg
+    needs: [boring, epg]
     if: >
-      (github.event_name == 'workflow_dispatch' && (inputs.target == 'all' || inputs.target == 'logo')) ||
-      contains(github.event.head_commit.modified, 'sources/logo_sources.txt') ||
-      contains(github.event.head_commit.modified, 'rules/channel_name_whitelist.txt') ||
-      contains(github.event.head_commit.modified, 'rules/logo_redwrite_digital.txt') ||
-      contains(github.event.head_commit.modified, 'output/logo/')
+      always() &&
+      (needs.boring.result == 'success' || needs.boring.result == 'skipped') &&
+      (needs.epg.result == 'success' || needs.epg.result == 'skipped') &&
+      (
+        (github.event_name == 'workflow_dispatch' && (inputs.target == 'all' || inputs.target == 'logo')) ||
+        contains(github.event.head_commit.modified, 'sources/logo_sources.txt') ||
+        contains(github.event.head_commit.modified, 'rules/channel_name_whitelist.txt') ||
+        contains(github.event.head_commit.modified, 'rules/logo_redwrite_digital.txt') ||
+        contains(github.event.head_commit.modified, 'output/logo/')
+      )
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -110,12 +115,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add output/logo state/logo_state.json
-          if git diff --staged --quiet; then
+          if git diff --cached --quiet; then
             echo "✅ no diff, nothing to push (logo)"
-          else
-            git commit -m "chore(logo): refetch logos [skip ci]"
-            git stash push -u -m "wip-before-rebase" || true
-            git pull --rebase origin main
-            git push origin main
-            echo "📦 pushed: output/logo state/logo_state.json"
+            exit 0
           fi
+          git commit -m "chore(logo): refetch logos [skip ci]"
+          git pull --rebase origin main
+          git push origin main
+          echo "📦 pushed: output/logo state/logo_state.json"
