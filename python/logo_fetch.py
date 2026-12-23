@@ -17,8 +17,10 @@ STATE_FILE = STATE / "logo_state.json"
 OUTPUT_LOGO.mkdir(parents=True, exist_ok=True)
 STATE.mkdir(parents=True, exist_ok=True)
 
-RED_RATIO_THRESHOLD = 0.06
-RED_DOMINANCE_MIN = 1.8
+# 严判红标：比例门槛抬高，红色通道必须明显占优，避免银灰/白字边缘浅红误过
+RED_RATIO_THRESHOLD = 0.18
+RED_DOMINANCE_MIN = 2.5
+RED_MIN_CHANNEL = 150
 
 
 def clean_name(x):
@@ -80,11 +82,6 @@ def load_templates():
     return tpls
 
 
-def src_name_from_url(url):
-    m = re.search(r"/([^/?#]+)\.png", url, re.I)
-    return m.group(1) if m else None
-
-
 def load_groups():
     chan_group = {}
     current = None
@@ -106,25 +103,34 @@ def cctv_num(name):
     return int(m.group(1)) if m else None
 
 
-def is_red_by_pixels(img_bytes):
+def is_red_enough(img_bytes):
+    """严判：不透明像素里，强红像素占比>=阈值 且 整体R对G/B明显占优"""
     try:
         im = Image.open(io.BytesIO(img_bytes)).convert("RGBA")
-        im.thumbnail((64, 64))
+        im.thumbnail((80, 80))
         px = im.load()
         w, h = im.size
         opaque = red = 0
+        sr = sg = sb = 0
         for y in range(h):
             for x in range(w):
                 r, g, b, a = px[x, y]
                 if a < 32:
                     continue
                 opaque += 1
-                if r > 90 and r > g * RED_DOMINANCE_MIN and r > b * RED_DOMINANCE_MIN:
+                sr += r
+                sg += g
+                sb += b
+                if r >= RED_MIN_CHANNEL and r > g * RED_DOMINANCE_MIN and r > b * RED_DOMINANCE_MIN:
                     red += 1
         if opaque == 0:
             return False, 0.0
         ratio = red / opaque
-        return ratio >= RED_RATIO_THRESHOLD, ratio
+        avg_r = sr / opaque
+        avg_g = sg / opaque + 1
+        avg_b = sb / opaque + 1
+        dom = (avg_r / avg_g) * (avg_r / avg_b)
+        return (ratio >= RED_RATIO_THRESHOLD and dom >= RED_DOMINANCE_MIN), ratio
     except Exception:
         return False, 0.0
 
@@ -142,28 +148,31 @@ def need_force_red(std_name, group_name, red_digital_set):
 
 
 def fetch_pick_quiet(cand_urls, prefer_red, session):
-    """静默尝试所有候选；内部 404/异常不打印。返回 (url,bytes,red_ok,ratio) 或 (None,None,False,0)"""
-    best = None
-    first = None
+    """
+    静默尝试候选；别名 404 不打印。
+    强制红标：只收真红，白图不兜底，全失败返回 (None,None,False,0)
+    非强制：第一张能下的就存
+    """
+    first_any = None
+    best_red = None
     for u in cand_urls:
         try:
             r = session.get(u, timeout=15)
             r.raise_for_status()
             data = r.content
-            ok, ratio = is_red_by_pixels(data)
-            if first is None:
-                first = (u, data, ok, ratio)
+            ok, ratio = is_red_enough(data)
             if not prefer_red:
                 return u, data, ok, ratio
-            if ok and (best is None or ratio > best[3]):
-                best = (u, data, ok, ratio)
+            if ok:
+                if best_red is None or ratio > best_red[3]:
+                    best_red = (u, data, True, ratio)
+            if first_any is None:
+                first_any = (u, data, False, ratio)
         except Exception:
-            continue  # 静默吞掉，一个别名 404 不刷屏
-    if prefer_red and best:
-        return best
-    if first:
-        return first
-    return None, None, False, 0.0
+            continue
+    if prefer_red:
+        return best_red if best_red else (None, None, False, 0.0)
+    return first_any if first_any else (None, None, False, 0.0)
 
 
 def main():
@@ -192,7 +201,6 @@ def main():
         std_clean = clean_name(std)
         want = norm(std_clean)
 
-        # 标准名 + 所有指回它的别名
         names_to_try = [std_clean]
         for a, s in alias_to_std.items():
             if s == std:
@@ -200,7 +208,6 @@ def main():
         seen_n = set()
         names_to_try = [x for x in names_to_try if not (x in seen_n or seen_n.add(x))]
 
-        # 先原文 norm 过滤，通过再 quote 进 URL
         cand_urls = []
         for tpl in templates:
             for nm in names_to_try:
@@ -213,15 +220,19 @@ def main():
         out_path = OUTPUT_LOGO / f"{std}.png"
         old_url = fetched.get(std)
 
-        # 缺失补图：文件在且旧 URL 还在候选里、非强制重红 → 跳过
+        # 缺失补图：文件在 + 旧URL还在候选 + 非强制红 → SKIP
         if out_path.exists() and old_url in cand_urls and not prefer_red:
             skip += 1
             print(f"[SKIP] {std}")
             continue
 
+        # 强制红标且本地已有旧图：先清掉，避免白图残留冒充
+        if prefer_red and out_path.exists():
+            out_path.unlink(missing_ok=True)
+
         if not cand_urls:
             miss += 1
-            print(f"[MISS] {std}  (标准名+别名都没生成候选，去改 alias.json)")
+            print(f"[MISS] {std}  (标准名+别名都没生成候选，改 alias.json)")
             continue
 
         url, data, red_ok, ratio = fetch_pick_quiet(cand_urls, prefer_red, session)
@@ -235,7 +246,10 @@ def main():
             hit += 1
         else:
             miss += 1
-            print(f"[MISS] {std}  (试了{len(cand_urls)}个候选全404，标准名/别名没对上源文件名，改 alias.json)")
+            if prefer_red:
+                print(f"[MISS] {std}  (强制红标：{len(cand_urls)}个候选无真红图，白图已丢弃，改 alias.json 或源侧补红标)")
+            else:
+                print(f"[MISS] {std}  (试了{len(cand_urls)}个候选全404，改 alias.json)")
 
     state["fetched"] = fetched
     STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
