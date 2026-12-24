@@ -125,40 +125,52 @@ import colorsys
 
 def is_red_enough(img_bytes):
     """
-    硬判红：
-    1) 转 HSV，只认 H 在红区（<15° 或 >345°）且 S>0.55 且 V>0.45 的像素
-    2) 这些“纯红像素”占不透明像素比例 >= 0.12
-    3) 半透明像素占比 < 0.15 视为矢量（给细红边留余地：比例>=0.08 也收）
-    银灰(R≈G≈B) S≈0 → 直接 0；白 S≈0 → 0；粉红 S 够但 H 偏、占比低 → 过不来
+    主色判红：把不透明像素按粗量化桶统计，找占比最大的颜色桶；
+    主色桶必须是红（H<15 或 >345 且 S>=0.5 且 V>=0.4），且主色占比>=0.25 才算红台标。
+    银灰字+红边 → 主色桶是灰(S≈0) → False
+    纯红字/红块 → 主色桶红 → True
+    红弧矢量(世界地理) → 红桶占比够 → True
     """
     try:
+        import colorsys
         im = Image.open(io.BytesIO(img_bytes)).convert("RGBA")
-        im.thumbnail((96, 96))
+        im.thumbnail((80, 80))
         px = im.load()
         w, h = im.size
-        opaque = red = semi = 0
+        buckets = {}
+        opaque = 0
         for y in range(h):
             for x in range(w):
                 r, g, b, a = px[x, y]
                 if a < 32:
                     continue
                 opaque += 1
-                if 32 <= a < 240:
-                    semi += 1
-                # 转 HSV 判纯红
-                hh, ss, vv = colorsys.rgb_to_hsv(r/255.0, g/255.0, b/255.0)
-                deg = hh * 360.0
-                if (deg <= 15.0 or deg >= 345.0) and ss >= 0.55 and vv >= 0.45:
-                    red += 1
+                # 粗量化到 32 级，抗锯齿杂色归堆
+                qr, qg, qb = (r // 32) * 32, (g // 32) * 32, (b // 32) * 32
+                buckets[(qr, qg, qb)] = buckets.get((qr, qg, qb), 0) + 1
         if opaque == 0:
             return False, 0.0
-        ratio = red / opaque
-        is_vec = (semi / opaque) < 0.15
-        if ratio >= 0.12:
-            return True, ratio
-        if is_vec and ratio >= 0.08:
-            return True, ratio
-        return False, ratio
+        top_color, top_cnt = max(buckets.items(), key=lambda kv: kv[1])
+        top_ratio = top_cnt / opaque
+        r, g, b = top_color
+        hh, ss, vv = colorsys.rgb_to_hsv(r/255.0, g/255.0, b/255.0)
+        deg = hh * 360.0
+        is_main_red = (deg <= 15.0 or deg >= 345.0) and ss >= 0.50 and vv >= 0.40
+        # 主色红 且 主色占比够 → 真红台标
+        if is_main_red and top_ratio >= 0.25:
+            return True, top_ratio
+        # 次条件：红桶合并占比>=0.35 且 主色桶不是灰/白（防银灰混红边）
+        red_total = 0
+        for (cr, cg, cb), cnt in buckets.items():
+            h2, s2, v2 = colorsys.rgb_to_hsv(cr/255.0, cg/255.0, cb/255.0)
+            d2 = h2 * 360.0
+            if (d2 <= 15.0 or d2 >= 345.0) and s2 >= 0.50 and v2 >= 0.40:
+                red_total += cnt
+        red_ratio = red_total / opaque
+        gray_main = (ss < 0.15)  # 主色是灰/白/银
+        if red_ratio >= 0.35 and not gray_main:
+            return True, red_ratio
+        return False, red_ratio
     except Exception:
         return False, 0.0
 
