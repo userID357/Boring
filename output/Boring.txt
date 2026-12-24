@@ -1,4 +1,4 @@
-# Boring 重新分组  20261224-12:53
+# Boring 重新分组  20261224-12:57
 超高清,#genre#
 CCTV4K,http://113.101.245.224:9988/udp/239.77.0.194:5146
 CCTV4K,http://113.101.245.224:9988/udp/239.77.0.174:5146
@@ -10172,9 +10172,9 @@ CETV2,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/cetv2/50/20240709/inde
 梨园,https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=f226a752884c3759ef8a72bd0f42877e&wsTime=1798099480
 梨园,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/ydcmc/50/20251225/index.m3u8?msisdn=20261224120254f9b8272cd341497c9fe71e2b67359bee&mdspid=&spid=600697&netType=0&sid=5910022344&pid=2028597139&timestamp=20261224120254&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=961930369&ParentNodeID=-99&assertID=5910022344&client_ip=218.28.233.106&SecurityKey=20261224120254&promotionId=&mvid=5900006785&mcid=500020&playurlVersion=WX-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=bd8c66eedb96717df953e832f54ffcb7
 文物宝库,https://dxtx.hntv.tv/live/wwbk.m3u8?txSecret=317b89626134fd6bea6e129455b5ff18&txTime=7C4C635C&wsSecret=6b32841f5af0c8cd8233580b3674205c&wsTime=1798099480
-20261224-12:53-- ,#genre#
-xymm(ysp) 20261224-12:53 在线--,dummy://status
-jsnzkpg 20261224-12:53 在线--,dummy://status
+20261224-12:57-- ,#genre#
+xymm(ysp) 20261224-12:57 在线--,dummy://status
+jsnzkpg 20261224-12:57 在线--,dummy://status
 iptvz 20261224-01:55 在线--,dummy://status
 jn950 20261224-06:25 在线--,dummy://status
 CCSH 20261224-07:53 在线--,dummy://status
