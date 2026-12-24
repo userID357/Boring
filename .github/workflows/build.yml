@@ -102,7 +102,8 @@ jobs:
         contains(github.event.head_commit.modified, 'sources/logo_sources.txt') ||
         contains(github.event.head_commit.modified, 'rules/channel_name_whitelist.txt') ||
         contains(github.event.head_commit.modified, 'rules/logo_redwrite_digital.txt') ||
-        contains(github.event.head_commit.modified, 'output/logo/')
+        contains(github.event.head_commit.modified, 'output/logo/') ||
+        contains(github.event.head_commit.removed, 'output/logo/')
       )
     runs-on: ubuntu-latest
     steps:
