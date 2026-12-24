@@ -1,6 +1,7 @@
 import re
 import io
 import json
+import colorsys
 import requests
 from pathlib import Path
 from urllib.parse import quote
@@ -17,12 +18,11 @@ STATE_FILE = STATE / "logo_state.json"
 OUTPUT_LOGO.mkdir(parents=True, exist_ok=True)
 STATE.mkdir(parents=True, exist_ok=True)
 
-RED_MIN_R = 150
-RED_DOM_G = 2.2
-RED_DOM_B = 2.2
-RED_RATIO_HARD = 0.15
-RED_RATIO_VECTOR_LOOSE = 0.10
-VECTOR_DOM_LOOSE = 2.5
+RED_MIN_SAT = 0.50
+RED_MIN_VAL = 0.40
+RED_HUE_MAX = 15.0
+RED_MAIN_RATIO = 0.25
+RED_TOTAL_RATIO = 0.35
 SEMI_TRANS_VECTOR_MAX = 0.15
 
 
@@ -86,14 +86,41 @@ def load_templates():
 
 
 def load_groups():
+    """白名单：# 注释行之后第一行非空非# = 组名；组名下面到下一个# = 该组频道"""
     chan_group = {}
-    current = None
-    for line in load_text(RULES / "group_order.txt"):
-        if line.endswith("组"):
-            current = line
+    cur = None
+    p = RULES / "channel_name_whitelist.txt"
+    if not p.exists():
+        return chan_group
+    lines = [x.rstrip("\n") for x in p.read_text(encoding="utf-8").splitlines()]
+    i = 0
+    while i < len(lines):
+        line = lines[i].strip()
+        if not line:
+            i += 1
             continue
-        if current:
-            chan_group[line] = current
+        if line.startswith("#"):
+            j = i + 1
+            grp = None
+            while j < len(lines):
+                nxt = lines[j].strip()
+                if not nxt:
+                    j += 1
+                    continue
+                if nxt.startswith("#"):
+                    break
+                grp = clean_name(nxt)
+                break
+            if grp:
+                cur = grp
+                i = j + 1
+                continue
+            i += 1
+            continue
+        ch = clean_name(line)
+        if ch and cur:
+            chan_group.setdefault(ch, cur)
+        i += 1
     return chan_group
 
 
@@ -121,58 +148,51 @@ def cctv_num(name):
     return int(m.group(1)) if m else None
 
 
-import colorsys
+def _is_red_hsv(r, g, b):
+    hh, ss, vv = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
+    deg = hh * 360.0
+    return (deg <= RED_HUE_MAX or deg >= 360.0 - RED_HUE_MAX) and ss >= RED_MIN_SAT and vv >= RED_MIN_VAL
+
 
 def is_red_enough(img_bytes):
-    """
-    主色判红：把不透明像素按粗量化桶统计，找占比最大的颜色桶；
-    主色桶必须是红（H<15 或 >345 且 S>=0.5 且 V>=0.4），且主色占比>=0.25 才算红台标。
-    银灰字+红边 → 主色桶是灰(S≈0) → False
-    纯红字/红块 → 主色桶红 → True
-    红弧矢量(世界地理) → 红桶占比够 → True
-    """
+    """主色判红：主色桶红且占比够，或红桶合并占比高且主色不是灰/白"""
     try:
-        import colorsys
         im = Image.open(io.BytesIO(img_bytes)).convert("RGBA")
         im.thumbnail((80, 80))
         px = im.load()
         w, h = im.size
         buckets = {}
-        opaque = 0
+        opaque = semi = 0
         for y in range(h):
             for x in range(w):
                 r, g, b, a = px[x, y]
                 if a < 32:
                     continue
                 opaque += 1
-                # 粗量化到 32 级，抗锯齿杂色归堆
+                if 32 <= a < 240:
+                    semi += 1
                 qr, qg, qb = (r // 32) * 32, (g // 32) * 32, (b // 32) * 32
                 buckets[(qr, qg, qb)] = buckets.get((qr, qg, qb), 0) + 1
         if opaque == 0:
             return False, 0.0
         top_color, top_cnt = max(buckets.items(), key=lambda kv: kv[1])
         top_ratio = top_cnt / opaque
-        r, g, b = top_color
-        hh, ss, vv = colorsys.rgb_to_hsv(r/255.0, g/255.0, b/255.0)
-        deg = hh * 360.0
-        is_main_red = (deg <= 15.0 or deg >= 345.0) and ss >= 0.50 and vv >= 0.40
-        # 主色红 且 主色占比够 → 真红台标
-        if is_main_red and top_ratio >= 0.25:
+        tr, tg, tb = top_color
+        main_is_red = _is_red_hsv(tr, tg, tb)
+        gray_main = not _is_red_hsv(tr, tg, tb) and abs(tr - tg) < 40 and abs(tg - tb) < 40
+        if main_is_red and top_ratio >= RED_MAIN_RATIO:
             return True, top_ratio
-        # 次条件：红桶合并占比>=0.35 且 主色桶不是灰/白（防银灰混红边）
         red_total = 0
         for (cr, cg, cb), cnt in buckets.items():
-            h2, s2, v2 = colorsys.rgb_to_hsv(cr/255.0, cg/255.0, cb/255.0)
-            d2 = h2 * 360.0
-            if (d2 <= 15.0 or d2 >= 345.0) and s2 >= 0.50 and v2 >= 0.40:
+            if _is_red_hsv(cr, cg, cb):
                 red_total += cnt
         red_ratio = red_total / opaque
-        gray_main = (ss < 0.15)  # 主色是灰/白/银
-        if red_ratio >= 0.35 and not gray_main:
+        if red_ratio >= RED_TOTAL_RATIO and not gray_main:
             return True, red_ratio
         return False, red_ratio
     except Exception:
         return False, 0.0
+
 
 def need_force_red(std_name, group_name, red_digital_set):
     if not group_name:
@@ -187,10 +207,6 @@ def need_force_red(std_name, group_name, red_digital_set):
 
 
 def fetch_pick_quiet(cand_urls, prefer_red, session):
-    """
-    非强制：第一张能下的就收（不判红）
-    强制红：只收 is_red_enough 为真的；非红绝不进 best_red，也绝不返回
-    """
     best_red = None
     for u in cand_urls:
         try:
@@ -203,7 +219,6 @@ def fetch_pick_quiet(cand_urls, prefer_red, session):
             if ok:
                 if best_red is None or ratio > best_red[3]:
                     best_red = (u, data, True, ratio)
-            # 非红：静默丢弃，不留 first_any
         except Exception:
             continue
     if prefer_red:
@@ -259,11 +274,9 @@ def main():
         out_path = OUTPUT_LOGO / f"{std}.png"
         old_url = fetched.get(std)
 
-        # 非强制 + 文件在 + 旧URL还在候选 → 静默 SKIP
         if (not prefer_red) and out_path.exists() and old_url in cand_urls:
             continue
 
-        # 强制红标：进循环先删本地旧图，白图不残留
         if prefer_red and out_path.exists():
             out_path.unlink(missing_ok=True)
 
@@ -275,7 +288,6 @@ def main():
         url, data, red_ok, ratio = fetch_pick_quiet(cand_urls, prefer_red, session)
 
         if data:
-            # 双保险：强制红必须 red_ok 真，且落盘前二次判红
             if prefer_red:
                 ok2, _ = is_red_enough(data)
                 if not ok2:
