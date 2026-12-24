@@ -6,6 +6,7 @@ import requests
 from pathlib import Path
 from urllib.parse import quote
 from PIL import Image
+from collections import deque
 
 ROOT = Path(__file__).resolve().parent.parent
 RULES = ROOT / "rules"
@@ -84,7 +85,6 @@ def load_templates():
             tpls.append(line.strip())
     return tpls
 
-
 def load_groups():
     """白名单：# 注释行之后第一行非空非# = 组名；组名下面到下一个# = 该组频道"""
     chan_group = {}
@@ -123,7 +123,6 @@ def load_groups():
         i += 1
     return chan_group
 
-
 def load_boring_channels():
     p = OUTPUT / "Boring.txt"
     if not p.exists():
@@ -153,46 +152,52 @@ def _is_red_hsv(r, g, b):
     deg = hh * 360.0
     return (deg <= RED_HUE_MAX or deg >= 360.0 - RED_HUE_MAX) and ss >= RED_MIN_SAT and vv >= RED_MIN_VAL
 
-
 def is_red_enough(img_bytes):
-    """主色判红：主色桶红且占比够，或红桶合并占比高且主色不是灰/白"""
     try:
         im = Image.open(io.BytesIO(img_bytes)).convert("RGBA")
-        im.thumbnail((80, 80))
+        im.thumbnail((120, 120))
         px = im.load()
         w, h = im.size
-        buckets = {}
-        opaque = semi = 0
+        mask = [[False]*w for _ in range(h)]
+        red_px = opaque = 0
         for y in range(h):
             for x in range(w):
                 r, g, b, a = px[x, y]
                 if a < 32:
                     continue
                 opaque += 1
-                if 32 <= a < 240:
-                    semi += 1
-                qr, qg, qb = (r // 32) * 32, (g // 32) * 32, (b // 32) * 32
-                buckets[(qr, qg, qb)] = buckets.get((qr, qg, qb), 0) + 1
-        if opaque == 0:
+                if r >= 90 and r > g * 1.5 and r > b * 1.5:
+                    mask[y][x] = True
+                    red_px += 1
+        if opaque == 0 or red_px == 0:
             return False, 0.0
-        top_color, top_cnt = max(buckets.items(), key=lambda kv: kv[1])
-        top_ratio = top_cnt / opaque
-        tr, tg, tb = top_color
-        main_is_red = _is_red_hsv(tr, tg, tb)
-        gray_main = not _is_red_hsv(tr, tg, tb) and abs(tr - tg) < 40 and abs(tg - tb) < 40
-        if main_is_red and top_ratio >= RED_MAIN_RATIO:
-            return True, top_ratio
-        red_total = 0
-        for (cr, cg, cb), cnt in buckets.items():
-            if _is_red_hsv(cr, cg, cb):
-                red_total += cnt
-        red_ratio = red_total / opaque
-        if red_ratio >= RED_TOTAL_RATIO and not gray_main:
-            return True, red_ratio
-        return False, red_ratio
+        visited = [[False]*w for _ in range(h)]
+        best = 0
+        for y in range(h):
+            for x in range(w):
+                if not mask[y][x] or visited[y][x]:
+                    continue
+                q = deque([(x, y)])
+                visited[y][x] = True
+                cnt = 0
+                while q:
+                    cx, cy = q.popleft()
+                    cnt += 1
+                    for dx, dy in ((1,0),(-1,0),(0,1),(0,-1)):
+                        nx, ny = cx+dx, cy+dy
+                        if 0 <= nx < w and 0 <= ny < h and mask[ny][nx] and not visited[ny][nx]:
+                            visited[ny][nx] = True
+                            q.append((nx, ny))
+                best = max(best, cnt)
+        ratio_all = red_px / opaque
+        blob_ratio = best / opaque
+        if blob_ratio >= 0.03 and ratio_all >= 0.02:
+            return True, blob_ratio
+        if (best / (w*h)) >= 0.02 and ratio_all >= 0.015:   # 小图兜底
+            return True, blob_ratio
+        return False, blob_ratio
     except Exception:
         return False, 0.0
-
 
 def need_force_red(std_name, group_name, red_digital_set):
     if not group_name:
