@@ -3040,6 +3040,9 @@
   <channel id="335">
     <display-name lang="zh">央视台球</display-name>
   </channel>
+  <channel id="336">
+    <display-name lang="zh">央视文化精品</display-name>
+  </channel>
   <channel id="337">
     <display-name lang="zh">女性时尚</display-name>
   </channel>
@@ -3259,6 +3262,9 @@
   </channel>
   <channel id="央视台球">
     <display-name lang="zh">央视台球</display-name>
+  </channel>
+  <channel id="央视文化精品">
+    <display-name lang="zh">央视文化精品</display-name>
   </channel>
   <channel id="高尔夫网球">
     <display-name lang="zh">高尔夫网球</display-name>
@@ -44206,6 +44212,27 @@
   </programme>
   <programme channel="梨园" start="20261226000500 +0800" stop="20261226022600 +0800">
     <title lang="zh">豫剧:廉吏于成龙-宋子根</title>
+  </programme>
+  <programme channel="梨园" start="20261226022600 +0800" stop="20261226032600 +0800">
+    <title lang="zh">施公案</title>
+  </programme>
+  <programme channel="梨园" start="20261226032600 +0800" stop="20261226054000 +0800">
+    <title lang="zh">曲剧:陈三两-张新芳</title>
+  </programme>
+  <programme channel="梨园" start="20261226054000 +0800" stop="20261226075400 +0800">
+    <title lang="zh">豫剧:风雨行宫-周红梅</title>
+  </programme>
+  <programme channel="梨园" start="20261226075400 +0800" stop="20261226100800 +0800">
+    <title lang="zh">曲剧:陈三两-张新芳</title>
+  </programme>
+  <programme channel="梨园" start="20261226100800 +0800" stop="20261226122300 +0800">
+    <title lang="zh">豫剧:廉吏于成龙-宋子根</title>
+  </programme>
+  <programme channel="梨园" start="20261226122300 +0800" stop="20261226132300 +0800">
+    <title lang="zh">施公案</title>
+  </programme>
+  <programme channel="梨园" start="20261226132300 +0800" stop="20261226153700 +0800">
+    <title lang="zh">豫剧:风雨行宫-周红梅</title>
   </programme>
   <programme channel="江苏卫视" start="20261218000000 +0800" stop="20261218010000 +0800">
     <title lang="zh">阳光姐妹淘</title>
@@ -117643,6 +117670,531 @@
   <programme start="20261224231000 +0800" stop="20261224235959 +0800" channel="335">
     <title lang="zh">赛场直击2025年世界斯诺克西安大奖赛第三轮丁俊晖路易希斯科特(2)</title>
   </programme>
+  <programme start="20261218000000 +0800" stop="20261218001600 +0800" channel="336">
+    <title lang="zh">精彩呈现</title>
+  </programme>
+  <programme start="20261218001600 +0800" stop="20261218041600 +0800" channel="336">
+    <title lang="zh">非遗里的中国(1)1</title>
+  </programme>
+  <programme start="20261218041600 +0800" stop="20261218080200 +0800" channel="336">
+    <title lang="zh">非遗里的中国(1)2</title>
+  </programme>
+  <programme start="20261218080200 +0800" stop="20261218083200 +0800" channel="336">
+    <title lang="zh">味道</title>
+  </programme>
+  <programme start="20261218083200 +0800" stop="20261218091200 +0800" channel="336">
+    <title lang="zh">健康之路</title>
+  </programme>
+  <programme start="20261218091200 +0800" stop="20261218092800 +0800" channel="336">
+    <title lang="zh">9视频</title>
+  </programme>
+  <programme start="20261218092800 +0800" stop="20261218102800 +0800" channel="336">
+    <title lang="zh">解码科技史</title>
+  </programme>
+  <programme start="20261218102800 +0800" stop="20261218105800 +0800" channel="336">
+    <title lang="zh">文脉春秋</title>
+  </programme>
+  <programme start="20261218105800 +0800" stop="20261218114100 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261218114100 +0800" stop="20261218122100 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261218122100 +0800" stop="20261218135500 +0800" channel="336">
+    <title lang="zh">非遗里的中国(1)</title>
+  </programme>
+  <programme start="20261218135500 +0800" stop="20261218145500 +0800" channel="336">
+    <title lang="zh">解码科技史</title>
+  </programme>
+  <programme start="20261218145500 +0800" stop="20261218152500 +0800" channel="336">
+    <title lang="zh">文脉春秋</title>
+  </programme>
+  <programme start="20261218152500 +0800" stop="20261218160800 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261218160800 +0800" stop="20261218164800 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261218164800 +0800" stop="20261218182200 +0800" channel="336">
+    <title lang="zh">非遗里的中国(1)</title>
+  </programme>
+  <programme start="20261218182200 +0800" stop="20261218185200 +0800" channel="336">
+    <title lang="zh">味道</title>
+  </programme>
+  <programme start="20261218185200 +0800" stop="20261218193200 +0800" channel="336">
+    <title lang="zh">健康之路</title>
+  </programme>
+  <programme start="20261218193200 +0800" stop="20261218203400 +0800" channel="336">
+    <title lang="zh">考古公开课</title>
+  </programme>
+  <programme start="20261218203400 +0800" stop="20261218204900 +0800" channel="336">
+    <title lang="zh">9视频</title>
+  </programme>
+  <programme start="20261218204900 +0800" stop="20261218222300 +0800" channel="336">
+    <title lang="zh">非遗里的中国(2)</title>
+  </programme>
+  <programme start="20261218222300 +0800" stop="20261218225500 +0800" channel="336">
+    <title lang="zh">文脉春秋</title>
+  </programme>
+  <programme start="20261218225500 +0800" stop="20261218233500 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261218233500 +0800" stop="20261218235959 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261219000000 +0800" stop="20261219001720 +0800" channel="336">
+    <title lang="zh">精彩呈现</title>
+  </programme>
+  <programme start="20261219001720 +0800" stop="20261219080205 +0800" channel="336">
+    <title lang="zh">非遗里的中国(2)</title>
+  </programme>
+  <programme start="20261219080205 +0800" stop="20261219083205 +0800" channel="336">
+    <title lang="zh">味道</title>
+  </programme>
+  <programme start="20261219083205 +0800" stop="20261219091205 +0800" channel="336">
+    <title lang="zh">健康之路</title>
+  </programme>
+  <programme start="20261219091205 +0800" stop="20261219092835 +0800" channel="336">
+    <title lang="zh">9视频</title>
+  </programme>
+  <programme start="20261219092835 +0800" stop="20261219102835 +0800" channel="336">
+    <title lang="zh">考古公开课</title>
+  </programme>
+  <programme start="20261219102835 +0800" stop="20261219105835 +0800" channel="336">
+    <title lang="zh">文脉春秋</title>
+  </programme>
+  <programme start="20261219105835 +0800" stop="20261219114110 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261219114110 +0800" stop="20261219122110 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261219122110 +0800" stop="20261219135640 +0800" channel="336">
+    <title lang="zh">非遗里的中国(2)</title>
+  </programme>
+  <programme start="20261219135640 +0800" stop="20261219145640 +0800" channel="336">
+    <title lang="zh">考古公开课</title>
+  </programme>
+  <programme start="20261219145640 +0800" stop="20261219152640 +0800" channel="336">
+    <title lang="zh">文脉春秋</title>
+  </programme>
+  <programme start="20261219152640 +0800" stop="20261219160915 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261219160915 +0800" stop="20261219164915 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261219164915 +0800" stop="20261219182445 +0800" channel="336">
+    <title lang="zh">非遗里的中国(2)</title>
+  </programme>
+  <programme start="20261219182445 +0800" stop="20261219185445 +0800" channel="336">
+    <title lang="zh">味道</title>
+  </programme>
+  <programme start="20261219185445 +0800" stop="20261219193445 +0800" channel="336">
+    <title lang="zh">健康之路</title>
+  </programme>
+  <programme start="20261219193445 +0800" stop="20261219205115 +0800" channel="336">
+    <title lang="zh">科学动物园</title>
+  </programme>
+  <programme start="20261219205115 +0800" stop="20261219215115 +0800" channel="336">
+    <title lang="zh">澳门双行线(1)</title>
+  </programme>
+  <programme start="20261219215115 +0800" stop="20261219225115 +0800" channel="336">
+    <title lang="zh">澳门双行线(4)</title>
+  </programme>
+  <programme start="20261219225115 +0800" stop="20261219235115 +0800" channel="336">
+    <title lang="zh">澳门双行线(5)</title>
+  </programme>
+  <programme start="20261219235115 +0800" stop="20261219235900 +0800" channel="336">
+    <title lang="zh">文脉春秋</title>
+  </programme>
+  <programme start="20261220000000 +0800" stop="20261220002350 +0800" channel="336">
+    <title lang="zh">精彩呈现</title>
+  </programme>
+  <programme start="20261220002350 +0800" stop="20261220010350 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261220010350 +0800" stop="20261220080205 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261220080205 +0800" stop="20261220083205 +0800" channel="336">
+    <title lang="zh">味道</title>
+  </programme>
+  <programme start="20261220083205 +0800" stop="20261220091205 +0800" channel="336">
+    <title lang="zh">健康之路</title>
+  </programme>
+  <programme start="20261220091205 +0800" stop="20261220092835 +0800" channel="336">
+    <title lang="zh">9视频</title>
+  </programme>
+  <programme start="20261220092835 +0800" stop="20261220102835 +0800" channel="336">
+    <title lang="zh">科学动物园</title>
+  </programme>
+  <programme start="20261220102835 +0800" stop="20261220105835 +0800" channel="336">
+    <title lang="zh">文脉春秋</title>
+  </programme>
+  <programme start="20261220105835 +0800" stop="20261220114110 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261220114110 +0800" stop="20261220122110 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261220122110 +0800" stop="20261220132110 +0800" channel="336">
+    <title lang="zh">澳门双行线(1)</title>
+  </programme>
+  <programme start="20261220132110 +0800" stop="20261220142240 +0800" channel="336">
+    <title lang="zh">澳门双行线(4)</title>
+  </programme>
+  <programme start="20261220142240 +0800" stop="20261220152240 +0800" channel="336">
+    <title lang="zh">科学动物园</title>
+  </programme>
+  <programme start="20261220152240 +0800" stop="20261220155240 +0800" channel="336">
+    <title lang="zh">文脉春秋</title>
+  </programme>
+  <programme start="20261220155240 +0800" stop="20261220163515 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261220163515 +0800" stop="20261220171515 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261220171515 +0800" stop="20261220181645 +0800" channel="336">
+    <title lang="zh">澳门双行线(5)</title>
+  </programme>
+  <programme start="20261220181645 +0800" stop="20261220184645 +0800" channel="336">
+    <title lang="zh">味道</title>
+  </programme>
+  <programme start="20261220184645 +0800" stop="20261220192645 +0800" channel="336">
+    <title lang="zh">健康之路</title>
+  </programme>
+  <programme start="20261220192645 +0800" stop="20261220204310 +0800" channel="336">
+    <title lang="zh">花开中国广东广州篇</title>
+  </programme>
+  <programme start="20261220204310 +0800" stop="20261220214310 +0800" channel="336">
+    <title lang="zh">澳门双行线(6)</title>
+  </programme>
+  <programme start="20261220214310 +0800" stop="20261220224310 +0800" channel="336">
+    <title lang="zh">澳门双行线(7)</title>
+  </programme>
+  <programme start="20261220224310 +0800" stop="20261220234310 +0800" channel="336">
+    <title lang="zh">澳门双行线(8)</title>
+  </programme>
+  <programme start="20261220234310 +0800" stop="20261220235900 +0800" channel="336">
+    <title lang="zh">文脉春秋</title>
+  </programme>
+  <programme start="20261221000000 +0800" stop="20261221001500 +0800" channel="336">
+    <title lang="zh">精彩呈现</title>
+  </programme>
+  <programme start="20261221001500 +0800" stop="20261221005500 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261221005500 +0800" stop="20261221013500 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261221013500 +0800" stop="20261221053500 +0800" channel="336">
+    <title lang="zh">水木润生命百年竞芳华(1)</title>
+  </programme>
+  <programme start="20261221053500 +0800" stop="20261221080200 +0800" channel="336">
+    <title lang="zh">水木润生命百年竞芳华(2)</title>
+  </programme>
+  <programme start="20261221080200 +0800" stop="20261221083200 +0800" channel="336">
+    <title lang="zh">味道</title>
+  </programme>
+  <programme start="20261221083200 +0800" stop="20261221091200 +0800" channel="336">
+    <title lang="zh">健康之路</title>
+  </programme>
+  <programme start="20261221091200 +0800" stop="20261221092800 +0800" channel="336">
+    <title lang="zh">9视频</title>
+  </programme>
+  <programme start="20261221092800 +0800" stop="20261221102800 +0800" channel="336">
+    <title lang="zh">花开中国广东广州篇</title>
+  </programme>
+  <programme start="20261221102800 +0800" stop="20261221105800 +0800" channel="336">
+    <title lang="zh">文脉春秋</title>
+  </programme>
+  <programme start="20261221105800 +0800" stop="20261221114100 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261221114100 +0800" stop="20261221122100 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261221122100 +0800" stop="20261221132100 +0800" channel="336">
+    <title lang="zh">澳门双行线(6)</title>
+  </programme>
+  <programme start="20261221132100 +0800" stop="20261221142200 +0800" channel="336">
+    <title lang="zh">澳门双行线(7)</title>
+  </programme>
+  <programme start="20261221142200 +0800" stop="20261221152200 +0800" channel="336">
+    <title lang="zh">花开中国广东广州篇</title>
+  </programme>
+  <programme start="20261221152200 +0800" stop="20261221155200 +0800" channel="336">
+    <title lang="zh">文脉春秋</title>
+  </programme>
+  <programme start="20261221155200 +0800" stop="20261221163500 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261221163500 +0800" stop="20261221171500 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261221171500 +0800" stop="20261221181600 +0800" channel="336">
+    <title lang="zh">澳门双行线(8)</title>
+  </programme>
+  <programme start="20261221181600 +0800" stop="20261221184600 +0800" channel="336">
+    <title lang="zh">味道</title>
+  </programme>
+  <programme start="20261221184600 +0800" stop="20261221192600 +0800" channel="336">
+    <title lang="zh">健康之路</title>
+  </programme>
+  <programme start="20261221192600 +0800" stop="20261221201300 +0800" channel="336">
+    <title lang="zh">开讲啦</title>
+  </programme>
+  <programme start="20261221201300 +0800" stop="20261221202600 +0800" channel="336">
+    <title lang="zh">科技无极限</title>
+  </programme>
+  <programme start="20261221202600 +0800" stop="20261221220100 +0800" channel="336">
+    <title lang="zh">非遗里的中国(3)</title>
+  </programme>
+  <programme start="20261221220100 +0800" stop="20261221223400 +0800" channel="336">
+    <title lang="zh">文脉春秋</title>
+  </programme>
+  <programme start="20261221223400 +0800" stop="20261221231400 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261221231400 +0800" stop="20261221235400 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261221235400 +0800" stop="20261221235959 +0800" channel="336">
+    <title lang="zh">科技无极限</title>
+  </programme>
+  <programme start="20261222000000 +0800" stop="20261222000900 +0800" channel="336">
+    <title lang="zh">精彩呈现</title>
+  </programme>
+  <programme start="20261222000900 +0800" stop="20261222040900 +0800" channel="336">
+    <title lang="zh">非遗里的中国(3)1</title>
+  </programme>
+  <programme start="20261222040900 +0800" stop="20261222080200 +0800" channel="336">
+    <title lang="zh">非遗里的中国(3)2</title>
+  </programme>
+  <programme start="20261222080200 +0800" stop="20261222083200 +0800" channel="336">
+    <title lang="zh">味道</title>
+  </programme>
+  <programme start="20261222083200 +0800" stop="20261222091200 +0800" channel="336">
+    <title lang="zh">健康之路</title>
+  </programme>
+  <programme start="20261222091200 +0800" stop="20261222092700 +0800" channel="336">
+    <title lang="zh">科技无极限</title>
+  </programme>
+  <programme start="20261222092700 +0800" stop="20261222101200 +0800" channel="336">
+    <title lang="zh">开讲啦</title>
+  </programme>
+  <programme start="20261222101200 +0800" stop="20261222104200 +0800" channel="336">
+    <title lang="zh">文脉春秋</title>
+  </programme>
+  <programme start="20261222104200 +0800" stop="20261222112400 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261222112400 +0800" stop="20261222120400 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261222120400 +0800" stop="20261222123400 +0800" channel="336">
+    <title lang="zh">味道</title>
+  </programme>
+  <programme start="20261222123400 +0800" stop="20261222141100 +0800" channel="336">
+    <title lang="zh">非遗里的中国(3)</title>
+  </programme>
+  <programme start="20261222141100 +0800" stop="20261222145600 +0800" channel="336">
+    <title lang="zh">开讲啦</title>
+  </programme>
+  <programme start="20261222145600 +0800" stop="20261222152600 +0800" channel="336">
+    <title lang="zh">文脉春秋</title>
+  </programme>
+  <programme start="20261222152600 +0800" stop="20261222160800 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261222160800 +0800" stop="20261222164800 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261222164800 +0800" stop="20261222182500 +0800" channel="336">
+    <title lang="zh">非遗里的中国(3)</title>
+  </programme>
+  <programme start="20261222182500 +0800" stop="20261222185500 +0800" channel="336">
+    <title lang="zh">味道</title>
+  </programme>
+  <programme start="20261222185500 +0800" stop="20261222193500 +0800" channel="336">
+    <title lang="zh">健康之路</title>
+  </programme>
+  <programme start="20261222193500 +0800" stop="20261222202300 +0800" channel="336">
+    <title lang="zh">开讲啦</title>
+  </programme>
+  <programme start="20261222202300 +0800" stop="20261222203800 +0800" channel="336">
+    <title lang="zh">9视频</title>
+  </programme>
+  <programme start="20261222203800 +0800" stop="20261222221200 +0800" channel="336">
+    <title lang="zh">非遗里的中国(4)</title>
+  </programme>
+  <programme start="20261222221200 +0800" stop="20261222224500 +0800" channel="336">
+    <title lang="zh">文脉春秋</title>
+  </programme>
+  <programme start="20261222224500 +0800" stop="20261222232500 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261222232500 +0800" stop="20261222235959 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261223000000 +0800" stop="20261223000500 +0800" channel="336">
+    <title lang="zh">精彩呈现</title>
+  </programme>
+  <programme start="20261223000500 +0800" stop="20261223002100 +0800" channel="336">
+    <title lang="zh">9视频</title>
+  </programme>
+  <programme start="20261223002100 +0800" stop="20261223042100 +0800" channel="336">
+    <title lang="zh">非遗里的中国(4)1</title>
+  </programme>
+  <programme start="20261223042100 +0800" stop="20261223080200 +0800" channel="336">
+    <title lang="zh">非遗里的中国(4)2</title>
+  </programme>
+  <programme start="20261223080200 +0800" stop="20261223083200 +0800" channel="336">
+    <title lang="zh">味道</title>
+  </programme>
+  <programme start="20261223083200 +0800" stop="20261223091200 +0800" channel="336">
+    <title lang="zh">健康之路</title>
+  </programme>
+  <programme start="20261223091200 +0800" stop="20261223092800 +0800" channel="336">
+    <title lang="zh">9视频</title>
+  </programme>
+  <programme start="20261223092800 +0800" stop="20261223101300 +0800" channel="336">
+    <title lang="zh">开讲啦</title>
+  </programme>
+  <programme start="20261223101300 +0800" stop="20261223104300 +0800" channel="336">
+    <title lang="zh">文脉春秋</title>
+  </programme>
+  <programme start="20261223104300 +0800" stop="20261223112600 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261223112600 +0800" stop="20261223120600 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261223120600 +0800" stop="20261223123600 +0800" channel="336">
+    <title lang="zh">味道</title>
+  </programme>
+  <programme start="20261223123600 +0800" stop="20261223141100 +0800" channel="336">
+    <title lang="zh">非遗里的中国(4)</title>
+  </programme>
+  <programme start="20261223141100 +0800" stop="20261223145600 +0800" channel="336">
+    <title lang="zh">开讲啦</title>
+  </programme>
+  <programme start="20261223145600 +0800" stop="20261223152600 +0800" channel="336">
+    <title lang="zh">文脉春秋</title>
+  </programme>
+  <programme start="20261223152600 +0800" stop="20261223160900 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261223160900 +0800" stop="20261223164900 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261223164900 +0800" stop="20261223182500 +0800" channel="336">
+    <title lang="zh">非遗里的中国(4)</title>
+  </programme>
+  <programme start="20261223182500 +0800" stop="20261223185500 +0800" channel="336">
+    <title lang="zh">味道</title>
+  </programme>
+  <programme start="20261223185500 +0800" stop="20261223193500 +0800" channel="336">
+    <title lang="zh">健康之路</title>
+  </programme>
+  <programme start="20261223193500 +0800" stop="20261223202200 +0800" channel="336">
+    <title lang="zh">开讲啦</title>
+  </programme>
+  <programme start="20261223202200 +0800" stop="20261223203700 +0800" channel="336">
+    <title lang="zh">9视频</title>
+  </programme>
+  <programme start="20261223203700 +0800" stop="20261223221200 +0800" channel="336">
+    <title lang="zh">非遗里的中国(5)</title>
+  </programme>
+  <programme start="20261223221200 +0800" stop="20261223224500 +0800" channel="336">
+    <title lang="zh">文脉春秋</title>
+  </programme>
+  <programme start="20261223224500 +0800" stop="20261223232500 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261223232500 +0800" stop="20261223235959 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261224000000 +0800" stop="20261224000500 +0800" channel="336">
+    <title lang="zh">精彩呈现</title>
+  </programme>
+  <programme start="20261224000500 +0800" stop="20261224002200 +0800" channel="336">
+    <title lang="zh">9视频</title>
+  </programme>
+  <programme start="20261224002200 +0800" stop="20261224042200 +0800" channel="336">
+    <title lang="zh">非遗里的中国(5)1</title>
+  </programme>
+  <programme start="20261224042200 +0800" stop="20261224080200 +0800" channel="336">
+    <title lang="zh">非遗里的中国(5)2</title>
+  </programme>
+  <programme start="20261224080200 +0800" stop="20261224083200 +0800" channel="336">
+    <title lang="zh">味道</title>
+  </programme>
+  <programme start="20261224083200 +0800" stop="20261224091200 +0800" channel="336">
+    <title lang="zh">健康之路</title>
+  </programme>
+  <programme start="20261224091200 +0800" stop="20261224092800 +0800" channel="336">
+    <title lang="zh">9视频</title>
+  </programme>
+  <programme start="20261224092800 +0800" stop="20261224101300 +0800" channel="336">
+    <title lang="zh">开讲啦</title>
+  </programme>
+  <programme start="20261224101300 +0800" stop="20261224104300 +0800" channel="336">
+    <title lang="zh">文脉春秋</title>
+  </programme>
+  <programme start="20261224104300 +0800" stop="20261224112600 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261224112600 +0800" stop="20261224120600 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261224120600 +0800" stop="20261224123600 +0800" channel="336">
+    <title lang="zh">味道</title>
+  </programme>
+  <programme start="20261224123600 +0800" stop="20261224141200 +0800" channel="336">
+    <title lang="zh">非遗里的中国(5)</title>
+  </programme>
+  <programme start="20261224141200 +0800" stop="20261224145700 +0800" channel="336">
+    <title lang="zh">开讲啦</title>
+  </programme>
+  <programme start="20261224145700 +0800" stop="20261224152700 +0800" channel="336">
+    <title lang="zh">文脉春秋</title>
+  </programme>
+  <programme start="20261224152700 +0800" stop="20261224161000 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261224161000 +0800" stop="20261224165000 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261224165000 +0800" stop="20261224182700 +0800" channel="336">
+    <title lang="zh">非遗里的中国(5)</title>
+  </programme>
+  <programme start="20261224182700 +0800" stop="20261224185700 +0800" channel="336">
+    <title lang="zh">味道</title>
+  </programme>
+  <programme start="20261224185700 +0800" stop="20261224193700 +0800" channel="336">
+    <title lang="zh">健康之路</title>
+  </programme>
+  <programme start="20261224193700 +0800" stop="20261224203900 +0800" channel="336">
+    <title lang="zh">解码科技史</title>
+  </programme>
+  <programme start="20261224203900 +0800" stop="20261224205400 +0800" channel="336">
+    <title lang="zh">9视频</title>
+  </programme>
+  <programme start="20261224205400 +0800" stop="20261224222700 +0800" channel="336">
+    <title lang="zh">非遗里的中国(6)</title>
+  </programme>
+  <programme start="20261224222700 +0800" stop="20261224230000 +0800" channel="336">
+    <title lang="zh">文脉春秋</title>
+  </programme>
+  <programme start="20261224230000 +0800" stop="20261224234000 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
+  <programme start="20261224234000 +0800" stop="20261224235959 +0800" channel="336">
+    <title lang="zh">百家讲坛</title>
+  </programme>
   <programme start="20261218000000 +0800" stop="20261218001800 +0800" channel="337">
     <title lang="zh">精彩呈现</title>
   </programme>
@@ -152752,6 +153304,182 @@
   </programme>
   <programme start="20261225163500 +0800" stop="20261225180600 +0800" channel="央视台球">
     <title lang="zh">2023世界斯诺克巡回赛国际锦标赛</title>
+  </programme>
+  <programme start="20261223182500 +0800" stop="20261223185500 +0800" channel="央视文化精品">
+    <title lang="zh">味道</title>
+    <desc lang="zh">《味道》是中央广播电视总台央视科教频道（CCTV-10）打造的大型美食文化探索类全媒体品牌栏目。节目运用'美食+'思维，由主持人与美食专家组成'味道调查团'，深入全国各地及海外，以悬念任务形式探寻地道美食与风俗文化。内容涵盖节日特辑、地域风味等，旨在品鉴美食文化，留住乡愁记忆，展现中国美食生态与美好生活。</desc>
+  </programme>
+  <programme start="20261223185500 +0800" stop="20261223193500 +0800" channel="央视文化精品">
+    <title lang="zh">健康之路</title>
+    <desc lang="zh">《健康之路》是中央电视台唯一一档以关注大众身心、保健意识，倡导健康生活为主旨的直播栏目。开办至今，凭借鲜明的节目定位、权威的专家讲解、及时的现场解答，栏目在在医学界也引发轰动，节目内容成为医生间相互学习切磋的话题。《健康之路》以演播室为主，每次围绕有关卫生与健康的一个主题请国内一流的医学专家到演播室，做嘉宾主持直接回答观众的问题。演播室设有9部热线电话，由主治医师以上的专家接听，这样每一个咨询者的问题虽然不一定能在屏幕上马上获得答案，却能通过热线得到答复。作为一个专栏，直播版每周五次，每次50分钟，完全采用直播形式，在我国电视史上尚属首次。《健康之路》进入CCTV-10之后，栏目已经不是直播节目，栏目 《健康之路》已经缩短为30分钟，但是，该栏目主要是关注健康与社会生活的方方面面。不定期邀请一些嘉宾到演播室来教观众如何解决健康问题。节目口号： 把握健康，拥有未来</desc>
+  </programme>
+  <programme start="20261223193500 +0800" stop="20261223202200 +0800" channel="央视文化精品">
+    <title lang="zh">开讲啦</title>
+    <desc lang="zh">《开讲啦》是央视的青年公开课节目，邀请各行业名人分享人生故事。节目传递了积极向上的价值观。</desc>
+  </programme>
+  <programme start="20261223202200 +0800" stop="20261223203700 +0800" channel="央视文化精品">
+    <title lang="zh">9视频</title>
+    <desc lang="zh">《9视频》是CCTV-9纪录频道打造的短视频纪录片品牌。节目时长精炼，节奏明快，选取极具趣味性或知识性的微观题材，以轻量化、碎片化的方式呈现大千世界的精彩瞬间，适应新媒体时代的观看习惯，让观众随时随地享受纪录片的魅力。</desc>
+  </programme>
+  <programme start="20261223203700 +0800" stop="20261223221200 +0800" channel="央视文化精品">
+    <title lang="zh">非遗里的中国Ⅲ(5)</title>
+  </programme>
+  <programme start="20261223221200 +0800" stop="20261223224500 +0800" channel="央视文化精品">
+    <title lang="zh">文脉春秋</title>
+    <desc lang="zh">《文脉春秋》聚焦20多个各具特色的中国国家历史文化名城，以人物为线、名城为体、文脉为魂，感受中华文明的悠久历史与人文底蕴。以中华五千年的历史地理变化为背景，以历史文化名城为单位，通过虚拟数字技术和现实世界视觉相结合的方式，描绘城市发展的文脉印记，展现新时代的万千气象，用观一城文脉、知古今春秋的崭新视角对“何以中国”“中华民族何以伟大”“中华文明何以不朽”作出回答。</desc>
+  </programme>
+  <programme start="20261223224500 +0800" stop="20261223232500 +0800" channel="央视文化精品">
+    <title lang="zh">百家讲坛</title>
+    <desc lang="zh">《百家讲坛》是央视推出的学术讲座节目，邀请专家学者讲解历史文学知识。节目将学术成果通俗化，深受观众喜爱。</desc>
+  </programme>
+  <programme start="20261223232500 +0800" stop="20261224000500 +0800" channel="央视文化精品">
+    <title lang="zh">百家讲坛</title>
+    <desc lang="zh">《百家讲坛》是央视推出的学术讲座节目，邀请专家学者讲解历史文学知识。节目将学术成果通俗化，深受观众喜爱。</desc>
+  </programme>
+  <programme start="20261224000500 +0800" stop="20261224002200 +0800" channel="央视文化精品">
+    <title lang="zh">9视频</title>
+    <desc lang="zh">《9视频》是CCTV-9纪录频道打造的短视频纪录片品牌。节目时长精炼，节奏明快，选取极具趣味性或知识性的微观题材，以轻量化、碎片化的方式呈现大千世界的精彩瞬间，适应新媒体时代的观看习惯，让观众随时随地享受纪录片的魅力。</desc>
+  </programme>
+  <programme start="20261224002200 +0800" stop="20261224080200 +0800" channel="央视文化精品">
+    <title lang="zh">非遗里的中国Ⅲ(5)</title>
+  </programme>
+  <programme start="20261224080200 +0800" stop="20261224083200 +0800" channel="央视文化精品">
+    <title lang="zh">味道</title>
+    <desc lang="zh">《味道》是中央广播电视总台央视科教频道（CCTV-10）打造的大型美食文化探索类全媒体品牌栏目。节目运用'美食+'思维，由主持人与美食专家组成'味道调查团'，深入全国各地及海外，以悬念任务形式探寻地道美食与风俗文化。内容涵盖节日特辑、地域风味等，旨在品鉴美食文化，留住乡愁记忆，展现中国美食生态与美好生活。</desc>
+  </programme>
+  <programme start="20261224083200 +0800" stop="20261224091200 +0800" channel="央视文化精品">
+    <title lang="zh">健康之路</title>
+    <desc lang="zh">《健康之路》是中央电视台唯一一档以关注大众身心、保健意识，倡导健康生活为主旨的直播栏目。开办至今，凭借鲜明的节目定位、权威的专家讲解、及时的现场解答，栏目在在医学界也引发轰动，节目内容成为医生间相互学习切磋的话题。《健康之路》以演播室为主，每次围绕有关卫生与健康的一个主题请国内一流的医学专家到演播室，做嘉宾主持直接回答观众的问题。演播室设有9部热线电话，由主治医师以上的专家接听，这样每一个咨询者的问题虽然不一定能在屏幕上马上获得答案，却能通过热线得到答复。作为一个专栏，直播版每周五次，每次50分钟，完全采用直播形式，在我国电视史上尚属首次。《健康之路》进入CCTV-10之后，栏目已经不是直播节目，栏目 《健康之路》已经缩短为30分钟，但是，该栏目主要是关注健康与社会生活的方方面面。不定期邀请一些嘉宾到演播室来教观众如何解决健康问题。节目口号： 把握健康，拥有未来</desc>
+  </programme>
+  <programme start="20261224091200 +0800" stop="20261224092800 +0800" channel="央视文化精品">
+    <title lang="zh">9视频</title>
+    <desc lang="zh">《9视频》是CCTV-9纪录频道打造的短视频纪录片品牌。节目时长精炼，节奏明快，选取极具趣味性或知识性的微观题材，以轻量化、碎片化的方式呈现大千世界的精彩瞬间，适应新媒体时代的观看习惯，让观众随时随地享受纪录片的魅力。</desc>
+  </programme>
+  <programme start="20261224092800 +0800" stop="20261224101300 +0800" channel="央视文化精品">
+    <title lang="zh">开讲啦</title>
+    <desc lang="zh">《开讲啦》是央视的青年公开课节目，邀请各行业名人分享人生故事。节目传递了积极向上的价值观。</desc>
+  </programme>
+  <programme start="20261224101300 +0800" stop="20261224104300 +0800" channel="央视文化精品">
+    <title lang="zh">文脉春秋</title>
+    <desc lang="zh">《文脉春秋》聚焦20多个各具特色的中国国家历史文化名城，以人物为线、名城为体、文脉为魂，感受中华文明的悠久历史与人文底蕴。以中华五千年的历史地理变化为背景，以历史文化名城为单位，通过虚拟数字技术和现实世界视觉相结合的方式，描绘城市发展的文脉印记，展现新时代的万千气象，用观一城文脉、知古今春秋的崭新视角对“何以中国”“中华民族何以伟大”“中华文明何以不朽”作出回答。</desc>
+  </programme>
+  <programme start="20261224104300 +0800" stop="20261224112600 +0800" channel="央视文化精品">
+    <title lang="zh">百家讲坛</title>
+    <desc lang="zh">《百家讲坛》是央视推出的学术讲座节目，邀请专家学者讲解历史文学知识。节目将学术成果通俗化，深受观众喜爱。</desc>
+  </programme>
+  <programme start="20261224112600 +0800" stop="20261224120600 +0800" channel="央视文化精品">
+    <title lang="zh">百家讲坛</title>
+    <desc lang="zh">《百家讲坛》是央视推出的学术讲座节目，邀请专家学者讲解历史文学知识。节目将学术成果通俗化，深受观众喜爱。</desc>
+  </programme>
+  <programme start="20261224120600 +0800" stop="20261224123600 +0800" channel="央视文化精品">
+    <title lang="zh">味道</title>
+    <desc lang="zh">《味道》是中央广播电视总台央视科教频道（CCTV-10）打造的大型美食文化探索类全媒体品牌栏目。节目运用'美食+'思维，由主持人与美食专家组成'味道调查团'，深入全国各地及海外，以悬念任务形式探寻地道美食与风俗文化。内容涵盖节日特辑、地域风味等，旨在品鉴美食文化，留住乡愁记忆，展现中国美食生态与美好生活。</desc>
+  </programme>
+  <programme start="20261224123600 +0800" stop="20261224141200 +0800" channel="央视文化精品">
+    <title lang="zh">非遗里的中国Ⅲ(5)</title>
+  </programme>
+  <programme start="20261224141200 +0800" stop="20261224145700 +0800" channel="央视文化精品">
+    <title lang="zh">开讲啦</title>
+    <desc lang="zh">《开讲啦》是央视的青年公开课节目，邀请各行业名人分享人生故事。节目传递了积极向上的价值观。</desc>
+  </programme>
+  <programme start="20261224145700 +0800" stop="20261224152700 +0800" channel="央视文化精品">
+    <title lang="zh">文脉春秋</title>
+    <desc lang="zh">《文脉春秋》聚焦20多个各具特色的中国国家历史文化名城，以人物为线、名城为体、文脉为魂，感受中华文明的悠久历史与人文底蕴。以中华五千年的历史地理变化为背景，以历史文化名城为单位，通过虚拟数字技术和现实世界视觉相结合的方式，描绘城市发展的文脉印记，展现新时代的万千气象，用观一城文脉、知古今春秋的崭新视角对“何以中国”“中华民族何以伟大”“中华文明何以不朽”作出回答。</desc>
+  </programme>
+  <programme start="20261224152700 +0800" stop="20261224161000 +0800" channel="央视文化精品">
+    <title lang="zh">百家讲坛</title>
+    <desc lang="zh">《百家讲坛》是央视推出的学术讲座节目，邀请专家学者讲解历史文学知识。节目将学术成果通俗化，深受观众喜爱。</desc>
+  </programme>
+  <programme start="20261224161000 +0800" stop="20261224165000 +0800" channel="央视文化精品">
+    <title lang="zh">百家讲坛</title>
+    <desc lang="zh">《百家讲坛》是央视推出的学术讲座节目，邀请专家学者讲解历史文学知识。节目将学术成果通俗化，深受观众喜爱。</desc>
+  </programme>
+  <programme start="20261224165000 +0800" stop="20261224182700 +0800" channel="央视文化精品">
+    <title lang="zh">非遗里的中国Ⅲ(5)</title>
+  </programme>
+  <programme start="20261224182700 +0800" stop="20261224185700 +0800" channel="央视文化精品">
+    <title lang="zh">味道</title>
+    <desc lang="zh">《味道》是中央广播电视总台央视科教频道（CCTV-10）打造的大型美食文化探索类全媒体品牌栏目。节目运用'美食+'思维，由主持人与美食专家组成'味道调查团'，深入全国各地及海外，以悬念任务形式探寻地道美食与风俗文化。内容涵盖节日特辑、地域风味等，旨在品鉴美食文化，留住乡愁记忆，展现中国美食生态与美好生活。</desc>
+  </programme>
+  <programme start="20261224185700 +0800" stop="20261224193700 +0800" channel="央视文化精品">
+    <title lang="zh">健康之路</title>
+    <desc lang="zh">《健康之路》是中央电视台唯一一档以关注大众身心、保健意识，倡导健康生活为主旨的直播栏目。开办至今，凭借鲜明的节目定位、权威的专家讲解、及时的现场解答，栏目在在医学界也引发轰动，节目内容成为医生间相互学习切磋的话题。《健康之路》以演播室为主，每次围绕有关卫生与健康的一个主题请国内一流的医学专家到演播室，做嘉宾主持直接回答观众的问题。演播室设有9部热线电话，由主治医师以上的专家接听，这样每一个咨询者的问题虽然不一定能在屏幕上马上获得答案，却能通过热线得到答复。作为一个专栏，直播版每周五次，每次50分钟，完全采用直播形式，在我国电视史上尚属首次。《健康之路》进入CCTV-10之后，栏目已经不是直播节目，栏目 《健康之路》已经缩短为30分钟，但是，该栏目主要是关注健康与社会生活的方方面面。不定期邀请一些嘉宾到演播室来教观众如何解决健康问题。节目口号： 把握健康，拥有未来</desc>
+  </programme>
+  <programme start="20261224193700 +0800" stop="20261224203900 +0800" channel="央视文化精品">
+    <title lang="zh">解码科技史</title>
+    <desc lang="zh">让躺在教科书中的历史活起来。顾名思义，这档节目将讲述人类科技发展史的故事，这也是目前国内唯一一档以科技史为主体内容的科学节目。主创团队汇聚了国内科学技术史专家，科技节目制作精英，大众传播专家等。</desc>
+  </programme>
+  <programme start="20261224203900 +0800" stop="20261224205400 +0800" channel="央视文化精品">
+    <title lang="zh">9视频</title>
+    <desc lang="zh">《9视频》是CCTV-9纪录频道打造的短视频纪录片品牌。节目时长精炼，节奏明快，选取极具趣味性或知识性的微观题材，以轻量化、碎片化的方式呈现大千世界的精彩瞬间，适应新媒体时代的观看习惯，让观众随时随地享受纪录片的魅力。</desc>
+  </programme>
+  <programme start="20261224205400 +0800" stop="20261224222700 +0800" channel="央视文化精品">
+    <title lang="zh">非遗里的中国Ⅲ(6)</title>
+  </programme>
+  <programme start="20261224222700 +0800" stop="20261224230000 +0800" channel="央视文化精品">
+    <title lang="zh">文脉春秋</title>
+    <desc lang="zh">《文脉春秋》聚焦20多个各具特色的中国国家历史文化名城，以人物为线、名城为体、文脉为魂，感受中华文明的悠久历史与人文底蕴。以中华五千年的历史地理变化为背景，以历史文化名城为单位，通过虚拟数字技术和现实世界视觉相结合的方式，描绘城市发展的文脉印记，展现新时代的万千气象，用观一城文脉、知古今春秋的崭新视角对“何以中国”“中华民族何以伟大”“中华文明何以不朽”作出回答。</desc>
+  </programme>
+  <programme start="20261224230000 +0800" stop="20261224234000 +0800" channel="央视文化精品">
+    <title lang="zh">百家讲坛</title>
+    <desc lang="zh">《百家讲坛》是央视推出的学术讲座节目，邀请专家学者讲解历史文学知识。节目将学术成果通俗化，深受观众喜爱。</desc>
+  </programme>
+  <programme start="20261224234000 +0800" stop="20261225002200 +0800" channel="央视文化精品">
+    <title lang="zh">百家讲坛</title>
+    <desc lang="zh">《百家讲坛》是央视推出的学术讲座节目，邀请专家学者讲解历史文学知识。节目将学术成果通俗化，深受观众喜爱。</desc>
+  </programme>
+  <programme start="20261225002200 +0800" stop="20261225080200 +0800" channel="央视文化精品">
+    <title lang="zh">非遗里的中国Ⅲ(6)</title>
+  </programme>
+  <programme start="20261225080200 +0800" stop="20261225083200 +0800" channel="央视文化精品">
+    <title lang="zh">味道</title>
+    <desc lang="zh">《味道》是中央广播电视总台央视科教频道（CCTV-10）打造的大型美食文化探索类全媒体品牌栏目。节目运用'美食+'思维，由主持人与美食专家组成'味道调查团'，深入全国各地及海外，以悬念任务形式探寻地道美食与风俗文化。内容涵盖节日特辑、地域风味等，旨在品鉴美食文化，留住乡愁记忆，展现中国美食生态与美好生活。</desc>
+  </programme>
+  <programme start="20261225083200 +0800" stop="20261225091200 +0800" channel="央视文化精品">
+    <title lang="zh">健康之路</title>
+    <desc lang="zh">《健康之路》是中央电视台唯一一档以关注大众身心、保健意识，倡导健康生活为主旨的直播栏目。开办至今，凭借鲜明的节目定位、权威的专家讲解、及时的现场解答，栏目在在医学界也引发轰动，节目内容成为医生间相互学习切磋的话题。《健康之路》以演播室为主，每次围绕有关卫生与健康的一个主题请国内一流的医学专家到演播室，做嘉宾主持直接回答观众的问题。演播室设有9部热线电话，由主治医师以上的专家接听，这样每一个咨询者的问题虽然不一定能在屏幕上马上获得答案，却能通过热线得到答复。作为一个专栏，直播版每周五次，每次50分钟，完全采用直播形式，在我国电视史上尚属首次。《健康之路》进入CCTV-10之后，栏目已经不是直播节目，栏目 《健康之路》已经缩短为30分钟，但是，该栏目主要是关注健康与社会生活的方方面面。不定期邀请一些嘉宾到演播室来教观众如何解决健康问题。节目口号： 把握健康，拥有未来</desc>
+  </programme>
+  <programme start="20261225091200 +0800" stop="20261225092800 +0800" channel="央视文化精品">
+    <title lang="zh">9视频</title>
+    <desc lang="zh">《9视频》是CCTV-9纪录频道打造的短视频纪录片品牌。节目时长精炼，节奏明快，选取极具趣味性或知识性的微观题材，以轻量化、碎片化的方式呈现大千世界的精彩瞬间，适应新媒体时代的观看习惯，让观众随时随地享受纪录片的魅力。</desc>
+  </programme>
+  <programme start="20261225092800 +0800" stop="20261225102800 +0800" channel="央视文化精品">
+    <title lang="zh">解码科技史</title>
+    <desc lang="zh">让躺在教科书中的历史活起来。顾名思义，这档节目将讲述人类科技发展史的故事，这也是目前国内唯一一档以科技史为主体内容的科学节目。主创团队汇聚了国内科学技术史专家，科技节目制作精英，大众传播专家等。</desc>
+  </programme>
+  <programme start="20261225102800 +0800" stop="20261225105800 +0800" channel="央视文化精品">
+    <title lang="zh">文脉春秋</title>
+    <desc lang="zh">《文脉春秋》聚焦20多个各具特色的中国国家历史文化名城，以人物为线、名城为体、文脉为魂，感受中华文明的悠久历史与人文底蕴。以中华五千年的历史地理变化为背景，以历史文化名城为单位，通过虚拟数字技术和现实世界视觉相结合的方式，描绘城市发展的文脉印记，展现新时代的万千气象，用观一城文脉、知古今春秋的崭新视角对“何以中国”“中华民族何以伟大”“中华文明何以不朽”作出回答。</desc>
+  </programme>
+  <programme start="20261225105800 +0800" stop="20261225114100 +0800" channel="央视文化精品">
+    <title lang="zh">百家讲坛</title>
+    <desc lang="zh">《百家讲坛》是央视推出的学术讲座节目，邀请专家学者讲解历史文学知识。节目将学术成果通俗化，深受观众喜爱。</desc>
+  </programme>
+  <programme start="20261225114100 +0800" stop="20261225122100 +0800" channel="央视文化精品">
+    <title lang="zh">百家讲坛</title>
+    <desc lang="zh">《百家讲坛》是央视推出的学术讲座节目，邀请专家学者讲解历史文学知识。节目将学术成果通俗化，深受观众喜爱。</desc>
+  </programme>
+  <programme start="20261225122100 +0800" stop="20261225135500 +0800" channel="央视文化精品">
+    <title lang="zh">非遗里的中国Ⅲ(6)</title>
+  </programme>
+  <programme start="20261225135500 +0800" stop="20261225145500 +0800" channel="央视文化精品">
+    <title lang="zh">解码科技史</title>
+    <desc lang="zh">让躺在教科书中的历史活起来。顾名思义，这档节目将讲述人类科技发展史的故事，这也是目前国内唯一一档以科技史为主体内容的科学节目。主创团队汇聚了国内科学技术史专家，科技节目制作精英，大众传播专家等。</desc>
+  </programme>
+  <programme start="20261225145500 +0800" stop="20261225152500 +0800" channel="央视文化精品">
+    <title lang="zh">文脉春秋</title>
+    <desc lang="zh">《文脉春秋》聚焦20多个各具特色的中国国家历史文化名城，以人物为线、名城为体、文脉为魂，感受中华文明的悠久历史与人文底蕴。以中华五千年的历史地理变化为背景，以历史文化名城为单位，通过虚拟数字技术和现实世界视觉相结合的方式，描绘城市发展的文脉印记，展现新时代的万千气象，用观一城文脉、知古今春秋的崭新视角对“何以中国”“中华民族何以伟大”“中华文明何以不朽”作出回答。</desc>
+  </programme>
+  <programme start="20261225152500 +0800" stop="20261225160800 +0800" channel="央视文化精品">
+    <title lang="zh">百家讲坛</title>
+    <desc lang="zh">《百家讲坛》是央视推出的学术讲座节目，邀请专家学者讲解历史文学知识。节目将学术成果通俗化，深受观众喜爱。</desc>
+  </programme>
+  <programme start="20261225160800 +0800" stop="20261225164800 +0800" channel="央视文化精品">
+    <title lang="zh">百家讲坛</title>
+    <desc lang="zh">《百家讲坛》是央视推出的学术讲座节目，邀请专家学者讲解历史文学知识。节目将学术成果通俗化，深受观众喜爱。</desc>
+  </programme>
+  <programme start="20261225164800 +0800" stop="20261225182300 +0800" channel="央视文化精品">
+    <title lang="zh">非遗里的中国Ⅲ(6)</title>
   </programme>
   <programme start="20261223190800 +0800" stop="20261223202800 +0800" channel="高尔夫网球">
     <title lang="zh">2026年ATP年终总决赛</title>
