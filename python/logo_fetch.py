@@ -2,7 +2,8 @@ import re
 import io
 import json
 import requests
-from pathlib import Path
+from pathlib import
+Path
 from urllib.parse import quote
 from PIL import Image
 
@@ -17,7 +18,6 @@ STATE_FILE = STATE / "logo_state.json"
 OUTPUT_LOGO.mkdir(parents=True, exist_ok=True)
 STATE.mkdir(parents=True, exist_ok=True)
 
-# 硬红判参数
 RED_MIN_R = 150
 RED_DOM_G = 2.2
 RED_DOM_B = 2.2
@@ -99,7 +99,6 @@ def load_groups():
 
 
 def load_boring_channels():
-    """output/Boring.txt: #分组行跳过；数据行 频道名,链接 取逗号前第一段"""
     p = OUTPUT / "Boring.txt"
     if not p.exists():
         return None
@@ -169,6 +168,10 @@ def need_force_red(std_name, group_name, red_digital_set):
 
 
 def fetch_pick_quiet(cand_urls, prefer_red, session):
+    """
+    非强制：第一张能下的就收（不判红）
+    强制红：只收 is_red_enough 为真的；非红绝不进 best_red，也绝不返回
+    """
     best_red = None
     for u in cand_urls:
         try:
@@ -181,6 +184,7 @@ def fetch_pick_quiet(cand_urls, prefer_red, session):
             if ok:
                 if best_red is None or ratio > best_red[3]:
                     best_red = (u, data, True, ratio)
+            # 非红：静默丢弃，不留 first_any
         except Exception:
             continue
     if prefer_red:
@@ -240,7 +244,7 @@ def main():
         if (not prefer_red) and out_path.exists() and old_url in cand_urls:
             continue
 
-        # 强制红标：先删旧图，杜绝白图残留
+        # 强制红标：进循环先删本地旧图，白图不残留
         if prefer_red and out_path.exists():
             out_path.unlink(missing_ok=True)
 
@@ -251,7 +255,13 @@ def main():
 
         url, data, red_ok, ratio = fetch_pick_quiet(cand_urls, prefer_red, session)
 
-        if data and not (prefer_red and not red_ok):
+        if data:
+            # 双保险：强制红必须 red_ok 真，且落盘前二次判红
+            if prefer_red:
+                ok2, _ = is_red_enough(data)
+                if not ok2:
+                    print(f"[MISS-RED] {std}")
+                    continue
             out_path.write_bytes(data)
             fetched[std] = url
         else:
