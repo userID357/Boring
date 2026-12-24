@@ -95,22 +95,26 @@ for ln in L("channel_name_whitelist.txt"):
         WHITE[ch] = grp
 
 # 白名单没带组的，从 group_order.txt 反查
+# 纯组名集合（和你 sort_key 里字面量一致）
+KNOWN_GRPS = {"超高清", "央视", "卫视", "河南", "数字"}
+
 _chan2grp = {}
 _cur = None
 for ln in L("group_order.txt"):
     ln = ln.strip()
     if not ln or ln.startswith("#"):
         continue
-    if ln.endswith("组"):
+    if ln in KNOWN_GRPS:          # ← 纯组名直接认
         _cur = ln
         continue
     if _cur:
-        _chan2grp[ln] = _cur
+        std = clean_alias_map.get(clean(ln), ln)
+        _chan2grp.setdefault(clean(std), _cur)
 
 for ch in list(WHITE.keys()):
     if not WHITE[ch]:
-        WHITE[ch] = _chan2grp.get(ch, "未分组")
-
+        std = clean_alias_map.get(clean(ch), ch)
+        WHITE[ch] = _chan2grp.get(clean(std), "未分组")
 
 epg_auto = {}
 for ln in L("epg_auto_alias.txt"):
@@ -319,10 +323,10 @@ for it in items:
     b.append(f"{it['ch']},{it['url']}")
 
 # 状态区：组头=跑批时间+空格，行=别名 时间 在线/离线--
-b.append(f"{stamp}-- ,#genre#")
+b.append(f"{stamp},#genre#")
 for s in src_list:
     st, up_t = src_status(s["url"], src_body.get(s["url"]), s["alias"])
-    b.append(f"{s['alias']} {up_t or '-'} {st}--,dummy://status")
+    b.append(f"{s['alias']} {up_t or '-'} {st},dummy://status")
 
 (OUT / "Boring.txt").write_text("\n".join(b), encoding="utf-8")
 STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
