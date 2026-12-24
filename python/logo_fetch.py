@@ -22,7 +22,7 @@ RED_MIN_SAT = 0.50
 RED_MIN_VAL = 0.40
 RED_HUE_MAX = 15.0
 RED_MAIN_RATIO = 0.25
-RED_TOTAL_RATIO = 0.35
+RED_TOTAL_RATIO = 0.20
 SEMI_TRANS_VECTOR_MAX = 0.15
 
 
@@ -276,9 +276,6 @@ def main():
 
         if (not prefer_red) and out_path.exists() and old_url in cand_urls:
             continue
-
-        if prefer_red and out_path.exists():
-            out_path.unlink(missing_ok=True)
 
         if not cand_urls:
             if prefer_red:
