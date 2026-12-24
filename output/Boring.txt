@@ -1,4 +1,4 @@
-# Boring 重新分组  20261224-21:12
+# Boring 重新分组  20261224-21:26
 超高清,#genre#
 CCTV4K,http://113.101.245.224:9988/udp/239.77.0.194:5146
 CCTV4K,http://113.101.245.224:9988/udp/239.77.0.174:5146
@@ -10861,12 +10861,12 @@ CGTN俄语,http://hlsztemgsplive.miguvideo.com:8080/envivo_v/2018/SD/cctv/eyu/10
 梨园,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/ydcmc/50/20251225/index.m3u8?msisdn=2026122420025436f579c768d24c0888de8985144e29a3&mdspid=&spid=600697&netType=0&sid=5910022344&pid=2028597139&timestamp=20261224200254&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=961930369&ParentNodeID=-99&assertID=5910022344&client_ip=218.28.233.106&SecurityKey=20261224200254&promotionId=&mvid=5900006785&mcid=500020&playurlVersion=ZQ-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=74dc7cb9e84d21c8547f7b1f572b07fc
 武术世界,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/wssj/50/20250915/index.m3u8?msisdn=202612241802460af31c57eb434f0a929c39034f6c4dcc&mdspid=&spid=600697&netType=0&sid=5910022201&pid=2028597139&timestamp=20261224180246&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=958475359&ParentNodeID=-99&assertID=5910022201&client_ip=218.28.233.106&SecurityKey=20261224180246&promotionId=&mvid=5900006724&mcid=500020&playurlVersion=ZQ-A1-9.12.2-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=4bc834938099f918bfadb57a5af05a53
 文物宝库,https://dxtx.hntv.tv/live/wwbk.m3u8?txSecret=317b89626134fd6bea6e129455b5ff18&txTime=7C4C635C&wsSecret=a68a41c7d4c586af405f51975cbe38aa&wsTime=1798131874
-20261224-21:12,#genre#
-xymm(ysp) 20261224-21:12 在线,dummy://status
-jsnzkpg 20261224-21:12 在线,dummy://status
-iptvz 20261224-01:55 在线,dummy://status
-jn950 20261224-14:35 在线,dummy://status
-CCSH 20261224-07:53 在线,dummy://status
-vbskycn 20261224-18:07 在线,dummy://status
-cs3306 20261224-03:44 在线,dummy://status
-Sup0901 20261224-21:05 在线,dummy://status
+20261224-21:26,#genre#
+xymm(ysp) 20261224-21:26 在线,dummy://status
+jsnzkpg 20261224-21:26 在线,dummy://status
+iptvz 20261222-02:52 在线,dummy://status
+jn950 20261222-07:55 在线,dummy://status
+CCSH 20261222-09:55 在线,dummy://status
+vbskycn 20261222-12:06 在线,dummy://status
+cs3306 20261222-03:53 在线,dummy://status
+Sup0901 20261222-13:05 在线,dummy://status
