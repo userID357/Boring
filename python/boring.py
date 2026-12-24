@@ -80,13 +80,37 @@ EPG_DEAD = set(L("epg_dead_alias.txt"))
 
 WHITE = {}
 for ln in L("channel_name_whitelist.txt"):
+    ln = ln.strip()
+    if not ln or ln.startswith("#"):
+        continue
     if "\t" in ln:
         ch, grp = ln.split("\t", 1)
     elif "," in ln:
         ch, grp = ln.split(",", 1)
     else:
+        ch, grp = ln, ""
+    ch = re.sub(r"\s+", " ", ch).strip()
+    grp = grp.strip()
+    if ch:
+        WHITE[ch] = grp
+
+# 白名单没带组的，从 group_order.txt 反查
+_chan2grp = {}
+_cur = None
+for ln in L("group_order.txt"):
+    ln = ln.strip()
+    if not ln or ln.startswith("#"):
         continue
-    WHITE[ch.strip()] = grp.strip()
+    if ln.endswith("组"):
+        _cur = ln
+        continue
+    if _cur:
+        _chan2grp[ln] = _cur
+
+for ch in list(WHITE.keys()):
+    if not WHITE[ch]:
+        WHITE[ch] = _chan2grp.get(ch, "未分组")
+
 
 epg_auto = {}
 for ln in L("epg_auto_alias.txt"):
