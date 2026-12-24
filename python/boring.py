@@ -36,6 +36,14 @@ def L(p):
             if x.strip() and not x.startswith("#")]
 
 
+def LW(p):
+    """白名单专用：保留原始行（含 # 注释行），不 strip 掉 # 行"""
+    f = RULES / p
+    if not f.exists():
+        return []
+    return [x.rstrip("\n") for x in f.read_text(encoding="utf-8").splitlines()]
+
+
 def LS(p):
     f = SOURCES / p
     if not f.exists():
@@ -57,7 +65,7 @@ def fetch(url, timeout=15):
         "Accept-Encoding": "identity",
         "Connection": "close",
     })
-    with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
+    with urllib.request.urlopen(req, timeout=15, context=SSL_CTX) as r:
         data = r.read()
     if data[:2] == b'\x1f\x8b':
         try:
@@ -76,52 +84,54 @@ for std, arr in alias.items():
     for a in (arr if isinstance(arr, list) else [arr]):
         clean_alias_map.setdefault(clean(a), std)
 
-EPG_DEAD = set(L("epg_dead_alias.txt"))
+EPG_DEAD = set(L("epg_dead_alias.txt"))   # 脏归一名黑名单，先挡
 
-WHITE = {}
-for ln in L("channel_name_whitelist.txt"):
-    ln = ln.strip()
-    if not ln or ln.startswith("#"):
-        continue
-    if "\t" in ln:
-        ch, grp = ln.split("\t", 1)
-    elif "," in ln:
-        ch, grp = ln.split(",", 1)
-    else:
-        ch, grp = ln, ""
-    ch = re.sub(r"\s+", " ", ch).strip()
-    grp = grp.strip()
-    if ch:
-        WHITE[ch] = grp
+# ---------- 白名单树形：# 下一行=组名，组名下面到下一个 # = 该组频道 ----------
+WHITE = {}          # 标准名 -> 组名
+GRP_ORDER = []      # 组出现顺序
+CH_ORDER = {}       # 组 -> [标准名,...] 按白名单顺序
 
-# 白名单没带组的，从 group_order.txt 反查
-# 纯组名集合（和你 sort_key 里字面量一致）
-KNOWN_GRPS = {"超高清", "央视", "卫视", "河南", "数字"}
-
-_chan2grp = {}
+_raw_wl = LW("channel_name_whitelist.txt")
+_i = 0
 _cur = None
-for ln in L("group_order.txt"):
-    ln = ln.strip()
-    if not ln or ln.startswith("#"):
+while _i < len(_raw_wl):
+    line = _raw_wl[_i].strip()
+    if not line:
+        _i += 1
         continue
-    if ln in KNOWN_GRPS:          # ← 纯组名直接认
-        _cur = ln
-        continue
-    if _cur:
-        std = clean_alias_map.get(clean(ln), ln)
-        _chan2grp.setdefault(clean(std), _cur)
+    if line.startswith("#"):
+        # 找 # 之后第一行非空非# 作为组名
+        _j = _i + 1
+        grp = None
+        while _j < len(_raw_wl):
+            nxt = _raw_wl[_j].strip()
+            if not nxt:
+                _j += 1
+                continue
+            if nxt.startswith("#"):
+                break
+            grp = nxt
+            break
+        if grp:
+            _cur = grp
+            if _cur not in GRP_ORDER:
+                GRP_ORDER.append(_cur)
+                CH_ORDER[_cur] = []
+            _i = _j + 1   # 跳过组名行，从组名下一行开始收频道
+            continue
+        else:
+            _i += 1
+            continue
+    # 普通频道行
+    std = clean_alias_map.get(clean(line), line)
+    std = re.sub(r"\s+", " ", std).strip()
+    if std and _cur:
+        if std not in WHITE:
+            WHITE[std] = _cur
+            CH_ORDER[_cur].append(std)
+    _i += 1
 
-for ch in list(WHITE.keys()):
-    if not WHITE[ch]:
-        std = clean_alias_map.get(clean(ch), ch)
-        WHITE[ch] = _chan2grp.get(clean(std), "未分组")
-
-epg_auto = {}
-for ln in L("epg_auto_alias.txt"):
-    if "\t" in ln:
-        src, dst = ln.split("\t", 1)
-        epg_auto[src.strip()] = dst.strip()
-
+# ---------- 源 ----------
 state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
 
 src_list = []
@@ -149,14 +159,13 @@ for ln in LS("sources.txt"):
 print("DEBUG src_list", len(src_list))
 
 
-# ---------- 归一：16/16-4K + 4K/8K URL 强判 ----------
+# ---------- 归一：dead 挡脏 → alias.json 兜底（无 epg_auto） ----------
 def norm_name(s, url=""):
     s = str(s).strip()
     t = clean(s)
     u = (url or "").lower()
     u_base = u.rstrip('/')
 
-    # CCTV16 系：tag 带 4K 或 URL 带 164k / cctv16..4k / 结尾 4k
     if t.startswith("CCTV16") and (
         "4K" in t
         or "164k" in u
@@ -166,7 +175,6 @@ def norm_name(s, url=""):
     ):
         return "CCTV16-4K"
 
-    # CCTV4K / CCTV8K：tag 裸 CCTV4/CCTV8 但 URL 带 4k/8k
     if re.fullmatch(r'CCTV(4|8)', t) and (
         'cctv4k' in u or 'cctv8k' in u
         or u_base.endswith('4k') or u_base.endswith('4k.m3u8')
@@ -175,15 +183,13 @@ def norm_name(s, url=""):
         return "CCTV4K" if ('4k' in u or 'cctv4k' in u) else "CCTV8K"
 
     if t in EPG_DEAD:
-        return s
-    if t in epg_auto:
-        return epg_auto[t]
+        return s                      # 脏归一名原样放行，不污染
     if t in clean_alias_map:
         return clean_alias_map[t]
     return s
 
 
-# ---------- 状态：双轨时间 ----------
+# ---------- 状态 ----------
 def src_status(url, body, alias=None):
     low = (url or "").lower()
     prev = state.get(url) or state.get(alias) or {}
@@ -203,7 +209,6 @@ def src_status(url, body, alias=None):
 
     up_t = None
 
-    # raw.githubusercontent：时间 = 该 raw 文件最后一次 commit（北京时间）
     if "raw.githubusercontent" in low:
         try:
             m = re.match(
@@ -235,7 +240,6 @@ def src_status(url, body, alias=None):
         state[url] = {"t": up_t, "md5": cur_md5, "st": st}
         return st, up_t
 
-    # 自建源：首次空；再次比 md5，变记 stamp，不变沿用
     if not prev_md5:
         up_t = None
     else:
@@ -248,7 +252,7 @@ def src_status(url, body, alias=None):
     return st, up_t
 
 
-# ---------- 拉订阅（m3u + txt 双兼容）----------
+# ---------- 拉订阅 ----------
 raw_channels = []
 src_body = {}
 for s in src_list:
@@ -291,30 +295,20 @@ for tag, url, src_alias in raw_channels:
     items.append({"ch": ch, "url": url, "grp": grp})
 
 
-# ---------- 输出 Boring.txt ----------
-b = [f"# Boring 重新分组  {stamp}"]
-go   = L("group_order.txt")
-uh   = L("uhdt_order.txt")
-sat  = L("satellite_order.txt")
-hn   = L("henan_order.txt")
-cctv = L("cctv_order.txt")
-dig  = L("digital_order.txt")
-
+# ---------- 排序：组序/组内序 全查白名单表 ----------
+_grp_idx = {g: i for i, g in enumerate(GRP_ORDER)}
+_ch_idx = {g: {c: i for i, c in enumerate(lst)} for g, lst in CH_ORDER.items()}
 
 def sort_key(it):
-    g = go.index(it["grp"]) if it["grp"] in go else 99
-    c = it["ch"]
-    if   it["grp"] == "超高清": s = uh.index(c)   if c in uh   else 99
-    elif it["grp"] == "卫视":   s = sat.index(c)  if c in sat  else 99
-    elif it["grp"] == "河南":   s = hn.index(c)   if c in hn   else 99
-    elif it["grp"] == "央视":   s = cctv.index(c) if c in cctv else 99
-    elif it["grp"] == "数字":   s = dig.index(c)  if c in dig  else 999
-    else: s = 0
-    return (g, s, c)
-
+    return (_grp_idx.get(it["grp"], 99),
+            _ch_idx.get(it["grp"], {}).get(it["ch"], 99),
+            it["ch"])
 
 items.sort(key=sort_key)
 
+
+# ---------- 输出 Boring.txt ----------
+b = [f"# Boring 重新分组  {stamp}"]
 cur = None
 for it in items:
     if it["grp"] != cur:
@@ -322,7 +316,6 @@ for it in items:
         cur = it["grp"]
     b.append(f"{it['ch']},{it['url']}")
 
-# 状态区：组头=跑批时间+空格，行=别名 时间 在线/离线--
 b.append(f"{stamp},#genre#")
 for s in src_list:
     st, up_t = src_status(s["url"], src_body.get(s["url"]), s["alias"])
@@ -331,4 +324,4 @@ for s in src_list:
 (OUT / "Boring.txt").write_text("\n".join(b), encoding="utf-8")
 STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
 print("built", stamp, "src", len(src_list), "raw", len(raw_channels),
-      "kept", len(items), "epg_auto", len(epg_auto))
+      "kept", len(items), "groups", GRP_ORDER)
