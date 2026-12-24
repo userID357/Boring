@@ -3085,6 +3085,9 @@
   <channel id="364">
     <display-name lang="zh">文物宝库</display-name>
   </channel>
+  <channel id="367">
+    <display-name lang="zh">武术世界</display-name>
+  </channel>
   <channel id="375">
     <display-name lang="zh">环球奇观</display-name>
   </channel>
@@ -3147,6 +3150,9 @@
   </channel>
   <channel id="1673">
     <display-name lang="zh">央视台球</display-name>
+  </channel>
+  <channel id="1675">
+    <display-name lang="zh">武术世界</display-name>
   </channel>
   <channel id="1677">
     <display-name lang="zh">发现之旅</display-name>
@@ -3327,6 +3333,12 @@
   <channel id="河南民生">
     <display-name lang="zh">河南民生</display-name>
     <display-name lang="zh">河南民生频道</display-name>
+  </channel>
+  <channel id="武术世界">
+    <display-name lang="zh">武术世界</display-name>
+    <display-name lang="zh">武术世界高清</display-name>
+    <display-name lang="zh">河南中华功夫</display-name>
+    <display-name lang="zh">河南中华功夫频道</display-name>
   </channel>
   <channel id="文物宝库">
     <display-name lang="zh">文物宝库</display-name>
@@ -126646,6 +126658,498 @@
   <programme start="20261224223000 +0800" stop="20261224235959 +0800" channel="364">
     <title lang="zh">国家宝藏</title>
   </programme>
+  <programme start="20261218000000 +0800" stop="20261218032000 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261218032000 +0800" stop="20261218040000 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261218040000 +0800" stop="20261218050000 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261218050000 +0800" stop="20261218054000 +0800" channel="367">
+    <title lang="zh">功夫课堂少林连环拳</title>
+  </programme>
+  <programme start="20261218054000 +0800" stop="20261218062000 +0800" channel="367">
+    <title lang="zh">功夫课堂太极缠丝功</title>
+  </programme>
+  <programme start="20261218062000 +0800" stop="20261218070000 +0800" channel="367">
+    <title lang="zh">功夫课堂四势五行太极</title>
+  </programme>
+  <programme start="20261218070000 +0800" stop="20261218074000 +0800" channel="367">
+    <title lang="zh">功夫课堂少林八段锦</title>
+  </programme>
+  <programme start="20261218074000 +0800" stop="20261218080000 +0800" channel="367">
+    <title lang="zh">啸谈武林武脉寻踪</title>
+  </programme>
+  <programme start="20261218080000 +0800" stop="20261218082100 +0800" channel="367">
+    <title lang="zh">啸谈武林武脉寻踪</title>
+  </programme>
+  <programme start="20261218082100 +0800" stop="20261218091100 +0800" channel="367">
+    <title lang="zh">武韵千年纪录片系列展播</title>
+  </programme>
+  <programme start="20261218091100 +0800" stop="20261218093800 +0800" channel="367">
+    <title lang="zh">瑜伽课堂</title>
+  </programme>
+  <programme start="20261218093800 +0800" stop="20261218121800 +0800" channel="367">
+    <title lang="zh">巅峰擂台特约ONE冠军赛</title>
+  </programme>
+  <programme start="20261218121800 +0800" stop="20261218125800 +0800" channel="367">
+    <title lang="zh">武观天下</title>
+  </programme>
+  <programme start="20261218125800 +0800" stop="20261218131800 +0800" channel="367">
+    <title lang="zh">功夫课堂上班族坐式八段锦</title>
+  </programme>
+  <programme start="20261218131800 +0800" stop="20261218155900 +0800" channel="367">
+    <title lang="zh">巅峰擂台特约ONE冠军赛</title>
+  </programme>
+  <programme start="20261218155900 +0800" stop="20261218183900 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261218183900 +0800" stop="20261218185900 +0800" channel="367">
+    <title lang="zh">大话武林</title>
+  </programme>
+  <programme start="20261218185900 +0800" stop="20261218194000 +0800" channel="367">
+    <title lang="zh">武观天下</title>
+  </programme>
+  <programme start="20261218194000 +0800" stop="20261218204000 +0800" channel="367">
+    <title lang="zh">武林风</title>
+  </programme>
+  <programme start="20261218204000 +0800" stop="20261218222000 +0800" channel="367">
+    <title lang="zh">武林笼中对</title>
+  </programme>
+  <programme start="20261218222000 +0800" stop="20261218230000 +0800" channel="367">
+    <title lang="zh">武观天下</title>
+  </programme>
+  <programme start="20261218230000 +0800" stop="20261218234000 +0800" channel="367">
+    <title lang="zh">啸谈武林武脉寻踪</title>
+  </programme>
+  <programme start="20261218234000 +0800" stop="20261218235959 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261219000000 +0800" stop="20261219032000 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261219032000 +0800" stop="20261219040000 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261219040000 +0800" stop="20261219050000 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261219050000 +0800" stop="20261219054000 +0800" channel="367">
+    <title lang="zh">功夫课堂少林连环拳</title>
+  </programme>
+  <programme start="20261219054000 +0800" stop="20261219062000 +0800" channel="367">
+    <title lang="zh">功夫课堂太极缠丝功</title>
+  </programme>
+  <programme start="20261219062000 +0800" stop="20261219070000 +0800" channel="367">
+    <title lang="zh">功夫课堂四势五行太极</title>
+  </programme>
+  <programme start="20261219070000 +0800" stop="20261219074000 +0800" channel="367">
+    <title lang="zh">功夫课堂少林八段锦</title>
+  </programme>
+  <programme start="20261219074000 +0800" stop="20261219080000 +0800" channel="367">
+    <title lang="zh">以武会影</title>
+  </programme>
+  <programme start="20261219080000 +0800" stop="20261219081100 +0800" channel="367">
+    <title lang="zh">以武会影</title>
+  </programme>
+  <programme start="20261219081100 +0800" stop="20261219090600 +0800" channel="367">
+    <title lang="zh">武韵千年纪录片系列展播</title>
+  </programme>
+  <programme start="20261219090600 +0800" stop="20261219093300 +0800" channel="367">
+    <title lang="zh">瑜伽课堂</title>
+  </programme>
+  <programme start="20261219093300 +0800" stop="20261219121400 +0800" channel="367">
+    <title lang="zh">巅峰擂台特约ONE冠军赛</title>
+  </programme>
+  <programme start="20261219121400 +0800" stop="20261219125300 +0800" channel="367">
+    <title lang="zh">武观天下</title>
+  </programme>
+  <programme start="20261219125300 +0800" stop="20261219130400 +0800" channel="367">
+    <title lang="zh">以武会影</title>
+  </programme>
+  <programme start="20261219130400 +0800" stop="20261219132400 +0800" channel="367">
+    <title lang="zh">功夫课堂办公室八段锦</title>
+  </programme>
+  <programme start="20261219132400 +0800" stop="20261219160400 +0800" channel="367">
+    <title lang="zh">巅峰擂台特约ONE冠军赛</title>
+  </programme>
+  <programme start="20261219160400 +0800" stop="20261219161400 +0800" channel="367">
+    <title lang="zh">以武会影</title>
+  </programme>
+  <programme start="20261219161400 +0800" stop="20261219185400 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261219185400 +0800" stop="20261219193400 +0800" channel="367">
+    <title lang="zh">武观天下</title>
+  </programme>
+  <programme start="20261219193400 +0800" stop="20261219204500 +0800" channel="367">
+    <title lang="zh">武林风</title>
+  </programme>
+  <programme start="20261219204500 +0800" stop="20261219221500 +0800" channel="367">
+    <title lang="zh">武林笼中对</title>
+  </programme>
+  <programme start="20261219221500 +0800" stop="20261219225400 +0800" channel="367">
+    <title lang="zh">武观天下</title>
+  </programme>
+  <programme start="20261219225400 +0800" stop="20261219234000 +0800" channel="367">
+    <title lang="zh">武道健康特约开箱健康宝藏</title>
+  </programme>
+  <programme start="20261219234000 +0800" stop="20261219235959 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261220000000 +0800" stop="20261220032000 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261220032000 +0800" stop="20261220040000 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261220040000 +0800" stop="20261220050000 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261220050000 +0800" stop="20261220054000 +0800" channel="367">
+    <title lang="zh">功夫课堂少林连环拳</title>
+  </programme>
+  <programme start="20261220054000 +0800" stop="20261220062000 +0800" channel="367">
+    <title lang="zh">功夫课堂太极缠丝功</title>
+  </programme>
+  <programme start="20261220062000 +0800" stop="20261220070000 +0800" channel="367">
+    <title lang="zh">功夫课堂四势五行太极</title>
+  </programme>
+  <programme start="20261220070000 +0800" stop="20261220074000 +0800" channel="367">
+    <title lang="zh">功夫课堂少林八段锦</title>
+  </programme>
+  <programme start="20261220074000 +0800" stop="20261220080000 +0800" channel="367">
+    <title lang="zh">啸谈武林武脉寻踪</title>
+  </programme>
+  <programme start="20261220080000 +0800" stop="20261220082100 +0800" channel="367">
+    <title lang="zh">啸谈武林武脉寻踪</title>
+  </programme>
+  <programme start="20261220082100 +0800" stop="20261220091100 +0800" channel="367">
+    <title lang="zh">武韵千年纪录片系列展播</title>
+  </programme>
+  <programme start="20261220091100 +0800" stop="20261220093800 +0800" channel="367">
+    <title lang="zh">瑜伽课堂</title>
+  </programme>
+  <programme start="20261220093800 +0800" stop="20261220121800 +0800" channel="367">
+    <title lang="zh">巅峰擂台特约ONE冠军赛</title>
+  </programme>
+  <programme start="20261220121800 +0800" stop="20261220125800 +0800" channel="367">
+    <title lang="zh">武观天下</title>
+  </programme>
+  <programme start="20261220125800 +0800" stop="20261220131800 +0800" channel="367">
+    <title lang="zh">功夫课堂上班族坐式八段锦</title>
+  </programme>
+  <programme start="20261220131800 +0800" stop="20261220155900 +0800" channel="367">
+    <title lang="zh">巅峰擂台特约ONE冠军赛</title>
+  </programme>
+  <programme start="20261220155900 +0800" stop="20261220183900 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261220183900 +0800" stop="20261220185900 +0800" channel="367">
+    <title lang="zh">大话武林</title>
+  </programme>
+  <programme start="20261220185900 +0800" stop="20261220194000 +0800" channel="367">
+    <title lang="zh">武观天下</title>
+  </programme>
+  <programme start="20261220194000 +0800" stop="20261220204000 +0800" channel="367">
+    <title lang="zh">武林风</title>
+  </programme>
+  <programme start="20261220204000 +0800" stop="20261220222000 +0800" channel="367">
+    <title lang="zh">武林笼中对</title>
+  </programme>
+  <programme start="20261220222000 +0800" stop="20261220230000 +0800" channel="367">
+    <title lang="zh">武观天下</title>
+  </programme>
+  <programme start="20261220230000 +0800" stop="20261220234000 +0800" channel="367">
+    <title lang="zh">啸谈武林武脉寻踪</title>
+  </programme>
+  <programme start="20261220234000 +0800" stop="20261220235959 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261221000000 +0800" stop="20261221032000 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261221032000 +0800" stop="20261221040000 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261221040000 +0800" stop="20261221050000 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261221050000 +0800" stop="20261221054000 +0800" channel="367">
+    <title lang="zh">功夫课堂少林连环拳</title>
+  </programme>
+  <programme start="20261221054000 +0800" stop="20261221062000 +0800" channel="367">
+    <title lang="zh">功夫课堂太极缠丝功</title>
+  </programme>
+  <programme start="20261221062000 +0800" stop="20261221070000 +0800" channel="367">
+    <title lang="zh">功夫课堂四势五行太极</title>
+  </programme>
+  <programme start="20261221070000 +0800" stop="20261221074000 +0800" channel="367">
+    <title lang="zh">功夫课堂少林八段锦</title>
+  </programme>
+  <programme start="20261221074000 +0800" stop="20261221080000 +0800" channel="367">
+    <title lang="zh">啸谈武林武脉寻踪</title>
+  </programme>
+  <programme start="20261221080000 +0800" stop="20261221082100 +0800" channel="367">
+    <title lang="zh">啸谈武林武脉寻踪</title>
+  </programme>
+  <programme start="20261221082100 +0800" stop="20261221091100 +0800" channel="367">
+    <title lang="zh">武韵千年纪录片系列展播</title>
+  </programme>
+  <programme start="20261221091100 +0800" stop="20261221093800 +0800" channel="367">
+    <title lang="zh">瑜伽课堂</title>
+  </programme>
+  <programme start="20261221093800 +0800" stop="20261221121800 +0800" channel="367">
+    <title lang="zh">巅峰擂台特约ONE冠军赛</title>
+  </programme>
+  <programme start="20261221121800 +0800" stop="20261221125800 +0800" channel="367">
+    <title lang="zh">武观天下</title>
+  </programme>
+  <programme start="20261221125800 +0800" stop="20261221131800 +0800" channel="367">
+    <title lang="zh">功夫课堂上班族坐式八段锦</title>
+  </programme>
+  <programme start="20261221131800 +0800" stop="20261221155900 +0800" channel="367">
+    <title lang="zh">巅峰擂台特约ONE冠军赛</title>
+  </programme>
+  <programme start="20261221155900 +0800" stop="20261221183900 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261221183900 +0800" stop="20261221185900 +0800" channel="367">
+    <title lang="zh">大话武林</title>
+  </programme>
+  <programme start="20261221185900 +0800" stop="20261221194000 +0800" channel="367">
+    <title lang="zh">武观天下</title>
+  </programme>
+  <programme start="20261221194000 +0800" stop="20261221204000 +0800" channel="367">
+    <title lang="zh">武林风</title>
+  </programme>
+  <programme start="20261221204000 +0800" stop="20261221222000 +0800" channel="367">
+    <title lang="zh">武林笼中对</title>
+  </programme>
+  <programme start="20261221222000 +0800" stop="20261221230000 +0800" channel="367">
+    <title lang="zh">武观天下</title>
+  </programme>
+  <programme start="20261221230000 +0800" stop="20261221234000 +0800" channel="367">
+    <title lang="zh">啸谈武林武脉寻踪</title>
+  </programme>
+  <programme start="20261221234000 +0800" stop="20261221235959 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261222000000 +0800" stop="20261222032000 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261222032000 +0800" stop="20261222040000 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261222040000 +0800" stop="20261222050000 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261222050000 +0800" stop="20261222054000 +0800" channel="367">
+    <title lang="zh">功夫课堂少林连环拳</title>
+  </programme>
+  <programme start="20261222054000 +0800" stop="20261222062000 +0800" channel="367">
+    <title lang="zh">功夫课堂太极缠丝功</title>
+  </programme>
+  <programme start="20261222062000 +0800" stop="20261222070000 +0800" channel="367">
+    <title lang="zh">功夫课堂四势五行太极</title>
+  </programme>
+  <programme start="20261222070000 +0800" stop="20261222074000 +0800" channel="367">
+    <title lang="zh">功夫课堂少林八段锦</title>
+  </programme>
+  <programme start="20261222074000 +0800" stop="20261222080000 +0800" channel="367">
+    <title lang="zh">以武会影</title>
+  </programme>
+  <programme start="20261222080000 +0800" stop="20261222081100 +0800" channel="367">
+    <title lang="zh">以武会影</title>
+  </programme>
+  <programme start="20261222081100 +0800" stop="20261222090600 +0800" channel="367">
+    <title lang="zh">武韵千年纪录片系列展播</title>
+  </programme>
+  <programme start="20261222090600 +0800" stop="20261222093300 +0800" channel="367">
+    <title lang="zh">瑜伽课堂</title>
+  </programme>
+  <programme start="20261222093300 +0800" stop="20261222121400 +0800" channel="367">
+    <title lang="zh">巅峰擂台特约ONE冠军赛</title>
+  </programme>
+  <programme start="20261222121400 +0800" stop="20261222125300 +0800" channel="367">
+    <title lang="zh">武观天下</title>
+  </programme>
+  <programme start="20261222125300 +0800" stop="20261222130400 +0800" channel="367">
+    <title lang="zh">以武会影</title>
+  </programme>
+  <programme start="20261222130400 +0800" stop="20261222132400 +0800" channel="367">
+    <title lang="zh">功夫课堂办公室八段锦</title>
+  </programme>
+  <programme start="20261222132400 +0800" stop="20261222160400 +0800" channel="367">
+    <title lang="zh">巅峰擂台特约ONE冠军赛</title>
+  </programme>
+  <programme start="20261222160400 +0800" stop="20261222161400 +0800" channel="367">
+    <title lang="zh">以武会影</title>
+  </programme>
+  <programme start="20261222161400 +0800" stop="20261222185400 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261222185400 +0800" stop="20261222193400 +0800" channel="367">
+    <title lang="zh">武观天下</title>
+  </programme>
+  <programme start="20261222193400 +0800" stop="20261222204500 +0800" channel="367">
+    <title lang="zh">武林风</title>
+  </programme>
+  <programme start="20261222204500 +0800" stop="20261222221500 +0800" channel="367">
+    <title lang="zh">武林笼中对</title>
+  </programme>
+  <programme start="20261222221500 +0800" stop="20261222225400 +0800" channel="367">
+    <title lang="zh">武观天下</title>
+  </programme>
+  <programme start="20261222225400 +0800" stop="20261222234000 +0800" channel="367">
+    <title lang="zh">武道健康特约开箱健康宝藏</title>
+  </programme>
+  <programme start="20261222234000 +0800" stop="20261222235959 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261223000000 +0800" stop="20261223032000 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261223032000 +0800" stop="20261223040000 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261223040000 +0800" stop="20261223050000 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261223050000 +0800" stop="20261223054000 +0800" channel="367">
+    <title lang="zh">功夫课堂少林连环拳</title>
+  </programme>
+  <programme start="20261223054000 +0800" stop="20261223062000 +0800" channel="367">
+    <title lang="zh">功夫课堂太极缠丝功</title>
+  </programme>
+  <programme start="20261223062000 +0800" stop="20261223070000 +0800" channel="367">
+    <title lang="zh">功夫课堂四势五行太极</title>
+  </programme>
+  <programme start="20261223070000 +0800" stop="20261223074000 +0800" channel="367">
+    <title lang="zh">功夫课堂少林八段锦</title>
+  </programme>
+  <programme start="20261223074000 +0800" stop="20261223080000 +0800" channel="367">
+    <title lang="zh">啸谈武林武脉寻踪</title>
+  </programme>
+  <programme start="20261223080000 +0800" stop="20261223082100 +0800" channel="367">
+    <title lang="zh">啸谈武林武脉寻踪</title>
+  </programme>
+  <programme start="20261223082100 +0800" stop="20261223091100 +0800" channel="367">
+    <title lang="zh">武韵千年纪录片系列展播</title>
+  </programme>
+  <programme start="20261223091100 +0800" stop="20261223093800 +0800" channel="367">
+    <title lang="zh">瑜伽课堂</title>
+  </programme>
+  <programme start="20261223093800 +0800" stop="20261223121800 +0800" channel="367">
+    <title lang="zh">巅峰擂台特约ONE冠军赛</title>
+  </programme>
+  <programme start="20261223121800 +0800" stop="20261223125800 +0800" channel="367">
+    <title lang="zh">武观天下</title>
+  </programme>
+  <programme start="20261223125800 +0800" stop="20261223131800 +0800" channel="367">
+    <title lang="zh">功夫课堂上班族坐式八段锦</title>
+  </programme>
+  <programme start="20261223131800 +0800" stop="20261223155900 +0800" channel="367">
+    <title lang="zh">巅峰擂台特约ONE冠军赛</title>
+  </programme>
+  <programme start="20261223155900 +0800" stop="20261223183900 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261223183900 +0800" stop="20261223185900 +0800" channel="367">
+    <title lang="zh">大话武林</title>
+  </programme>
+  <programme start="20261223185900 +0800" stop="20261223194000 +0800" channel="367">
+    <title lang="zh">武观天下</title>
+  </programme>
+  <programme start="20261223194000 +0800" stop="20261223204000 +0800" channel="367">
+    <title lang="zh">武林风</title>
+  </programme>
+  <programme start="20261223204000 +0800" stop="20261223222000 +0800" channel="367">
+    <title lang="zh">武林笼中对</title>
+  </programme>
+  <programme start="20261223222000 +0800" stop="20261223230000 +0800" channel="367">
+    <title lang="zh">武观天下</title>
+  </programme>
+  <programme start="20261223230000 +0800" stop="20261223234000 +0800" channel="367">
+    <title lang="zh">啸谈武林武脉寻踪</title>
+  </programme>
+  <programme start="20261223234000 +0800" stop="20261223235959 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261224000000 +0800" stop="20261224032000 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261224032000 +0800" stop="20261224040000 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261224040000 +0800" stop="20261224050000 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261224050000 +0800" stop="20261224054000 +0800" channel="367">
+    <title lang="zh">功夫课堂少林连环拳</title>
+  </programme>
+  <programme start="20261224054000 +0800" stop="20261224062000 +0800" channel="367">
+    <title lang="zh">功夫课堂太极缠丝功</title>
+  </programme>
+  <programme start="20261224062000 +0800" stop="20261224070000 +0800" channel="367">
+    <title lang="zh">功夫课堂四势五行太极</title>
+  </programme>
+  <programme start="20261224070000 +0800" stop="20261224074000 +0800" channel="367">
+    <title lang="zh">功夫课堂少林八段锦</title>
+  </programme>
+  <programme start="20261224074000 +0800" stop="20261224080000 +0800" channel="367">
+    <title lang="zh">以武会影</title>
+  </programme>
+  <programme start="20261224080000 +0800" stop="20261224081100 +0800" channel="367">
+    <title lang="zh">以武会影</title>
+  </programme>
+  <programme start="20261224081100 +0800" stop="20261224090600 +0800" channel="367">
+    <title lang="zh">武韵千年纪录片系列展播</title>
+  </programme>
+  <programme start="20261224090600 +0800" stop="20261224093300 +0800" channel="367">
+    <title lang="zh">瑜伽课堂</title>
+  </programme>
+  <programme start="20261224093300 +0800" stop="20261224121400 +0800" channel="367">
+    <title lang="zh">巅峰擂台特约ONE冠军赛</title>
+  </programme>
+  <programme start="20261224121400 +0800" stop="20261224125300 +0800" channel="367">
+    <title lang="zh">武观天下</title>
+  </programme>
+  <programme start="20261224125300 +0800" stop="20261224130400 +0800" channel="367">
+    <title lang="zh">以武会影</title>
+  </programme>
+  <programme start="20261224130400 +0800" stop="20261224132400 +0800" channel="367">
+    <title lang="zh">功夫课堂办公室八段锦</title>
+  </programme>
+  <programme start="20261224132400 +0800" stop="20261224160400 +0800" channel="367">
+    <title lang="zh">巅峰擂台特约ONE冠军赛</title>
+  </programme>
+  <programme start="20261224160400 +0800" stop="20261224161400 +0800" channel="367">
+    <title lang="zh">以武会影</title>
+  </programme>
+  <programme start="20261224161400 +0800" stop="20261224185400 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
+  <programme start="20261224185400 +0800" stop="20261224193400 +0800" channel="367">
+    <title lang="zh">武观天下</title>
+  </programme>
+  <programme start="20261224193400 +0800" stop="20261224204500 +0800" channel="367">
+    <title lang="zh">武林风</title>
+  </programme>
+  <programme start="20261224204500 +0800" stop="20261224221500 +0800" channel="367">
+    <title lang="zh">武林笼中对</title>
+  </programme>
+  <programme start="20261224221500 +0800" stop="20261224225400 +0800" channel="367">
+    <title lang="zh">武观天下</title>
+  </programme>
+  <programme start="20261224225400 +0800" stop="20261224234000 +0800" channel="367">
+    <title lang="zh">武道健康特约开箱健康宝藏</title>
+  </programme>
+  <programme start="20261224234000 +0800" stop="20261224235959 +0800" channel="367">
+    <title lang="zh">巅峰擂台</title>
+  </programme>
   <programme start="20261218000000 +0800" stop="20261218003000 +0800" channel="375">
     <title lang="zh">功夫季太极基本功（6）</title>
   </programme>
@@ -134779,6 +135283,78 @@
   <programme start="20261224234000 +0800" stop="20261225000000 +0800" channel="1645">
     <title>唱段欣赏</title>
   </programme>
+  <programme start="20261224000000 +0800" stop="20261224032000 +0800" channel="1675">
+    <title>巅峰擂台</title>
+  </programme>
+  <programme start="20261224032000 +0800" stop="20261224040000 +0800" channel="1675">
+    <title>巅峰擂台</title>
+  </programme>
+  <programme start="20261224040000 +0800" stop="20261224050000 +0800" channel="1675">
+    <title>巅峰擂台</title>
+  </programme>
+  <programme start="20261224050000 +0800" stop="20261224054000 +0800" channel="1675">
+    <title>功夫课堂:少林连环拳</title>
+  </programme>
+  <programme start="20261224054000 +0800" stop="20261224062000 +0800" channel="1675">
+    <title>功夫课堂:太极缠丝功</title>
+  </programme>
+  <programme start="20261224062000 +0800" stop="20261224070000 +0800" channel="1675">
+    <title>功夫课堂:四势五行太极</title>
+  </programme>
+  <programme start="20261224070000 +0800" stop="20261224074000 +0800" channel="1675">
+    <title>功夫课堂:少林八段锦</title>
+  </programme>
+  <programme start="20261224074000 +0800" stop="20261224080000 +0800" channel="1675">
+    <title>以武会影</title>
+  </programme>
+  <programme start="20261224080000 +0800" stop="20261224081100 +0800" channel="1675">
+    <title>以武会影</title>
+  </programme>
+  <programme start="20261224081100 +0800" stop="20261224090600 +0800" channel="1675">
+    <title>武韵千年:纪录片系列展播</title>
+  </programme>
+  <programme start="20261224090600 +0800" stop="20261224093300 +0800" channel="1675">
+    <title>瑜伽课堂</title>
+  </programme>
+  <programme start="20261224093300 +0800" stop="20261224121400 +0800" channel="1675">
+    <title>巅峰擂台特约:ONE冠军赛</title>
+  </programme>
+  <programme start="20261224121400 +0800" stop="20261224125300 +0800" channel="1675">
+    <title>武观天下</title>
+  </programme>
+  <programme start="20261224125300 +0800" stop="20261224130400 +0800" channel="1675">
+    <title>以武会影</title>
+  </programme>
+  <programme start="20261224130400 +0800" stop="20261224132400 +0800" channel="1675">
+    <title>功夫课堂:办公室八段锦</title>
+  </programme>
+  <programme start="20261224132400 +0800" stop="20261224160400 +0800" channel="1675">
+    <title>巅峰擂台特约:ONE冠军赛</title>
+  </programme>
+  <programme start="20261224160400 +0800" stop="20261224161400 +0800" channel="1675">
+    <title>以武会影</title>
+  </programme>
+  <programme start="20261224161400 +0800" stop="20261224185400 +0800" channel="1675">
+    <title>巅峰擂台</title>
+  </programme>
+  <programme start="20261224185400 +0800" stop="20261224193400 +0800" channel="1675">
+    <title>武观天下</title>
+  </programme>
+  <programme start="20261224193400 +0800" stop="20261224204500 +0800" channel="1675">
+    <title>武林风</title>
+  </programme>
+  <programme start="20261224204500 +0800" stop="20261224221500 +0800" channel="1675">
+    <title>武林笼中对</title>
+  </programme>
+  <programme start="20261224221500 +0800" stop="20261224225400 +0800" channel="1675">
+    <title>武观天下</title>
+  </programme>
+  <programme start="20261224225400 +0800" stop="20261224234000 +0800" channel="1675">
+    <title>武道健康特约:开箱健康宝藏</title>
+  </programme>
+  <programme start="20261224234000 +0800" stop="20261225000000 +0800" channel="1675">
+    <title>巅峰擂台</title>
+  </programme>
   <programme start="20261224000000 +0800" stop="20261224001300 +0800" channel="29">
     <title>年会不能停</title>
   </programme>
@@ -142776,6 +143352,75 @@
   </programme>
   <programme start="20261225234000 +0800" stop="20261226000000 +0800" channel="1645">
     <title>名家讲戏</title>
+  </programme>
+  <programme start="20261225000000 +0800" stop="20261225032000 +0800" channel="1675">
+    <title>巅峰擂台</title>
+  </programme>
+  <programme start="20261225032000 +0800" stop="20261225040000 +0800" channel="1675">
+    <title>巅峰擂台</title>
+  </programme>
+  <programme start="20261225040000 +0800" stop="20261225050000 +0800" channel="1675">
+    <title>巅峰擂台</title>
+  </programme>
+  <programme start="20261225050000 +0800" stop="20261225054000 +0800" channel="1675">
+    <title>功夫课堂:少林连环拳</title>
+  </programme>
+  <programme start="20261225054000 +0800" stop="20261225062000 +0800" channel="1675">
+    <title>功夫课堂:太极缠丝功</title>
+  </programme>
+  <programme start="20261225062000 +0800" stop="20261225070000 +0800" channel="1675">
+    <title>功夫课堂:四势五行太极</title>
+  </programme>
+  <programme start="20261225070000 +0800" stop="20261225074000 +0800" channel="1675">
+    <title>功夫课堂:少林八段锦</title>
+  </programme>
+  <programme start="20261225074000 +0800" stop="20261225080000 +0800" channel="1675">
+    <title>啸谈武林:武脉寻踪</title>
+  </programme>
+  <programme start="20261225080000 +0800" stop="20261225082100 +0800" channel="1675">
+    <title>啸谈武林:武脉寻踪</title>
+  </programme>
+  <programme start="20261225082100 +0800" stop="20261225091100 +0800" channel="1675">
+    <title>武韵千年:纪录片系列展播</title>
+  </programme>
+  <programme start="20261225091100 +0800" stop="20261225093800 +0800" channel="1675">
+    <title>瑜伽课堂</title>
+  </programme>
+  <programme start="20261225093800 +0800" stop="20261225121800 +0800" channel="1675">
+    <title>巅峰擂台特约:ONE冠军赛</title>
+  </programme>
+  <programme start="20261225121800 +0800" stop="20261225125800 +0800" channel="1675">
+    <title>武观天下</title>
+  </programme>
+  <programme start="20261225125800 +0800" stop="20261225131800 +0800" channel="1675">
+    <title>功夫课堂:上班族坐式八段锦</title>
+  </programme>
+  <programme start="20261225131800 +0800" stop="20261225155900 +0800" channel="1675">
+    <title>巅峰擂台特约:ONE冠军赛</title>
+  </programme>
+  <programme start="20261225155900 +0800" stop="20261225183900 +0800" channel="1675">
+    <title>巅峰擂台</title>
+  </programme>
+  <programme start="20261225183900 +0800" stop="20261225185900 +0800" channel="1675">
+    <title>大话武林</title>
+  </programme>
+  <programme start="20261225185900 +0800" stop="20261225194000 +0800" channel="1675">
+    <title>武观天下</title>
+  </programme>
+  <programme start="20261225194000 +0800" stop="20261225204000 +0800" channel="1675">
+    <title>武林风</title>
+  </programme>
+  <programme start="20261225204000 +0800" stop="20261225222000 +0800" channel="1675">
+    <title>武林笼中对</title>
+  </programme>
+  <programme start="20261225222000 +0800" stop="20261225230000 +0800" channel="1675">
+    <title>武观天下</title>
+  </programme>
+  <programme start="20261225230000 +0800" stop="20261225234000 +0800" channel="1675">
+    <title>啸谈武林:武脉寻踪</title>
+  </programme>
+  <programme start="20261225234000 +0800" stop="20261226000000 +0800" channel="1675">
+    <title>巅峰擂台</title>
   </programme>
   <programme start="20261225000000 +0800" stop="20261225003800 +0800" channel="29">
     <title>余红旧事</title>
@@ -161437,6 +162082,165 @@
   <programme start="20261224232000 +0800" stop="20261224235900 +0800" channel="河南民生">
     <title lang="zh">棋牌汇扩大版</title>
     <desc lang="zh">《JJ棋牌汇》是河南电视台民生频道制作的一档棋牌文化节目。</desc>
+  </programme>
+  <programme start="20261223183900 +0800" stop="20261223185900 +0800" channel="武术世界">
+    <title lang="zh">大话武林</title>
+  </programme>
+  <programme start="20261223185900 +0800" stop="20261223194000 +0800" channel="武术世界">
+    <title lang="zh">武观天下</title>
+    <desc lang="zh">《武观天下》是武术世界频道的武术文化节目，以全球视野解读武术文化，展现中华武术的世界影响力。</desc>
+  </programme>
+  <programme start="20261223194000 +0800" stop="20261223204000 +0800" channel="武术世界">
+    <title lang="zh">武林风</title>
+    <desc lang="zh">武林风是河南电视台主办的一档以武术比赛为主要内容的电视节目。该栏目时长70分钟，以搏击比赛为主干，由《绝活》《名人》《表演》《参与》等四大版块组成。《武林风》是各种民间大师们展现娱乐节目的第一品牌，雄霸河南卫视周六晚间黄金时段，时长90分钟，全方位、多角度展现中华武学的博大精深，像王之亮展示了形意拳，武僧一龙展示少林功夫。目前该栏目“武林风中泰对抗赛”正进行得如火如荼。《武林风》栏目每年举行的六大国际赛事(中美、中欧、中日、中泰、中伊、中越)，为中国武术走向世界提供了很好的平台，同时也大大提高了《武林风》栏目的影响力。其将中国传统武术文化和现代电视艺术的完美结合，缤纷云集的武术套路、酣畅痛快的搏击场面、源远流长的文化底蕴、名星大腕现场助阵，节目收视率一直居高不下。由河南电视台倾力打造的大型武术娱乐节目《武术风》，在2004年元月3日晚20：05分隆重推出。精彩的对擂、缤纷的武艺，将在每周末的黄金时段，带领广大观众一同走进武林世界。《武术风》栏目是河南电视台卫星频道改版后推出的重头新栏目。整个栏目以宏扬中华武学文化、宣传河南省武术优势为己任，以“武术艺术化娱乐化”为指导，让观众在精彩与快乐中，体会“搏艺有道，娱乐无边”的魅力！该栏目定位独特，构思新颖，深具文化特色。整个节目全部在河南电视台1500 平米演播大厅录制，近期采用录播方式播出，最终进行现场直播（周播节目）。该节目的搏击参赛人员来自全国各地，在荧屏上切磋技艺、一决高低。其中，近期的比赛全部采用团体赛制，每期三场比赛，每场分两局，每局3分钟，局间休息30”，以三队选手点数之和决定胜负，每期产生一个擂主，连续获得3期的擂主和年度赛季累记5场获得擂主的参赛队将参加年终擂主总决赛，同时那些来自民间的武术绝艺、来自全国的武界名人、集欣赏、娱乐为一身的武术舞蹈、让观众参与拿大奖的那份欣喜，都将在《武林风》栏目中一一展示，让那些聪明才智之士，勇武有力之人，尽显现他们的英雄形象！该栏目目前是河南电视台收视率超强的栏目，博大精深的中华武术、精彩、刺激的武术对擂，将立体的、全方位的展现给观众。河南电视台《武林风》栏目是中国唯一一档武术、竞技、娱乐真男人节目，自2004年元月开播至今，已经成为河南台的标志性节目，全新的节目形式、前卫的时尚包装，使《武林风》的收视稳节节攀升。强大的市场份额，固定的收视群，独特的节目架构，新颖的节目形式让《武林风》迅速成为全国自办栏目耀眼的关注焦点，成为众多武术爱好者追逐的热碰目标，整个节目时长85分钟。2007年3月17日《武林风》再次改版，演绎由“新的精彩。改版后的武林风分四季进行，由《兄弟连之群雄逐鹿》和《明星兄弟连》组成。第一季是《兄弟连之群雄逐鹿》，由遭遇战、反击战、背水一战三个版块构成，分别由进2006武林风年终总决赛的百姓擂台选手分别带领东北虎、西北狼、梁山好汉、巴署神兵四支战队逐鹿中原，在武林风的擂台上充分展示草根英雄的风采，同时在节目中会有美女宾团的评审、预测、学艺等环节，调节现场气氛，增强与观众的互动，让来自民间的武林高手进行捉对厮杀，残酷角逐，让男人的勇敢、顽强、拼搏、汗水尽情挥洒，为《武林风》打造全新的平民擂台，为来自各个行业的武术爱好者提供创造自我的平台，积累了作战经验，贮备、开发了更具潜智的武术资源，为武林风走出国门奠定良好的基础。积累了丰富的经验。百姓擂台的开设培养了更具潜质的人才贮备了更为丰富的资源。当然，传统中华武术表演在每期都会出现，让观众领略中华功夫的博大精深。《武林风》获得2005年中国广播电视协会中国电视体育奖栏目类一等奖。《武林风》获得2006年中国广播电视协会中国电视体育奖栏目类二等奖。这个节目为扩大中国格斗比赛影响力做出了贡献。</desc>
+  </programme>
+  <programme start="20261223204000 +0800" stop="20261223222000 +0800" channel="武术世界">
+    <title lang="zh">武林笼中对</title>
+    <desc lang="zh">笼斗，全称笼中格斗，是指两名对手在一个八角形的围笼里进行格斗，通过没有任何限制的打斗招数直至将对手打倒认输为止的一种残酷比赛。该赛事以血腥暴力著名，是世界上最血腥最残酷的格斗运动之一。</desc>
+  </programme>
+  <programme start="20261223222000 +0800" stop="20261223230000 +0800" channel="武术世界">
+    <title lang="zh">武观天下</title>
+    <desc lang="zh">《武观天下》是武术世界频道的武术文化节目，以全球视野解读武术文化，展现中华武术的世界影响力。</desc>
+  </programme>
+  <programme start="20261223230000 +0800" stop="20261223234000 +0800" channel="武术世界">
+    <title lang="zh">啸谈武林:武脉寻踪</title>
+  </programme>
+  <programme start="20261223234000 +0800" stop="20261224000000 +0800" channel="武术世界">
+    <title lang="zh">巅峰擂台</title>
+    <desc lang="zh">《巅峰擂台》是武术世界频道的搏击赛事栏目，播出国内外顶级搏击比赛，展现格斗选手的技艺与拼搏精神。</desc>
+  </programme>
+  <programme start="20261224000000 +0800" stop="20261224050000 +0800" channel="武术世界">
+    <title lang="zh">巅峰擂台</title>
+    <desc lang="zh">《巅峰擂台》是武术世界频道的搏击赛事栏目，播出国内外顶级搏击比赛，展现格斗选手的技艺与拼搏精神。</desc>
+  </programme>
+  <programme start="20261224050000 +0800" stop="20261224054000 +0800" channel="武术世界">
+    <title lang="zh">功夫课堂:少林连环拳</title>
+    <desc lang="zh">《功夫课堂》是武术世界频道的武术教学节目，教授少林拳、太极拳等传统武术套路，传承中华武术文化。</desc>
+  </programme>
+  <programme start="20261224054000 +0800" stop="20261224062000 +0800" channel="武术世界">
+    <title lang="zh">功夫课堂:太极缠丝功</title>
+    <desc lang="zh">《功夫课堂》是武术世界频道的武术教学节目，教授少林拳、太极拳等传统武术套路，传承中华武术文化。</desc>
+  </programme>
+  <programme start="20261224062000 +0800" stop="20261224070000 +0800" channel="武术世界">
+    <title lang="zh">功夫课堂:四势五行太极</title>
+    <desc lang="zh">《功夫课堂》是武术世界频道的武术教学节目，教授少林拳、太极拳等传统武术套路，传承中华武术文化。</desc>
+  </programme>
+  <programme start="20261224070000 +0800" stop="20261224074000 +0800" channel="武术世界">
+    <title lang="zh">功夫课堂:少林八段锦</title>
+    <desc lang="zh">《功夫课堂》是武术世界频道的武术教学节目，教授少林拳、太极拳等传统武术套路，传承中华武术文化。</desc>
+  </programme>
+  <programme start="20261224074000 +0800" stop="20261224081100 +0800" channel="武术世界">
+    <title lang="zh">以武会影</title>
+    <desc lang="zh">《以武会影》是武术世界频道的武术电影展播栏目，播出经典功夫电影，展现中华武术的银幕魅力。</desc>
+  </programme>
+  <programme start="20261224081100 +0800" stop="20261224090600 +0800" channel="武术世界">
+    <title lang="zh">武韵千年:纪录片系列展播</title>
+  </programme>
+  <programme start="20261224090600 +0800" stop="20261224093300 +0800" channel="武术世界">
+    <title lang="zh">瑜伽课堂</title>
+    <desc lang="zh">《瑜伽课堂》是武术世界频道的瑜伽教学节目，教授瑜伽体式与呼吸法，帮助观众强身健体、调养身心。</desc>
+  </programme>
+  <programme start="20261224093300 +0800" stop="20261224121400 +0800" channel="武术世界">
+    <title lang="zh">巅峰擂台特约:ONE冠军赛</title>
+    <desc lang="zh">《ONE冠军赛》是亚洲顶级综合格斗赛事转播节目，呈现世界顶级格斗选手的精彩对决，展现综合格斗的魅力。</desc>
+  </programme>
+  <programme start="20261224121400 +0800" stop="20261224125300 +0800" channel="武术世界">
+    <title lang="zh">武观天下</title>
+    <desc lang="zh">《武观天下》是武术世界频道的武术文化节目，以全球视野解读武术文化，展现中华武术的世界影响力。</desc>
+  </programme>
+  <programme start="20261224125300 +0800" stop="20261224130400 +0800" channel="武术世界">
+    <title lang="zh">以武会影</title>
+    <desc lang="zh">《以武会影》是武术世界频道的武术电影展播栏目，播出经典功夫电影，展现中华武术的银幕魅力。</desc>
+  </programme>
+  <programme start="20261224130400 +0800" stop="20261224132400 +0800" channel="武术世界">
+    <title lang="zh">功夫课堂:办公室八段锦</title>
+    <desc lang="zh">《功夫课堂》是武术世界频道的武术教学节目，教授少林拳、太极拳等传统武术套路，传承中华武术文化。</desc>
+  </programme>
+  <programme start="20261224132400 +0800" stop="20261224160400 +0800" channel="武术世界">
+    <title lang="zh">巅峰擂台特约:ONE冠军赛</title>
+    <desc lang="zh">《ONE冠军赛》是亚洲顶级综合格斗赛事转播节目，呈现世界顶级格斗选手的精彩对决，展现综合格斗的魅力。</desc>
+  </programme>
+  <programme start="20261224160400 +0800" stop="20261224161400 +0800" channel="武术世界">
+    <title lang="zh">以武会影</title>
+    <desc lang="zh">《以武会影》是武术世界频道的武术电影展播栏目，播出经典功夫电影，展现中华武术的银幕魅力。</desc>
+  </programme>
+  <programme start="20261224161400 +0800" stop="20261224185400 +0800" channel="武术世界">
+    <title lang="zh">巅峰擂台</title>
+    <desc lang="zh">《巅峰擂台》是武术世界频道的搏击赛事栏目，播出国内外顶级搏击比赛，展现格斗选手的技艺与拼搏精神。</desc>
+  </programme>
+  <programme start="20261224185400 +0800" stop="20261224193400 +0800" channel="武术世界">
+    <title lang="zh">武观天下</title>
+    <desc lang="zh">《武观天下》是武术世界频道的武术文化节目，以全球视野解读武术文化，展现中华武术的世界影响力。</desc>
+  </programme>
+  <programme start="20261224193400 +0800" stop="20261224204500 +0800" channel="武术世界">
+    <title lang="zh">武林风</title>
+    <desc lang="zh">武林风是河南电视台主办的一档以武术比赛为主要内容的电视节目。该栏目时长70分钟，以搏击比赛为主干，由《绝活》《名人》《表演》《参与》等四大版块组成。《武林风》是各种民间大师们展现娱乐节目的第一品牌，雄霸河南卫视周六晚间黄金时段，时长90分钟，全方位、多角度展现中华武学的博大精深，像王之亮展示了形意拳，武僧一龙展示少林功夫。目前该栏目“武林风中泰对抗赛”正进行得如火如荼。《武林风》栏目每年举行的六大国际赛事(中美、中欧、中日、中泰、中伊、中越)，为中国武术走向世界提供了很好的平台，同时也大大提高了《武林风》栏目的影响力。其将中国传统武术文化和现代电视艺术的完美结合，缤纷云集的武术套路、酣畅痛快的搏击场面、源远流长的文化底蕴、名星大腕现场助阵，节目收视率一直居高不下。由河南电视台倾力打造的大型武术娱乐节目《武术风》，在2004年元月3日晚20：05分隆重推出。精彩的对擂、缤纷的武艺，将在每周末的黄金时段，带领广大观众一同走进武林世界。《武术风》栏目是河南电视台卫星频道改版后推出的重头新栏目。整个栏目以宏扬中华武学文化、宣传河南省武术优势为己任，以“武术艺术化娱乐化”为指导，让观众在精彩与快乐中，体会“搏艺有道，娱乐无边”的魅力！该栏目定位独特，构思新颖，深具文化特色。整个节目全部在河南电视台1500 平米演播大厅录制，近期采用录播方式播出，最终进行现场直播（周播节目）。该节目的搏击参赛人员来自全国各地，在荧屏上切磋技艺、一决高低。其中，近期的比赛全部采用团体赛制，每期三场比赛，每场分两局，每局3分钟，局间休息30”，以三队选手点数之和决定胜负，每期产生一个擂主，连续获得3期的擂主和年度赛季累记5场获得擂主的参赛队将参加年终擂主总决赛，同时那些来自民间的武术绝艺、来自全国的武界名人、集欣赏、娱乐为一身的武术舞蹈、让观众参与拿大奖的那份欣喜，都将在《武林风》栏目中一一展示，让那些聪明才智之士，勇武有力之人，尽显现他们的英雄形象！该栏目目前是河南电视台收视率超强的栏目，博大精深的中华武术、精彩、刺激的武术对擂，将立体的、全方位的展现给观众。河南电视台《武林风》栏目是中国唯一一档武术、竞技、娱乐真男人节目，自2004年元月开播至今，已经成为河南台的标志性节目，全新的节目形式、前卫的时尚包装，使《武林风》的收视稳节节攀升。强大的市场份额，固定的收视群，独特的节目架构，新颖的节目形式让《武林风》迅速成为全国自办栏目耀眼的关注焦点，成为众多武术爱好者追逐的热碰目标，整个节目时长85分钟。2007年3月17日《武林风》再次改版，演绎由“新的精彩。改版后的武林风分四季进行，由《兄弟连之群雄逐鹿》和《明星兄弟连》组成。第一季是《兄弟连之群雄逐鹿》，由遭遇战、反击战、背水一战三个版块构成，分别由进2006武林风年终总决赛的百姓擂台选手分别带领东北虎、西北狼、梁山好汉、巴署神兵四支战队逐鹿中原，在武林风的擂台上充分展示草根英雄的风采，同时在节目中会有美女宾团的评审、预测、学艺等环节，调节现场气氛，增强与观众的互动，让来自民间的武林高手进行捉对厮杀，残酷角逐，让男人的勇敢、顽强、拼搏、汗水尽情挥洒，为《武林风》打造全新的平民擂台，为来自各个行业的武术爱好者提供创造自我的平台，积累了作战经验，贮备、开发了更具潜智的武术资源，为武林风走出国门奠定良好的基础。积累了丰富的经验。百姓擂台的开设培养了更具潜质的人才贮备了更为丰富的资源。当然，传统中华武术表演在每期都会出现，让观众领略中华功夫的博大精深。《武林风》获得2005年中国广播电视协会中国电视体育奖栏目类一等奖。《武林风》获得2006年中国广播电视协会中国电视体育奖栏目类二等奖。这个节目为扩大中国格斗比赛影响力做出了贡献。</desc>
+  </programme>
+  <programme start="20261224204500 +0800" stop="20261224221500 +0800" channel="武术世界">
+    <title lang="zh">武林笼中对</title>
+    <desc lang="zh">笼斗，全称笼中格斗，是指两名对手在一个八角形的围笼里进行格斗，通过没有任何限制的打斗招数直至将对手打倒认输为止的一种残酷比赛。该赛事以血腥暴力著名，是世界上最血腥最残酷的格斗运动之一。</desc>
+  </programme>
+  <programme start="20261224221500 +0800" stop="20261224225400 +0800" channel="武术世界">
+    <title lang="zh">武观天下</title>
+    <desc lang="zh">《武观天下》是武术世界频道的武术文化节目，以全球视野解读武术文化，展现中华武术的世界影响力。</desc>
+  </programme>
+  <programme start="20261224225400 +0800" stop="20261224234000 +0800" channel="武术世界">
+    <title lang="zh">武道健康特约:开箱健康宝藏</title>
+    <desc lang="zh">《武道健康》是武术世界频道的健康养生节目，结合武术与养生理念，传递科学健身与养生保健知识。</desc>
+  </programme>
+  <programme start="20261224234000 +0800" stop="20261225000000 +0800" channel="武术世界">
+    <title lang="zh">巅峰擂台</title>
+    <desc lang="zh">《巅峰擂台》是武术世界频道的搏击赛事栏目，播出国内外顶级搏击比赛，展现格斗选手的技艺与拼搏精神。</desc>
+  </programme>
+  <programme start="20261225000000 +0800" stop="20261225050000 +0800" channel="武术世界">
+    <title lang="zh">巅峰擂台</title>
+    <desc lang="zh">《巅峰擂台》是武术世界频道的搏击赛事栏目，播出国内外顶级搏击比赛，展现格斗选手的技艺与拼搏精神。</desc>
+  </programme>
+  <programme start="20261225050000 +0800" stop="20261225054000 +0800" channel="武术世界">
+    <title lang="zh">功夫课堂:少林连环拳</title>
+    <desc lang="zh">《功夫课堂》是武术世界频道的武术教学节目，教授少林拳、太极拳等传统武术套路，传承中华武术文化。</desc>
+  </programme>
+  <programme start="20261225054000 +0800" stop="20261225062000 +0800" channel="武术世界">
+    <title lang="zh">功夫课堂:太极缠丝功</title>
+    <desc lang="zh">《功夫课堂》是武术世界频道的武术教学节目，教授少林拳、太极拳等传统武术套路，传承中华武术文化。</desc>
+  </programme>
+  <programme start="20261225062000 +0800" stop="20261225070000 +0800" channel="武术世界">
+    <title lang="zh">功夫课堂:四势五行太极</title>
+    <desc lang="zh">《功夫课堂》是武术世界频道的武术教学节目，教授少林拳、太极拳等传统武术套路，传承中华武术文化。</desc>
+  </programme>
+  <programme start="20261225070000 +0800" stop="20261225074000 +0800" channel="武术世界">
+    <title lang="zh">功夫课堂:少林八段锦</title>
+    <desc lang="zh">《功夫课堂》是武术世界频道的武术教学节目，教授少林拳、太极拳等传统武术套路，传承中华武术文化。</desc>
+  </programme>
+  <programme start="20261225074000 +0800" stop="20261225082100 +0800" channel="武术世界">
+    <title lang="zh">啸谈武林:武脉寻踪</title>
+  </programme>
+  <programme start="20261225082100 +0800" stop="20261225091100 +0800" channel="武术世界">
+    <title lang="zh">武韵千年:纪录片系列展播</title>
+  </programme>
+  <programme start="20261225091100 +0800" stop="20261225093800 +0800" channel="武术世界">
+    <title lang="zh">瑜伽课堂</title>
+    <desc lang="zh">《瑜伽课堂》是武术世界频道的瑜伽教学节目，教授瑜伽体式与呼吸法，帮助观众强身健体、调养身心。</desc>
+  </programme>
+  <programme start="20261225093800 +0800" stop="20261225121800 +0800" channel="武术世界">
+    <title lang="zh">巅峰擂台特约:ONE冠军赛</title>
+    <desc lang="zh">《ONE冠军赛》是亚洲顶级综合格斗赛事转播节目，呈现世界顶级格斗选手的精彩对决，展现综合格斗的魅力。</desc>
+  </programme>
+  <programme start="20261225121800 +0800" stop="20261225125800 +0800" channel="武术世界">
+    <title lang="zh">武观天下</title>
+    <desc lang="zh">《武观天下》是武术世界频道的武术文化节目，以全球视野解读武术文化，展现中华武术的世界影响力。</desc>
+  </programme>
+  <programme start="20261225125800 +0800" stop="20261225131800 +0800" channel="武术世界">
+    <title lang="zh">功夫课堂:上班族坐式八段锦</title>
+    <desc lang="zh">《功夫课堂》是武术世界频道的武术教学节目，教授少林拳、太极拳等传统武术套路，传承中华武术文化。</desc>
+  </programme>
+  <programme start="20261225131800 +0800" stop="20261225155900 +0800" channel="武术世界">
+    <title lang="zh">巅峰擂台特约:ONE冠军赛</title>
+    <desc lang="zh">《ONE冠军赛》是亚洲顶级综合格斗赛事转播节目，呈现世界顶级格斗选手的精彩对决，展现综合格斗的魅力。</desc>
+  </programme>
+  <programme start="20261225155900 +0800" stop="20261225183900 +0800" channel="武术世界">
+    <title lang="zh">巅峰擂台</title>
+    <desc lang="zh">《巅峰擂台》是武术世界频道的搏击赛事栏目，播出国内外顶级搏击比赛，展现格斗选手的技艺与拼搏精神。</desc>
   </programme>
   <programme start="20261223180000 +0800" stop="20261223184000 +0800" channel="文物宝库">
     <title lang="zh">华豫鉴赏</title>
