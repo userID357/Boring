@@ -2,8 +2,7 @@ import re
 import io
 import json
 import requests
-from pathlib import
-Path
+from pathlib import Path
 from urllib.parse import quote
 from PIL import Image
 
