@@ -121,14 +121,22 @@ def cctv_num(name):
     return int(m.group(1)) if m else None
 
 
+import colorsys
+
 def is_red_enough(img_bytes):
+    """
+    硬判红：
+    1) 转 HSV，只认 H 在红区（<15° 或 >345°）且 S>0.55 且 V>0.45 的像素
+    2) 这些“纯红像素”占不透明像素比例 >= 0.12
+    3) 半透明像素占比 < 0.15 视为矢量（给细红边留余地：比例>=0.08 也收）
+    银灰(R≈G≈B) S≈0 → 直接 0；白 S≈0 → 0；粉红 S 够但 H 偏、占比低 → 过不来
+    """
     try:
         im = Image.open(io.BytesIO(img_bytes)).convert("RGBA")
         im.thumbnail((96, 96))
         px = im.load()
         w, h = im.size
         opaque = red = semi = 0
-        dom_sum = 0.0
         for y in range(h):
             for x in range(w):
                 r, g, b, a = px[x, y]
@@ -137,22 +145,22 @@ def is_red_enough(img_bytes):
                 opaque += 1
                 if 32 <= a < 240:
                     semi += 1
-                if r >= RED_MIN_R and r > g * RED_DOM_G and r > b * RED_DOM_B:
+                # 转 HSV 判纯红
+                hh, ss, vv = colorsys.rgb_to_hsv(r/255.0, g/255.0, b/255.0)
+                deg = hh * 360.0
+                if (deg <= 15.0 or deg >= 345.0) and ss >= 0.55 and vv >= 0.45:
                     red += 1
-                    dom_sum += r / max(g, b, 1)
         if opaque == 0:
             return False, 0.0
         ratio = red / opaque
-        avg_dom = dom_sum / red if red else 0.0
-        is_vec = (semi / opaque) < SEMI_TRANS_VECTOR_MAX
-        if ratio >= RED_RATIO_HARD and avg_dom >= RED_DOM_G:
+        is_vec = (semi / opaque) < 0.15
+        if ratio >= 0.12:
             return True, ratio
-        if is_vec and ratio >= RED_RATIO_VECTOR_LOOSE and avg_dom >= VECTOR_DOM_LOOSE:
+        if is_vec and ratio >= 0.08:
             return True, ratio
         return False, ratio
     except Exception:
         return False, 0.0
-
 
 def need_force_red(std_name, group_name, red_digital_set):
     if not group_name:
