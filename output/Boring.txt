@@ -1,4 +1,4 @@
-# Boring 重新分组  20261224-12:57
+# Boring 重新分组  20261224-13:07
 超高清,#genre#
 CCTV4K,http://113.101.245.224:9988/udp/239.77.0.194:5146
 CCTV4K,http://113.101.245.224:9988/udp/239.77.0.174:5146
@@ -10070,7 +10070,7 @@ CETV2,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/cetv2/50/20240709/inde
 河南卫视,http://121.199.48.54/live1/hatv.m3u8?id=hawshd&usign=v86cak0v3OACGPqNp9J4Nw
 河南卫视,http://58.57.40.22:9901/tsfile/live/1048_1.m3u8
 河南卫视,http://114.228.118.207:7788/790187291
-河南卫视,http://tvcdn.stream3.hndt.com/tv/65c4a6d5017e1000b2b6ea2500000000_transios/playlist.m3u8?wsSecret=3943d4051fe99635f673ba84a2c151cc&wsTime=1798099480
+河南卫视,http://tvcdn.stream3.hndt.com/tv/65c4a6d5017e1000b2b6ea2500000000_transios/playlist.m3u8?wsSecret=61884f636678cb60e2fda025655e99a9&wsTime=1798102989
 河南卫视,http://182.91.124.224:8801/tsfile/live/1063_1.m3u8?key=txiptv&playlive=0&authid=0
 河南卫视,http://lxajh.top/tv/hn.php?id=hnws
 河南卫视,http://114.241.110.52:85/tsfile/live/34/1034_1.m3u8?key=txiptv
@@ -10169,15 +10169,15 @@ CETV2,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/cetv2/50/20240709/inde
 梨园,https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=f9c640e624b4825d88524609db4d8239&wsTime=1798081409
 梨园,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/ydcmc/50/20251225/index.m3u8?msisdn=2026122404025480f94eae018b4d84ad652cc9a558755c&mdspid=&spid=600697&netType=0&sid=5910022344&pid=2028597139&timestamp=20261224040254&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=961930369&ParentNodeID=-99&assertID=5910022344&client_ip=218.28.233.106&SecurityKey=20261224040254&promotionId=&mvid=5900006785&mcid=500020&playurlVersion=WX-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=5e811165451aa86de053c6bdbff3d544
 梨园,http://1.94.31.214/php/hntv.php?id=hnly
-梨园,https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=f226a752884c3759ef8a72bd0f42877e&wsTime=1798099480
+梨园,https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=259885425af526c0481ead02c98180f4&wsTime=1798102989
 梨园,http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/ydcmc/50/20251225/index.m3u8?msisdn=20261224120254f9b8272cd341497c9fe71e2b67359bee&mdspid=&spid=600697&netType=0&sid=5910022344&pid=2028597139&timestamp=20261224120254&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=961930369&ParentNodeID=-99&assertID=5910022344&client_ip=218.28.233.106&SecurityKey=20261224120254&promotionId=&mvid=5900006785&mcid=500020&playurlVersion=WX-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=bd8c66eedb96717df953e832f54ffcb7
-文物宝库,https://dxtx.hntv.tv/live/wwbk.m3u8?txSecret=317b89626134fd6bea6e129455b5ff18&txTime=7C4C635C&wsSecret=6b32841f5af0c8cd8233580b3674205c&wsTime=1798099480
-20261224-12:57-- ,#genre#
-xymm(ysp) 20261224-12:57 在线--,dummy://status
-jsnzkpg 20261224-12:57 在线--,dummy://status
+文物宝库,https://dxtx.hntv.tv/live/wwbk.m3u8?txSecret=317b89626134fd6bea6e129455b5ff18&txTime=7C4C635C&wsSecret=84076342cb852fa29a69e0728092285b&wsTime=1798102989
+20261224-13:07-- ,#genre#
+xymm(ysp) 20261224-13:07 在线--,dummy://status
+jsnzkpg 20261224-13:07 在线--,dummy://status
 iptvz 20261224-01:55 在线--,dummy://status
 jn950 20261224-06:25 在线--,dummy://status
 CCSH 20261224-07:53 在线--,dummy://status
 vbskycn 20261224-12:08 在线--,dummy://status
 cs3306 20261224-03:44 在线--,dummy://status
-Sup0901 20261224-12:05 在线--,dummy://status
+Sup0901 20261224-13:05 在线--,dummy://status
