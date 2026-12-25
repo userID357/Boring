@@ -303,6 +303,62 @@
     "黑龙江卫视": {
       "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E9%BB%91%E9%BE%99%E6%B1%9F%E5%8D%AB%E8%A7%86.png",
       "red": false
+    },
+    "兵器科技": {
+      "url": "https://raw.githubusercontent.com/samkolau/TVLOGO/main/logo/CCTV/CCTV%E5%85%B5%E5%99%A8%E7%A7%91%E6%8A%80.png",
+      "red": true
+    },
+    "北京卫视4K": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%864K.png",
+      "red": false
+    },
+    "卫生健康": {
+      "url": "https://raw.githubusercontent.com/samkolau/TVLOGO/main/logo/CCTV/CCTV%E5%8D%AB%E7%94%9F%E5%81%A5%E5%BA%B7.png",
+      "red": true
+    },
+    "发现之旅": {
+      "url": "https://raw.githubusercontent.com/samkolau/TVLOGO/main/logo/CCTV/CCTV%E5%8F%91%E7%8E%B0%E4%B9%8B%E6%97%85.png",
+      "red": true
+    },
+    "天元围棋": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E5%A4%A9%E5%85%83%E5%9B%B4%E6%A3%8B.png",
+      "red": false
+    },
+    "央视文化精品": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E6%96%87%E5%8C%96%E7%B2%BE%E5%93%81.png",
+      "red": true
+    },
+    "广东卫视4K": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E5%B9%BF%E4%B8%9C%E5%8D%AB%E8%A7%864K.png",
+      "red": false
+    },
+    "文物宝库": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E6%96%87%E7%89%A9%E5%AE%9D%E5%BA%93.png",
+      "red": false
+    },
+    "梨园": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E6%B2%B3%E5%8D%97%E6%A2%A8%E5%9B%AD.png",
+      "red": false
+    },
+    "河南民生": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E6%B2%B3%E5%8D%97%E6%B0%91%E7%94%9F.png",
+      "red": false
+    },
+    "河南都市": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E6%B2%B3%E5%8D%97%E9%83%BD%E5%B8%82.png",
+      "red": false
+    },
+    "环球奇观": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E7%8E%AF%E7%90%83%E5%A5%87%E8%A7%82.png",
+      "red": false
+    },
+    "电视指南": {
+      "url": "https://raw.githubusercontent.com/samkolau/TVLOGO/main/logo/CCTV/CCTV%E7%94%B5%E8%A7%86%E6%8C%87%E5%8D%97.png",
+      "red": true
+    },
+    "老故事": {
+      "url": "https://raw.githubusercontent.com/samkolau/TVLOGO/main/logo/CCTV/CCTV%E8%80%81%E6%95%85%E4%BA%8B.png",
+      "red": true
     }
   }
 }
