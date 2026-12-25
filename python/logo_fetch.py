@@ -261,11 +261,6 @@ def main():
         want = norm(std_clean)
 
         names_to_try = [std_clean]
-# 归一名自身去噪（去 CCTV 前缀/横杠/空格/HD）也试一次
-        bare = re.sub(r'(hd|sd|高清|综合|新闻|财经|体育|电影|纪录|科教|少儿|军事|音乐|戏曲|综艺|中文国际|英语)', '', clean_name(std_clean))
-        bare = re.sub(r'^cctv[\s\-_]*', '', bare, flags=re.I).strip()
-        if bare and bare != std_clean:
-            names_to_try.append(bare)
         for a, s in alias_to_std.items():
             if s == std:
                 names_to_try.append(clean_name(a))
