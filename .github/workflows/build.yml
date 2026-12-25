@@ -6,9 +6,9 @@ permissions:
 on:
   push:
     paths:
-      - 'sources/sources.txt'
-      - 'sources/epg_sources.txt'
-      - 'sources/logo_sources.txt'
+      - '**/sources.txt'
+      - '**/logo_sources.txt'
+      - '**/epg_sources.txt'
   schedule:
     - cron: '0 */4 * * *'
   workflow_dispatch:
@@ -33,7 +33,9 @@ jobs:
     if: >
       github.event_name == 'schedule' ||
       github.event_name == 'workflow_dispatch' ||
-      contains(github.event.head_commit.modified, 'sources/sources.txt')
+      contains(github.event.head_commit.modified, 'sources.txt') ||
+      contains(github.event.head_commit.added, 'sources.txt') ||
+      contains(github.event.head_commit.removed, 'sources.txt')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -54,6 +56,7 @@ jobs:
           git commit -m "chore(boring): auto rebuild Boring.txt [skip ci]"
           git stash push -u -m wip-before-rebase || true
           git pull --rebase origin main
+          git stash pop || true
           git push origin main
           echo "📦 pushed: output/Boring.txt"
 
@@ -65,8 +68,12 @@ jobs:
       (
         github.event_name == 'schedule' ||
         (github.event_name == 'workflow_dispatch' && (inputs.target == 'all' || inputs.target == 'epg')) ||
-        contains(github.event.head_commit.modified, 'sources/epg_sources.txt') ||
-        contains(github.event.head_commit.modified, 'python/epg_patch.py')
+        contains(github.event.head_commit.modified, 'epg_sources') ||
+        contains(github.event.head_commit.added, 'epg_sources') ||
+        contains(github.event.head_commit.removed, 'epg_sources') ||
+        contains(github.event.head_commit.modified, 'epg_patch') ||
+        contains(github.event.head_commit.added, 'epg_patch') ||
+        contains(github.event.head_commit.removed, 'epg_patch')
       )
     runs-on: ubuntu-latest
     steps:
@@ -88,6 +95,7 @@ jobs:
           git commit -m "chore(epg): auto rebuild epg.xml(.gz) [skip ci]"
           git stash push -u -m wip-before-rebase || true
           git pull --rebase origin main
+          git stash pop || true
           git push origin main
           echo "📦 pushed: output/epg.xml output/epg.xml.gz"
 
@@ -99,11 +107,9 @@ jobs:
       (needs.epg.result == 'success' || needs.epg.result == 'skipped') &&
       (
         (github.event_name == 'workflow_dispatch' && (inputs.target == 'all' || inputs.target == 'logo')) ||
-        contains(github.event.head_commit.modified, 'sources/logo_sources.txt') ||
-        contains(github.event.head_commit.modified, 'rules/channel_name_whitelist.txt') ||
-        contains(github.event.head_commit.modified, 'rules/logo_redwrite_digital.txt') ||
-        contains(github.event.head_commit.modified, 'output/logo/') ||
-        contains(github.event.head_commit.removed, 'output/logo/')
+        contains(github.event.head_commit.modified, 'logo_sources') ||
+        contains(github.event.head_commit.added, 'logo_sources') ||
+        contains(github.event.head_commit.removed, 'logo_sources')        
       )
     runs-on: ubuntu-latest
     steps:
@@ -125,5 +131,6 @@ jobs:
           git commit -m "chore(logo): refetch logos [skip ci]"
           git stash push -u -m wip-before-rebase || true
           git pull --rebase origin main
+          git stash pop || true
           git push origin main
           echo "📦 pushed: output/logo state/logo_state.json"
