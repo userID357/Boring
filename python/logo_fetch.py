@@ -166,7 +166,7 @@ def is_red_enough(img_bytes):
                 if a < 32:
                     continue
                 opaque += 1
-                if r >= 90 and r > g * 1.5 and r > b * 1.5:
+                if r >= 70 and r > g * 1.3 and r > b * 1.3:
                     mask[y][x] = True
                     red_px += 1
         if opaque == 0 or red_px == 0:
