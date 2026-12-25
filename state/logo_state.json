@@ -359,6 +359,10 @@
     "老故事": {
       "url": "https://raw.githubusercontent.com/samkolau/TVLOGO/main/logo/CCTV/CCTV%E8%80%81%E6%95%85%E4%BA%8B.png",
       "red": true
+    },
+    "武术世界": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E6%AD%A6%E6%9C%AF%E4%B8%96%E7%95%8C.png",
+      "red": false
     }
   }
 }
