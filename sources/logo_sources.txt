@@ -1,3 +1,3 @@
-https://raw.githubusercontent.com/CodeNimble2026/tvlogo/main/{name}.png
+https://raw.githubusercontent.com/samkolau/TVLOGO/main/logo/CCTV/{name}.png
 https://gitee.com/mytv-android/myTVlogo/raw/master/img/{name}.png
 https://raw.githubusercontent.com/fanmingming/live/main/tv/{name}.png
