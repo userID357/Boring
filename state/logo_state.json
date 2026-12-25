@@ -1,0 +1,308 @@
+{
+  "fetched": {
+    "CCTV1": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CCTV1.png",
+      "red": false
+    },
+    "CCTV10": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CCTV10.png",
+      "red": false
+    },
+    "CCTV11": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CCTV11.png",
+      "red": false
+    },
+    "CCTV12": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CCTV12.png",
+      "red": false
+    },
+    "CCTV13": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CCTV13.png",
+      "red": false
+    },
+    "CCTV14": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CCTV14.png",
+      "red": false
+    },
+    "CCTV15": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CCTV15.png",
+      "red": false
+    },
+    "CCTV16": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CCTV16.png",
+      "red": false
+    },
+    "CCTV17": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CCTV17.png",
+      "red": false
+    },
+    "CCTV2": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CCTV2.png",
+      "red": false
+    },
+    "CCTV3": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CCTV3.png",
+      "red": false
+    },
+    "CCTV4": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CCTV4.png",
+      "red": false
+    },
+    "CCTV4K": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CCTV4K.png",
+      "red": true
+    },
+    "CCTV4欧洲": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CCTV4%E6%AC%A7%E6%B4%B2.png",
+      "red": false
+    },
+    "CCTV4美洲": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CCTV4%E7%BE%8E%E6%B4%B2.png",
+      "red": false
+    },
+    "CCTV5": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CCTV5.png",
+      "red": false
+    },
+    "CCTV5+": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CCTV5%2B.png",
+      "red": false
+    },
+    "CCTV6": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CCTV6.png",
+      "red": false
+    },
+    "CCTV7": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CCTV7.png",
+      "red": false
+    },
+    "CCTV8": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CCTV8.png",
+      "red": false
+    },
+    "CCTV8K": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CCTV8K.png",
+      "red": true
+    },
+    "CCTV9": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CCTV9.png",
+      "red": false
+    },
+    "CETV1": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CETV1.png",
+      "red": false
+    },
+    "CETV2": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CETV2.png",
+      "red": false
+    },
+    "CETV3": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CETV3.png",
+      "red": false
+    },
+    "CETV4": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CETV4.png",
+      "red": false
+    },
+    "CGTN": {
+      "url": "https://raw.githubusercontent.com/samkolau/TVLOGO/main/logo/CCTV/CGTN.png",
+      "red": false
+    },
+    "CGTN俄语": {
+      "url": "https://raw.githubusercontent.com/samkolau/TVLOGO/main/logo/CCTV/CGTN%E4%BF%84%E8%AF%AD.png",
+      "red": false
+    },
+    "CGTN法语": {
+      "url": "https://raw.githubusercontent.com/samkolau/TVLOGO/main/logo/CCTV/CGTN%E6%B3%95%E8%AF%AD.png",
+      "red": false
+    },
+    "CGTN纪录": {
+      "url": "https://raw.githubusercontent.com/samkolau/TVLOGO/main/logo/CCTV/CGTN%E7%BA%AA%E5%BD%95.png",
+      "red": false
+    },
+    "CGTN西语": {
+      "url": "https://raw.githubusercontent.com/samkolau/TVLOGO/main/logo/CCTV/CGTN%E8%A5%BF%E8%AF%AD.png",
+      "red": false
+    },
+    "CGTN阿语": {
+      "url": "https://raw.githubusercontent.com/samkolau/TVLOGO/main/logo/CCTV/CGTN%E9%98%BF%E8%AF%AD.png",
+      "red": false
+    },
+    "CHC动作电影": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CHC%E5%8A%A8%E4%BD%9C%E7%94%B5%E5%BD%B1.png",
+      "red": false
+    },
+    "CHC家庭影院": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CHC%E5%AE%B6%E5%BA%AD%E5%BD%B1%E9%99%A2.png",
+      "red": false
+    },
+    "CHC影迷电影": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/CHC%E5%BD%B1%E8%BF%B7%E7%94%B5%E5%BD%B1.png",
+      "red": false
+    },
+    "世界地理": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E4%B8%96%E7%95%8C%E5%9C%B0%E7%90%86.png",
+      "red": true
+    },
+    "东方卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E4%B8%9C%E6%96%B9%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "书画": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E4%B9%A6%E7%94%BB.png",
+      "red": false
+    },
+    "云南卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E4%BA%91%E5%8D%97%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "内蒙古卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E5%86%85%E8%92%99%E5%8F%A4%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "北京卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E5%8C%97%E4%BA%AC%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "吉林卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E5%90%89%E6%9E%97%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "四川卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E5%9B%9B%E5%B7%9D%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "天津卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E5%A4%A9%E6%B4%A5%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "央视台球": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E5%A4%AE%E8%A7%86%E5%8F%B0%E7%90%83.png",
+      "red": true
+    },
+    "女性时尚": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E5%A5%B3%E6%80%A7%E6%97%B6%E5%B0%9A.png",
+      "red": true
+    },
+    "宁夏卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E5%AE%81%E5%A4%8F%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "安徽卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E5%AE%89%E5%BE%BD%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "山东卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E5%B1%B1%E4%B8%9C%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "山西卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E5%B1%B1%E8%A5%BF%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "广东卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E5%B9%BF%E4%B8%9C%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "广西卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E5%B9%BF%E8%A5%BF%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "怀旧剧场": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E6%80%80%E6%97%A7%E5%89%A7%E5%9C%BA.png",
+      "red": true
+    },
+    "新疆卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E6%96%B0%E7%96%86%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "江苏卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E6%B1%9F%E8%8B%8F%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "江西卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E6%B1%9F%E8%A5%BF%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "河北卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E6%B2%B3%E5%8C%97%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "河南卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E6%B2%B3%E5%8D%97%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "浙江卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E6%B5%99%E6%B1%9F%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "海南卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E6%B5%B7%E5%8D%97%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "湖北卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E6%B9%96%E5%8C%97%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "湖南卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E6%B9%96%E5%8D%97%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "甘肃卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E7%94%98%E8%82%83%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "第一剧场": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E7%AC%AC%E4%B8%80%E5%89%A7%E5%9C%BA.png",
+      "red": true
+    },
+    "西藏卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E8%A5%BF%E8%97%8F%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "贵州卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E8%B4%B5%E5%B7%9E%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "辽宁卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E8%BE%BD%E5%AE%81%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "重庆卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E9%87%8D%E5%BA%86%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "重温经典": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E9%87%8D%E6%B8%A9%E7%BB%8F%E5%85%B8.png",
+      "red": false
+    },
+    "陕西卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E9%99%95%E8%A5%BF%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "青海卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E9%9D%92%E6%B5%B7%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    },
+    "风云剧场": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E9%A3%8E%E4%BA%91%E5%89%A7%E5%9C%BA.png",
+      "red": true
+    },
+    "风云足球": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E9%A3%8E%E4%BA%91%E8%B6%B3%E7%90%83.png",
+      "red": true
+    },
+    "风云音乐": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E9%A3%8E%E4%BA%91%E9%9F%B3%E4%B9%90.png",
+      "red": true
+    },
+    "高尔夫网球": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E9%AB%98%E5%B0%94%E5%A4%AB%E7%BD%91%E7%90%83.png",
+      "red": false
+    },
+    "黑龙江卫视": {
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/%E9%BB%91%E9%BE%99%E6%B1%9F%E5%8D%AB%E8%A7%86.png",
+      "red": false
+    }
+  }
+}
