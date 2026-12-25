@@ -240,17 +240,28 @@ def src_status(url, body, alias=None):
         state[url] = {"t": up_t, "md5": cur_md5, "st": st}
         return st, up_t
 
+        # 自建源：首次空；再次比 md5，变→优先用 Last-Modified，没头才用 stamp；不变沿用
     if not prev_md5:
         up_t = None
     else:
         if cur_md5 and cur_md5 != prev_md5:
-            up_t = stamp
+            up_t = None
+            try:
+                req = urllib.request.Request(url, method="HEAD", headers={
+                    "User-Agent": "Mozilla/5.0", "Accept": "*/*",
+                })
+                with urllib.request.urlopen(req, timeout=8, context=SSL_CTX) as r:
+                    lm = r.headers.get("Last-Modified")
+                if lm:
+                    from email.utils import parsedate_to_datetime
+                    d = parsedate_to_datetime(lm).astimezone(timezone(timedelta(hours=8)))
+                    up_t = d.strftime("%Y%m%d-%H:%M")
+            except Exception:
+                up_t = None
+            if not up_t:
+                up_t = stamp
         else:
             up_t = prev_t
-    st = "在线" if ok_now else "离线"
-    state[url] = {"t": up_t, "md5": cur_md5, "st": st}
-    return st, up_t
-
 
 # ---------- 拉订阅 ----------
 raw_channels = []
