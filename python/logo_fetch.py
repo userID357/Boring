@@ -191,7 +191,7 @@ def is_red_enough(img_bytes):
                 best = max(best, cnt)
         ratio_all = red_px / opaque
         blob_ratio = best / opaque
-        if blob_ratio >= 0.03 and ratio_all >= 0.02:
+        if blob_ratio >= 0.008 and ratio_all >= 0.006:
             return True, blob_ratio
         if (best / (w*h)) >= 0.02 and ratio_all >= 0.015:   # 小图兜底
             return True, blob_ratio
@@ -210,9 +210,7 @@ def need_force_red(std_name, group_name, red_digital_set):
         return True
     return False
 
-
 def fetch_pick_quiet(cand_urls, prefer_red, session):
-    print(f"[DBG] prefer_red={prefer_red} cands={cand_urls}")
     best_red = None
     for u in cand_urls:
         try:
@@ -220,17 +218,18 @@ def fetch_pick_quiet(cand_urls, prefer_red, session):
             r.raise_for_status()
             data = r.content
             ok, ratio = is_red_enough(data)
+            print(f"[DBG]   {u[-52:]} ok={ok} ratio={ratio:.4f}")
             if not prefer_red:
                 return u, data, False, ratio
             if ok:
                 if best_red is None or ratio > best_red[3]:
                     best_red = (u, data, True, ratio)
-        except Exception:
+        except Exception as e:
+            print(f"[DBG]   ERR {u[-52:]} {repr(e)[:60]}")
             continue
     if prefer_red:
         return best_red if best_red else (None, None, False, 0.0)
     return (None, None, False, 0.0)
-
 
 def main():
     alias_to_std = load_alias()
@@ -291,6 +290,7 @@ def main():
                 print(f"[MISS-RED] {std}")
             continue
 
+        print(f"[DBG] >>> {std} prefer_red={prefer_red} cands={len(cand_urls)}")
         url, data, red_ok, ratio = fetch_pick_quiet(cand_urls, prefer_red, session)
 
         if data:
