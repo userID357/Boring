@@ -277,10 +277,13 @@ def main():
 
         prefer_red = need_force_red(std, std_group.get(std, ""), red_digital)
         out_path = OUTPUT_LOGO / f"{std}.png"
-        old_url = fetched.get(std)
+        
+        old = fetched.get(std)
+        old_url = old.get("url") if isinstance(old, dict) else old
+        old_red = old.get("red") if isinstance(old, dict) else None
 
-        if (not prefer_red) and out_path.exists() and old_url in cand_urls:
-            continue
+        if (not prefer_red) and out_path.exists() and old_url in cand_urls and old_red is False:
+            continue   # 只有“以前也非强制 + 文件在 + 旧URL还在候选”才 SKIP
 
         if not cand_urls:
             if prefer_red:
@@ -296,7 +299,7 @@ def main():
                     print(f"[MISS-RED] {std}")
                     continue
             out_path.write_bytes(data)
-            fetched[std] = url
+            fetched[std] = {"url": url, "red": bool(prefer_red)}
         else:
             if prefer_red:
                 print(f"[MISS-RED] {std}")
