@@ -66,17 +66,20 @@ def match_ok(src_norm, want_norm):
         return src_norm == want_norm
     return src_norm == want_norm or want_norm in src_norm or src_norm in want_norm
 
-
 def load_alias():
     data = json.loads((RULES / "alias.json").read_text(encoding="utf-8"))
     alias_to_std = {}
     for std, aliases in data.items():
         s = clean_name(std)
-        alias_to_std[s] = s
-        for a in aliases:
-            alias_to_std[clean_name(a)] = s
+        alias_to_std[s] = s                      # 键自己也算一个候选名
+        arr = aliases if isinstance(aliases, list) else [aliases]
+        for a in arr:
+            k = clean_name(a)
+            if k in alias_to_std and alias_to_std[k] != s:
+                print(f"[ALIAS-CONFLICT] {k} 挂 {alias_to_std[k]} 和 {s}，忽略后者")
+                continue
+            alias_to_std[k] = s
     return alias_to_std
-
 
 def load_templates():
     tpls = []
@@ -260,20 +263,25 @@ def main():
         std_clean = clean_name(std)
         want = norm(std_clean)
 
+                # 1) 收集所有可能名字：std 本身 + alias.json 里所有映射到 std 的别名
         names_to_try = [std_clean]
         for a, s in alias_to_std.items():
             if s == std:
                 names_to_try.append(clean_name(a))
-        seen_n = set()
-        names_to_try = [x for x in names_to_try if x in seen_n or seen_n.add(x)]
 
+        # 2) 去重但保留原始写法（clean_name 只压空格/tab，不吞横杠）
+        seen_n = set()
+        names_to_try = [x for x in names_to_try if x and not (x in seen_n or seen_n.add(x))]
+
+        # 3) 全量笛卡尔积：每个模板 × 每个名字，不再用 match_ok 预筛
         cand_urls = []
+        seen_u = set()
         for tpl in templates:
             for nm in names_to_try:
-                if match_ok(norm(nm), want):
-                    cand_urls.append(tpl.replace("{name}", quote(nm, safe="")))
-        seen = set()
-        cand_urls = [u for u in cand_urls if not (u in seen or seen.add(u))]
+                u = tpl.replace("{name}", quote(nm, safe=""))
+                if u not in seen_u:
+                    seen_u.add(u)
+                    cand_urls.append(u)
 
         prefer_red = need_force_red(std, std_group.get(std, ""), red_digital)
         out_path = OUTPUT_LOGO / f"{std}.png"
