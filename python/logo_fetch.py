@@ -212,6 +212,7 @@ def need_force_red(std_name, group_name, red_digital_set):
 
 
 def fetch_pick_quiet(cand_urls, prefer_red, session):
+    print(f"[DBG] {std} cands={cand_urls}")
     best_red = None
     for u in cand_urls:
         try:
