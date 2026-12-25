@@ -292,7 +292,7 @@ def main():
                 print(f"[MISS-RED] {std}")
             continue
         
-        url, data, red_ok, ratio = fetch_pick_quiet(cand_urls, prefer_red, session, debug=prefer_red)
+        url, data, red_ok, ratio = fetch_pick_quiet(cand_urls, prefer_red, session)
 
         if data:
             if prefer_red:
