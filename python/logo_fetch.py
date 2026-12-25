@@ -153,6 +153,12 @@ def _is_red_hsv(r, g, b):
     return (deg <= RED_HUE_MAX or deg >= 360.0 - RED_HUE_MAX) and ss >= RED_MIN_SAT and vv >= RED_MIN_VAL
 
 def is_red_enough(img_bytes):
+    python - <<'PY'
+    import requests,sys; sys.path.insert(0,'python')
+    from logo_fetch import is_red_enough
+    d=requests.get("https://raw.githubusercontent.com/samkolau/TVLOGO/main/logo/CCTV//CCTV卫生健康.png",timeout=10).content
+    print(len(d), is_red_enough(d))
+    PY
     try:
         im = Image.open(io.BytesIO(img_bytes)).convert("RGBA")
         im.thumbnail((120, 120))
@@ -212,7 +218,6 @@ def need_force_red(std_name, group_name, red_digital_set):
 
 
 def fetch_pick_quiet(cand_urls, prefer_red, session):
-    print(f"[DBG] {std} cands={cand_urls}")
     best_red = None
     for u in cand_urls:
         try:
