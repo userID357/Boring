@@ -213,27 +213,19 @@ def need_force_red(std_name, group_name, red_digital_set):
         return True
     return False
 
-def fetch_pick_quiet(cand_urls, prefer_red, session, debug=False):
-    best_red = None
+def fetch_pick_quiet(cand_urls, prefer_red, session):
     for u in cand_urls:
         try:
             r = session.get(u, timeout=15)
             r.raise_for_status()
             data = r.content
             ok, ratio = is_red_enough(data)
-            if debug:
-                print(f"[DBG]   {u[-52:]} ok={ok} ratio={ratio:.4f}")
             if not prefer_red:
                 return u, data, False, ratio
             if ok:
-                if best_red is None or ratio > best_red[3]:
-                    best_red = (u, data, True, ratio)
-        except Exception as e:
-            if debug:
-                print(f"[DBG]   ERR {u[-52:]} {repr(e)[:60]}")
+                return u, data, True, ratio   # 首条真红即回，后面不请求
+        except Exception:
             continue
-    if prefer_red:
-        return best_red if best_red else (None, None, False, 0.0)
     return (None, None, False, 0.0)
 
 def main():
@@ -299,9 +291,7 @@ def main():
             if prefer_red:
                 print(f"[MISS-RED] {std}")
             continue
-
-        if prefer_red:
-            print(f"[DBG] >>> {std} prefer_red={prefer_red} cands={len(cand_urls)}")
+        
         url, data, red_ok, ratio = fetch_pick_quiet(cand_urls, prefer_red, session, debug=prefer_red)
 
         if data:
