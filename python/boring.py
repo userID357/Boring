@@ -188,7 +188,6 @@ def norm_name(s, url=""):
         return clean_alias_map[t]
     return s
 
-
 # ---------- 状态 ----------
 def src_status(url, body, alias=None):
     low = (url or "").lower()
@@ -205,16 +204,14 @@ def src_status(url, body, alias=None):
             txt = str(body)
         if txt.strip():
             ok_now = True
-        cur_md5 = hashlib.md5(body if isinstance(body, bytes) else txt.encode("utf-8")).hexdigest()
+            cur_md5 = hashlib.md5(body if isinstance(body, bytes) else txt.encode("utf-8")).hexdigest()
 
     up_t = None
 
+    # GitHub 分支
     if "raw.githubusercontent" in low:
         try:
-            m = re.match(
-                r'https?://raw\.githubusercontent\.com/([^/]+)/([^/]+)/(?:refs/heads/)?([^/]+)/(.+)',
-                url
-            )
+            m = re.match(r'https?://raw\.githubusercontent\.com/([^/]+)/([^/]+)/(?:refs/heads/)?([^/]+)/(.+)', url)
             if m:
                 owner, repo, branch, path = m.groups()
                 api = f"https://api.github.com/repos/{owner}/{repo}/commits"
@@ -231,16 +228,18 @@ def src_status(url, body, alias=None):
                     dt = j[0]["commit"]["committer"]["date"]
                     d = datetime.fromisoformat(dt.replace("Z", "+00:00"))
                     up_t = d.astimezone(timezone(timedelta(hours=8))).strftime("%Y%m%d-%H:%M")
+                else:
+                    print("DEBUG raw url not matched", url[:80])
             else:
-                print("DEBUG raw url not matched", url[:80])
+                print("DEBUG raw url regex fail", url[:80])
         except Exception as e:
             print("DEBUG commits fail", url[:60], repr(e)[:120])
-            up_t = prev_t
+        
         st = "在线" if ok_now else "离线"
         state[url] = {"t": up_t, "md5": cur_md5, "st": st}
-        return st, up_t
+        return st, up_t  # ✅ GitHub 分支明确返回
 
-        # 自建源：首次空；再次比 md5，变→优先用 Last-Modified，没头才用 stamp；不变沿用
+    # 自建站分支
     if not prev_md5:
         up_t = None
     else:
@@ -262,6 +261,10 @@ def src_status(url, body, alias=None):
                 up_t = stamp
         else:
             up_t = prev_t
+
+    st = "在线" if ok_now else "离线"
+    state[url] = {"t": up_t, "md5": cur_md5, "st": st}
+    return st, up_t  # ✅ 唯一兜底返回，确保永远返回二元组
 
 # ---------- 拉订阅 ----------
 raw_channels = []
@@ -329,7 +332,13 @@ for it in items:
 
 b.append(f"{stamp},#genre#")
 for s in src_list:
-    st, up_t = src_status(s["url"], src_body.get(s["url"]), s["alias"])
+    _body = src_body.get(s["url"])
+    _ret = src_status(s["url"], _body, s["alias"])
+    if _ret is None or len(_ret) != 2:
+        st, up_t = ("no_return", 0)
+        print(f"WARN None return: {s['alias']} body_none={_body is None}")
+    else:
+        st, up_t = _ret
     b.append(f"{s['alias']} {up_t or '-'} {st},dummy://status")
 
 (OUT / "Boring.txt").write_text("\n".join(b), encoding="utf-8")
