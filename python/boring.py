@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # python/boring.py
-import re, json, gzip, hashlib, urllib.request, ssl, socket, os
+import re, json, gzip, hashlib, urllib.request, ssl, socket, os, urllib.error, urllib.parse
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 
@@ -190,82 +190,79 @@ def norm_name(s, url=""):
 
 # ---------- 状态 ----------
 def src_status(url, body, alias=None):
-    low = (url or "").lower()
-    prev = state.get(url) or state.get(alias) or {}
-    prev_t = prev.get("t")
+    low   = url.split("#")[0].split("?")[0].lower()
+    clean = url.split("#")[0].split("?")[0]
+    is_gh = ("raw.githubusercontent" in low) or ("github.com" in low and "/blob/" in low)
+
+    prev     = state.get(url, {})
     prev_md5 = prev.get("md5")
+    prev_up  = prev.get("up_t") or ""
 
-    ok_now = False
-    cur_md5 = None
+    # 1) 能不能打开 = online/offline（唯一判据）
     if body is not None:
+        ok_open, cur_body = True, body
+    else:
         try:
-            txt = body.decode("utf-8", "ignore") if isinstance(body, bytes) else str(body)
-        except Exception:
-            txt = str(body)
-        if txt.strip():
-            ok_now = True
-            cur_md5 = hashlib.md5(body if isinstance(body, bytes) else txt.encode("utf-8")).hexdigest()
+            rq = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(rq, timeout=10, context=SSL_CTX) as r:
+                cur_body = r.read().decode("utf-8", "ignore")
+            ok_open = True
+        except Exception as e:
+            print("DEBUG open fail", alias, repr(e)[:120])
+            ok_open, cur_body = False, ""
 
-    up_t = None
+    # 离线：up_t 直接空，不保旧
+    if not ok_open:
+        state[url] = {"md5": prev_md5, "up_t": ""}
+        return ("离线", "")
 
-    # GitHub 分支
-    if "raw.githubusercontent" in low:
-        try:
-            m = re.match(r'https?://raw\.githubusercontent\.com/([^/]+)/([^/]+)/(?:refs/heads/)?([^/]+)/(.+)', url)
-            if m:
-                owner, repo, branch, path = m.groups()
-                api = f"https://api.github.com/repos/{owner}/{repo}/commits"
-                params = f"?sha={branch}&path={path}&per_page=1"
-                req = urllib.request.Request(api + params, headers={
-                    "User-Agent": "Mozilla/5.0",
-                    "Accept": "application/vnd.github+json",
-                })
-                if os.environ.get("GH_TOKEN"):
-                    req.add_header("Authorization", "Bearer " + os.environ["GH_TOKEN"])
-                with urllib.request.urlopen(req, timeout=8, context=SSL_CTX) as r:
+    st = "在线"
+
+    # 2) GitHub 分支：内联取该路径最近 commit 北京时间，不比 md5
+    if is_gh:
+        m = re.match(r'https?://raw\.githubusercontent\.com/([^/]+)/([^/]+)/(?:refs/heads/)?([^/]+)/(.+)', clean) \
+            or re.match(r'https?://github\.com/([^/]+)/([^/]+)/blob/([^/]+)/(.+)', clean)
+        up_t = prev_up
+        if m:
+            owner, repo, branch, path = m.groups()
+            branch = branch.replace("refs/heads/", "", 1)
+            path   = path.lstrip("/")
+            tok = (os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or "").strip()
+            h = {"User-Agent": "Mozilla/5.0", "Accept": "application/vnd.github+json"}
+            if tok:
+                h["Authorization"] = "Bearer " + tok
+            try:
+                api = f"https://api.github.com/repos/{owner}/{repo}/commits?sha={urllib.parse.quote(branch)}&path={urllib.parse.quote(path)}&per_page=1"
+                req = urllib.request.Request(api, headers=h)
+                with urllib.request.urlopen(req, timeout=10, context=SSL_CTX) as r:
                     j = json.loads(r.read().decode("utf-8", "ignore"))
                 if isinstance(j, list) and j:
-                    dt = j[0]["commit"]["committer"]["date"]
-                    d = datetime.fromisoformat(dt.replace("Z", "+00:00"))
-                    up_t = d.astimezone(timezone(timedelta(hours=8))).strftime("%Y%m%d-%H:%M")
+                    c = j[0].get("commit", {})
+                    d = c.get("committer") or c.get("author")
+                    if d and d.get("date"):
+                        up_t = (datetime.fromisoformat(d["date"].replace("Z", "+00:00"))
+                                + timedelta(hours=8)).strftime("%Y%m%d-%H:%M")
                 else:
-                    print("DEBUG raw url not matched", url[:80])
-            else:
-                print("DEBUG raw url regex fail", url[:80])
-        except Exception as e:
-            print("DEBUG commits fail", url[:60], repr(e)[:120])
-        
-        st = "在线" if ok_now else "离线"
-        state[url] = {"t": up_t, "md5": cur_md5, "st": st}
-        return st, up_t  # ✅ GitHub 分支明确返回
-
-    # 自建站分支
-    if not prev_md5:
-        up_t = None
-    else:
-        if cur_md5 and cur_md5 != prev_md5:
-            up_t = None
-            try:
-                req = urllib.request.Request(url, method="HEAD", headers={
-                    "User-Agent": "Mozilla/5.0", "Accept": "*/*",
-                })
-                with urllib.request.urlopen(req, timeout=8, context=SSL_CTX) as r:
-                    lm = r.headers.get("Last-Modified")
-                if lm:
-                    from email.utils import parsedate_to_datetime
-                    d = parsedate_to_datetime(lm).astimezone(timezone(timedelta(hours=8)))
-                    up_t = d.strftime("%Y%m%d-%H:%M")
-            except Exception:
-                up_t = None
-            if not up_t:
-                up_t = stamp
+                    print("DEBUG gh empty", alias)
+            except Exception as e:
+                print("DEBUG gh api", alias, repr(e)[:120])
         else:
-            up_t = prev_t
+            print("DEBUG gh regex fail", alias)
+        state[url] = {"md5": prev_md5, "up_t": up_t}
+        return (st, up_t)
 
-    st = "在线" if ok_now else "离线"
-    state[url] = {"t": up_t, "md5": cur_md5, "st": st}
-    return st, up_t  # ✅ 唯一兜底返回，确保永远返回二元组
-
+    # 3) 自建分支：md5 内联，变则当前北京，没变保旧，首次空
+    cur_md5 = hashlib.md5(cur_body.encode("utf-8", "ignore")).hexdigest() if cur_body else None
+    now_bj  = (datetime.now(timezone.utc) + timedelta(hours=8)).strftime("%Y%m%d-%H:%M")
+    if prev_md5 is None:
+        up_t = ""
+    elif cur_md5 == prev_md5:
+        up_t = prev_up
+    else:
+        up_t = now_bj
+    state[url] = {"md5": cur_md5, "up_t": up_t}
+    return (st, up_t)
+    
 # ---------- 拉订阅 ----------
 raw_channels = []
 src_body = {}
