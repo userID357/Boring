@@ -205,7 +205,7 @@ def src_status(url, body, alias=None):
         try:
             rq = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(rq, timeout=10, context=SSL_CTX) as r:
-                cur_body = r.read().decode("utf-8", "ignore")
+                cur_body = r.read()
             ok_open = True
         except Exception as e:
             print("DEBUG open fail", alias, repr(e)[:120])
@@ -252,7 +252,11 @@ def src_status(url, body, alias=None):
         return (st, up_t)
 
     # 3) 自建分支：md5 内联，变则当前北京，没变保旧，首次空
-    cur_md5 = hashlib.md5(cur_body.encode("utf-8", "ignore")).hexdigest() if cur_body else None
+    if cur_body:
+        _raw = cur_body.encode("utf-8", "ignore") if isinstance(cur_body, str) else cur_body
+        cur_md5 = hashlib.md5(_raw).hexdigest()
+    else:
+        cur_md5 = None
     now_bj  = (datetime.now(timezone.utc) + timedelta(hours=8)).strftime("%Y%m%d-%H:%M")
     if prev_md5 is None:
         up_t = ""
